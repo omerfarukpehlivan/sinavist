@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/lessons/presentation/topic_tests_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/lessons/presentation/topic_tests_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 
 /// `TASK-201`: E-KPSS görme seçiminde ana akış ekran okuyucu ve büyük punto
 /// ile kullanılabilir.

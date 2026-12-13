@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/screen_security_service.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
+import 'package:sinavist/core/services/screen_security_service.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

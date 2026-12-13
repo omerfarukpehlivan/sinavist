@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Memur adayının 4 temel performans metriğini (Seri, Soru, İsabet %, XP)
@@ -82,9 +82,7 @@ class ProfileMetricsCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            stats.leagueTier.contains('Kadro')
-                                ? '${stats.leagueTier} Ligi'
-                                : '${stats.leagueTier} Kadro Ligi',
+                            stats.leagueTier,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: textTheme.labelLarge?.copyWith(

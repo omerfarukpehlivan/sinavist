@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/planner/presentation/study_planner_screen.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/planner/presentation/study_planner_screen.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
 
 void main() {
   group('StudyPlannerScreen Kilit ve Görev Tekrarı Testleri', () {

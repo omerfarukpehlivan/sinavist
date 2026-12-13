@@ -1,11 +1,11 @@
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/flashcards/data/sample_flashcards.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/map_practice/data/map_practice_data.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/flashcards/data/sample_flashcards.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_data.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
 
 /// Haftalık görsel takvimde bir günün baskın çalışma türünü belirler (`TASK-159`).
 enum WeeklyActivityKind { quiz, review, sprintExam, rest }

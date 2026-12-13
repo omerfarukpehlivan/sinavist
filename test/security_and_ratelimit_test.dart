@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/network/client_rate_limiter.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/reports/data/models/question_report.dart';
-import 'package:kadro/features/reports/data/question_report_repository.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/core/network/client_rate_limiter.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/reports/data/models/question_report.dart';
+import 'package:sinavist/features/reports/data/question_report_repository.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  group('Kadro Güvenlik, Rate-Limiting ve Performans Testleri (TASK-89 - TASK-92)', () {
+  group('Sınavist Güvenlik, Rate-Limiting ve Performans Testleri (TASK-89 - TASK-92)', () {
     setUp(() {
       ClientRateLimiter.instance.reset();
       QuestionRepository.clearCacheForTest();

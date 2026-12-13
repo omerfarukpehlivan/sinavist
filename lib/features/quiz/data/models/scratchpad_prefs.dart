@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
 
 /// Karalama kâğıdının cihaz bazlı yerel kullanıcı tercihleri (§3.4).
 ///

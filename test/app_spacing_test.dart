@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/widgets/app_top_bar.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/features/exams/presentation/exams_screen.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

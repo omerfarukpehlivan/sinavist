@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Son 12 haftalık (84 gün) çalışma istikrarı ısı haritası (saf Flutter + `CustomPainter`).

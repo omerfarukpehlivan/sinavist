@@ -1,17 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/network/client_rate_limiter.dart';
-import 'package:kadro/core/utils/uuid_v4.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard_review_progress.dart';
-import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/quiz/data/models/active_attempt.dart';
-import 'package:kadro/features/stats/data/sync_outbox.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/models/sync_bundle.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/network/client_rate_limiter.dart';
+import 'package:sinavist/core/utils/uuid_v4.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard_review_progress.dart';
+import 'package:sinavist/features/planner/data/models/planner_sync_snapshot.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/quiz/data/models/active_attempt.dart';
+import 'package:sinavist/features/stats/data/sync_outbox.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/models/sync_bundle.dart';
+import 'package:sinavist/features/topic_lessons/data/models/topic_lesson_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestException, SupabaseClient, UserAttributes;
 
@@ -1482,7 +1482,7 @@ class CloudSyncRepository {
           return LeaderboardEntry(
             displayName: (map['display_name'] as String?) ?? 'Memur Adayı',
             totalXp: (map['total_xp'] as num?)?.toInt() ?? 0,
-            leagueTier: (map['league_tier'] as String?) ?? 'Bronz Kadro',
+            leagueTier: (map['league_tier'] as String?) ?? 'Bronz Lig',
           );
         }).toList();
       }
@@ -1493,28 +1493,28 @@ class CloudSyncRepository {
       LeaderboardEntry(
         displayName: 'Zeynep K. (90+ Hedef)',
         totalXp: 640,
-        leagueTier: 'Altın Kadro',
+        leagueTier: 'Altın Lig',
       ),
       LeaderboardEntry(
         displayName: 'Burak T. (Merkez Kadro)',
         totalXp: 420,
-        leagueTier: 'Gümüş Kadro',
+        leagueTier: 'Gümüş Lig',
       ),
       LeaderboardEntry(
         displayName: 'Elif A. (A Grubu)',
         totalXp: 285,
-        leagueTier: 'Gümüş Kadro',
+        leagueTier: 'Gümüş Lig',
       ),
       LeaderboardEntry(
         displayName: 'Mert D. (Memur Adayı)',
         totalXp: 140,
-        leagueTier: 'Bronz Kadro',
+        leagueTier: 'Bronz Lig',
       ),
     ];
   }
 }
 
-/// Haftalık Kadro Lig sıralamasındaki bir adayın özet bilgisi.
+/// Haftalık Lig sıralamasındaki bir adayın özet bilgisi.
 class LeaderboardEntry {
   final String displayName;
   final int totalXp;

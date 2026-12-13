@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/app/router.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/app/widgets/startup_splash_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/app/router.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/app/widgets/startup_splash_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> main() async {

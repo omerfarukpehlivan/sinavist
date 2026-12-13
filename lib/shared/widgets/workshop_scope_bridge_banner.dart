@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Seçili sınav türü için atölye/oyun havuzunu çözen ortak sonuç nesnesi (`TASK-138`).

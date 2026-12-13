@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/app/widgets/startup_splash_screen.dart';
+import 'package:sinavist/app/widgets/startup_splash_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kadro/app/router.dart';
-import 'package:kadro/app/widgets/app_navigation_bar.dart';
-import 'package:kadro/app/widgets/app_top_bar.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/app/router.dart';
+import 'package:sinavist/app/widgets/app_navigation_bar.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/exams/presentation/exams_screen.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Uygulama kabuğu (shell): ilk açılışta zorunlu kurulum, ardından 6 sekmeli telefon & tablet düzeni.

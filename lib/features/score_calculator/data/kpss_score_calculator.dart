@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
 
 /// KPSS merkezi sınav puan türlerini tanımlar.
 ///

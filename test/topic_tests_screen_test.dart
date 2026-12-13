@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/presentation/topic_tests_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/models/test_difficulty_tier.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
-import 'package:kadro/features/topic_lessons/presentation/topic_lesson_screen.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/presentation/topic_tests_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/models/test_difficulty_tier.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/topic_lessons/data/topic_lesson_repository.dart';
+import 'package:sinavist/features/topic_lessons/presentation/topic_lesson_screen.dart';
+import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 
 class MockQuestionRepository extends QuestionRepository {
   final List<Question> mockQuestions;

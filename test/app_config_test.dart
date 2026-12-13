@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/config/app_config_service.dart';
-import 'package:kadro/core/config/app_remote_config.dart';
-import 'package:kadro/shared/widgets/force_update_dialog.dart';
-import 'package:kadro/shared/widgets/maintenance_screen.dart';
+import 'package:sinavist/core/config/app_config_service.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
+import 'package:sinavist/shared/widgets/force_update_dialog.dart';
+import 'package:sinavist/shared/widgets/maintenance_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -127,7 +127,7 @@ void main() {
         const config = AppRemoteConfig(
           isMaintenanceMode: true,
           maintenanceMessage:
-              'Kadro sunucuları KPSS güncellemesi için bakımdadır.',
+              'Sınavist sunucuları KPSS güncellemesi için bakımdadır.',
         );
 
         await tester.pumpWidget(
@@ -139,7 +139,7 @@ void main() {
 
         expect(find.text('Planlı bakım'), findsOneWidget);
         expect(
-          find.text('Kadro sunucuları KPSS güncellemesi için bakımdadır.'),
+          find.text('Sınavist sunucuları KPSS güncellemesi için bakımdadır.'),
           findsOneWidget,
         );
         expect(find.text('Tekrar Kontrol Et'), findsOneWidget);

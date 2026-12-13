@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/games/data/models/concept_match_set.dart';
-import 'package:kadro/features/games/data/models/true_false_item.dart';
-import 'package:kadro/features/games/presentation/concept_match_screen.dart';
-import 'package:kadro/features/games/presentation/true_false_blitz_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/main.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/games/data/models/concept_match_set.dart';
+import 'package:sinavist/features/games/data/models/true_false_item.dart';
+import 'package:sinavist/features/games/presentation/concept_match_screen.dart';
+import 'package:sinavist/features/games/presentation/true_false_blitz_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/main.dart';
 
 void main() {
   group('TASK-83: 20 Tematik Kavram Eşleştirme Seti Testleri', () {

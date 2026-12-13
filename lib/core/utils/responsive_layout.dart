@@ -9,6 +9,7 @@ class ResponsiveBreakpoints {
 
   static const double compactMaxWidth = 380.0;
   static const double tabletMinWidth = 600.0;
+  static const double tabletWideMinWidth = 840.0;
   static const double railMinWidth = 900.0;
   static const double splitPaneMinWidth = 960.0;
   static const double largeTabletMinWidth = 1024.0;
@@ -36,15 +37,25 @@ class ResponsiveBreakpoints {
   }
 
   /// Küçük/kompakt telefonlar (< 380px genişlik veya < 720px dikey yükseklik).
-  /// Örn: iPhone SE, 360px Android cihazlar.
+  /// Örn: iPhone SE, 360px Android cihazlar. Yatay tabletler kompakt sayılmaz.
   static bool isCompact(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    if (size.width >= tabletMinWidth && !_isPortraitPhoneSimulation(size)) {
+      return false;
+    }
     return size.width < compactMaxWidth || size.height < 720;
   }
 
   /// Tablet ve katlanabilir büyük ekranlar (>= 600px genişlik).
   static bool isTablet(BuildContext context) {
     return MediaQuery.sizeOf(context).width >= tabletMinWidth;
+  }
+
+  /// 7" yatay ve 10" tablet düzeni (>= 840px genişlik).
+  static bool isWideTablet(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    return size.width >= tabletWideMinWidth &&
+        !_isPortraitPhoneSimulation(size);
   }
 
   /// Geniş / yatay tablet düzeni (>= 1024px genişlik).
@@ -75,13 +86,41 @@ class ResponsiveBreakpoints {
   }
 
   /// Ekran boyutuna göre uygun yatay sayfa dolgusu
-  /// (Kompakt: 12px, Standart: 16px, Tablet: 24px, Büyük Tablet: 28px).
+  /// (Kompakt: 12px, Standart: 16px, 7" Tablet: 20px, Tablet: 24px, Büyük Tablet: 28px).
   static double horizontalPadding(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     if (width >= 1280) return 28.0;
     if (isCompact(context)) return 12.0;
-    if (isTablet(context)) return 24.0;
+    if (width >= 720) return 24.0;
+    if (isTablet(context)) return 20.0;
     return 16.0;
+  }
+
+  /// Ekran boyutuna göre maksimum içerik genişliği.
+  /// 7" (`600-839px`) ve 10" (`>=840px`) tabletlerde aşırı yan boşluk bırakmaz,
+  /// çok geniş masaüstü ekranlarda okunabilir satır uzunluğunu korur.
+  static double maxContentWidth(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    if (_isPortraitPhoneSimulation(size)) return 720.0;
+    if (size.width >= 1440) return 1380.0;
+    if (size.width >= largeTabletMinWidth) return 1240.0;
+    if (size.width >= tabletWideMinWidth) return 1040.0;
+    if (size.width >= tabletMinWidth) return 840.0;
+    return 720.0;
+  }
+
+  /// Ekran genişliğine göre kart ızgarası sütun sayısı.
+  static int gridColumns(
+    BuildContext context, {
+    int mobile = 1,
+    int tablet = 2,
+    int largeTablet = 3,
+  }) {
+    final size = MediaQuery.sizeOf(context);
+    if (_isPortraitPhoneSimulation(size)) return mobile;
+    if (size.width >= 1200) return largeTablet;
+    if (size.width >= tabletMinWidth) return tablet;
+    return mobile;
   }
 
   /// Harita, grafik ve görsel büyütme modalında dokunmatik yakınlaştırma ipucu metnini döner.
@@ -133,5 +172,32 @@ class ResponsiveContentWrapper extends StatelessWidget {
         child: Padding(padding: effectivePadding, child: child),
       ),
     );
+  }
+}
+
+/// Ana sayfa ve sekmeler için ekran boyutuna göre uyarlanmış maksimum genişlik
+/// ve isteğe bağlı kaydırma çubuğu sağlayan sayfa çerçevesi.
+class ResponsivePageFrame extends StatelessWidget {
+  final Widget child;
+  final double? maxWidth;
+  final EdgeInsetsGeometry? padding;
+  final bool showScrollbar;
+
+  const ResponsivePageFrame({
+    super.key,
+    required this.child,
+    this.maxWidth,
+    this.padding = EdgeInsets.zero,
+    this.showScrollbar = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final content = ResponsiveContentWrapper(
+      maxWidth: maxWidth ?? ResponsiveBreakpoints.maxContentWidth(context),
+      padding: padding,
+      child: child,
+    );
+    return showScrollbar ? Scrollbar(child: content) : content;
   }
 }

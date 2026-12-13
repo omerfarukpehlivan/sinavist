@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/auth/data/apple_token_revocation.dart';
+import 'package:sinavist/features/auth/data/apple_token_revocation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 User _user({

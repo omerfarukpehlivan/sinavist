@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 /// Bir bölüm içinde resmî soru sayısı olan konu grubu (`TASK-200`).
 @immutable

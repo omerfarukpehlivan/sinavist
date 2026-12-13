@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart'; // IconData için
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart'; // Karakteristik Phosphor Duotone ikon seti
 
 /// KPSS Lisans Genel Kültür'deki bir ders.

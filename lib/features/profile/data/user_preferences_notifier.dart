@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_font_size.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 
 /// Kullanıcının abonelik (PRO/Freemium), soru limiti, tema, hedef sınav, çalışma programı ve soru çözüm modu tercihlerini tutan state modeli.
 ///

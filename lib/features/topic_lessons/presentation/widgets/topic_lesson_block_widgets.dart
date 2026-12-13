@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
-import 'package:kadro/features/topic_lessons/presentation/widgets/inline_formatted_text.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
-import 'package:kadro/shared/widgets/question_figure.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/option_tile.dart';
+import 'package:sinavist/features/topic_lessons/data/models/topic_lesson_models.dart';
+import 'package:sinavist/features/topic_lessons/presentation/widgets/inline_formatted_text.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
+import 'package:sinavist/shared/widgets/question_figure.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Bölüm içi alt başlık (`### Başlık`) bloğunu çizen `StatelessWidget`.

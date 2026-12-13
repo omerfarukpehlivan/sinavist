@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_font_size.dart';
 
 void main() {
   cloudPrefSyncTests();

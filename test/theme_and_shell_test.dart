@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/app/widgets/app_navigation_bar.dart';
-import 'package:kadro/app/widgets/app_top_bar.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/main.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/app/widgets/app_navigation_bar.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/main.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 void main() {

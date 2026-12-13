@@ -86,7 +86,11 @@ Sınavist, Sınavist Geliştirme Ekibi (Başakşehir, İstanbul, Türkiye) taraf
 Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, deneme sınavları ve çalışma araçları sunan bir eğitim hizmetidir.
 
 3. RESMÎ KURUMLARDAN BAĞIMSIZLIK
-• Sınavist bağımsız bir hazırlık hizmetidir; ÖSYM, MEB veya başka bir resmî kurumla bağlantısı yoktur.
+• Sınavist bağımsız bir sınav hazırlık hizmetidir; herhangi bir devlet kurumunu temsil etmez, ÖSYM, MEB veya başka bir resmî kurumla hiçbir bağlantısı yoktur.
+• Sınav takvimi, kılavuz, süre/puan kuralları ve mevzuat bilgileri şu resmî kaynaklar referans alınarak sunulur:
+• ÖSYM: https://www.osym.gov.tr
+• Mevzuat Bilgi Sistemi: https://www.mevzuat.gov.tr
+• Millî Eğitim Bakanlığı (MEB): https://www.meb.gov.tr
 • Sorular ÖSYM'nin çıkmış soruları değildir; sınav formatına uygun olarak hazırlanmış özgün sorulardır.
 • Puan hesaplama araçları tahmine dayanır ve resmî sonuç yerine geçmez.
 • Sınavist belirli bir puan, başarı veya atama garantisi vermez.
@@ -100,8 +104,7 @@ Sınavist, KPSS'ye hazırlanan adaylar için konu anlatımı, soru bankası, den
 • Ücretsiz kullanımda günde 30 soru çözebilirsiniz. Mobil uygulamada kısa bir reklam izleyerek ek soru hakkı kazanabilirsiniz.
 • Sınavist PRO; sınırsız soru, tüm deneme setleri ve çevrimdışı çalışma gibi ek özellikler sunar. Güncel fiyatlar ve paket içerikleri satın alma ekranında gösterilir.
 • Mobil uygulamadaki satın almalar Google Play veya App Store üzerinden yapılır ve ilgili mağazanın koşullarına tabidir.
-• Aylık ve yıllık abonelikler, dönem bitiminden en az 24 saat önce iptal edilmezse aynı süre için otomatik olarak yenilenir. Aboneliğinizi mağaza hesabınızın abonelik ayarlarından dilediğiniz an iptal edebilirsiniz; iptal, içinde bulunulan dönemin sonunda geçerli olur.
-• "Sınav Dönemi" paketi tek seferlik ödemedir ve otomatik yenilenmez.
+• Aylık, 6 aylık ve yıllık abonelikler, dönem bitiminden en az 24 saat önce iptal edilmezse aynı süre için otomatik olarak yenilenir. Aboneliğinizi mağaza hesabınızın abonelik ayarlarından dilediğiniz an iptal edebilirsiniz; iptal, içinde bulunulan dönemin sonunda geçerli olur.
 • İade talepleri ilgili mağazanın iade politikasına göre değerlendirilir. Tüketici mevzuatından doğan haklarınız saklıdır.
 • Hesabınızı silmek aboneliğinizi otomatik olarak iptal etmez; aboneliği ayrıca mağazadan iptal etmelisiniz.
 

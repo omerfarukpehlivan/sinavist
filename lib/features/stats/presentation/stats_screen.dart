@@ -3,30 +3,30 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_filter_chips.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
-import 'package:kadro/features/profile/data/achievement_extras.dart';
-import 'package:kadro/features/profile/data/models/achievement_badge.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
-import 'package:kadro/features/stats/presentation/quiz_session_detail_screen.dart';
-import 'package:kadro/features/stats/presentation/widgets/league_journey_card.dart';
-import 'package:kadro/features/stats/presentation/widgets/stats_kpi_grid.dart';
-import 'package:kadro/features/stats/presentation/widgets/stats_lesson_comparison_card.dart';
-import 'package:kadro/features/stats/presentation/widgets/stats_trend_chart_card.dart';
-import 'package:kadro/features/stats/presentation/widgets/study_activity_heatmap_card.dart';
-import 'package:kadro/shared/widgets/kadro_error_state.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_filter_chips.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
+import 'package:sinavist/features/profile/data/achievement_extras.dart';
+import 'package:sinavist/features/profile/data/models/achievement_badge.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/stats/presentation/quiz_history_screen.dart';
+import 'package:sinavist/features/stats/presentation/quiz_session_detail_screen.dart';
+import 'package:sinavist/features/stats/presentation/widgets/league_journey_card.dart';
+import 'package:sinavist/features/stats/presentation/widgets/stats_kpi_grid.dart';
+import 'package:sinavist/features/stats/presentation/widgets/stats_lesson_comparison_card.dart';
+import 'package:sinavist/features/stats/presentation/widgets/stats_trend_chart_card.dart';
+import 'package:sinavist/features/stats/presentation/widgets/study_activity_heatmap_card.dart';
+import 'package:sinavist/shared/widgets/kadro_error_state.dart';
+import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 String _abbreviateLesson(String lessonName) {
@@ -143,9 +143,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
     );
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final isLargeTablet =
-        ResponsiveBreakpoints.isLargeTablet(context) ||
-        MediaQuery.sizeOf(context).width >= 960;
+    final isWideTablet = ResponsiveBreakpoints.isWideTablet(context);
+    final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
 
     final headerRow = Padding(
       padding: const EdgeInsets.only(bottom: 4),
@@ -206,12 +205,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       ),
     );
 
-    if (isLargeTablet) {
-      return ResponsiveContentWrapper(
-        maxWidth: 1240,
-        padding: EdgeInsets.zero,
-        child: Scrollbar(
-          child: ListView(
+    if (isWideTablet) {
+      return ResponsivePageFrame(
+        showScrollbar: true,
+        child: ListView(
             padding: AppSpacing.pagePadding(context),
             children: [
               Row(
@@ -229,7 +226,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    flex: 7,
+                    flex: isLargeTablet ? 7 : 6,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -258,7 +255,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 20),
+                  SizedBox(width: isLargeTablet ? 20 : 16),
                   Expanded(
                     flex: 5,
                     child: Column(
@@ -285,14 +282,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                 ],
               ),
             ],
-          ),
         ),
       );
     }
 
-    return ResponsiveContentWrapper(
-      maxWidth: 720,
-      padding: EdgeInsets.zero,
+    return ResponsivePageFrame(
+      showScrollbar: true,
       child: ListView(
         cacheExtent: 1400,
         padding: AppSpacing.pagePadding(context),
@@ -496,7 +491,7 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
                     const SizedBox(width: 8),
                     Flexible(
                       child: Text(
-                        'Haftalık Kadro Ligi',
+                        'Haftalık Lig',
                         style: textTheme.titleMedium,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -547,7 +542,7 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
               final entries = List<LeaderboardEntry>.from(snapshot.data ?? []);
 
               final userEntry = LeaderboardEntry(
-                displayName: 'Siz (Kadro Adayı)',
+                displayName: 'Siz (Sınavist Adayı)',
                 totalXp: widget.stats.totalXp,
                 leagueTier: widget.stats.leagueTier,
               );

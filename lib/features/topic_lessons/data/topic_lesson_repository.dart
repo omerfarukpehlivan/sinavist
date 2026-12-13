@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/topic_lessons/data/models/topic_lesson_models.dart';
 
 /// Uzak veri kaynağından (`public.topic_lesson_units`) konu anlatımı bölümlerini
 /// çeken test edilebilir fonksiyon imzası.
@@ -99,19 +99,25 @@ class TopicLessonRepository {
   }) async {
     final now = DateTime.now();
     List<TopicLessonUnit>? units;
+    var remoteAttemptedAndSucceeded = false;
 
     try {
-      final remoteRows = await _fetchRemoteRows(lesson: lesson, topic: topic);
-      if (remoteRows.isNotEmpty) {
-        final parsed =
-            remoteRows
-                .map(TopicLessonUnit.fromJson)
-                .where((u) => u.id.isNotEmpty && u.isPublished)
-                .toList()
-              ..sort((a, b) => a.unitOrder.compareTo(b.unitOrder));
-        if (parsed.isNotEmpty) {
-          units = parsed;
-          unawaited(_storage.saveTopicLessonUnitsCache(lesson, topic, parsed));
+      final hasRemoteSource =
+          remoteFetcherOverride != null || SupabaseConfig.clientOrNull != null;
+      if (hasRemoteSource) {
+        final remoteRows = await _fetchRemoteRows(lesson: lesson, topic: topic);
+        remoteAttemptedAndSucceeded = true;
+        if (remoteRows.isNotEmpty) {
+          final parsed =
+              remoteRows
+                  .map(TopicLessonUnit.fromJson)
+                  .where((u) => u.id.isNotEmpty && u.isPublished)
+                  .toList()
+                ..sort((a, b) => a.unitOrder.compareTo(b.unitOrder));
+          if (parsed.isNotEmpty) {
+            units = parsed;
+            unawaited(_storage.saveTopicLessonUnitsCache(lesson, topic, parsed));
+          }
         }
       }
     } catch (e) {
@@ -132,7 +138,11 @@ class TopicLessonRepository {
 
     units ??= const [];
 
-    _memoryCache[key] = (now, units);
+    // Supabase henüz hazır değilken veya uzak sorgu hata vermişken boş listeyi
+    // önbelleğe yazma; aksi halde "Konu Anlatımı" kartı ilk girişte gizli kalır.
+    if (units.isNotEmpty || remoteAttemptedAndSucceeded) {
+      _memoryCache[key] = (now, units);
+    }
     return units;
   }
 
@@ -384,11 +394,28 @@ class TopicLessonQueryKey {
 }
 
 /// Bir konunun yayınlanmış konu anlatımı bölümlerini getiren `FutureProvider.family`.
+///
+/// Supabase açılışta zaman aşımına uğrayıp arka planda hazır olursa sağlayıcı
+/// kendiliğinden yenilenir; böylece "Konu Anlatımı" kartı ilk girişte de görünür.
 final topicLessonUnitsProvider =
     FutureProvider.family<List<TopicLessonUnit>, TopicLessonQueryKey>((
       ref,
       queryKey,
     ) async {
+      if (!SupabaseConfig.isReady) {
+        void onReady() {
+          if (SupabaseConfig.readyNotifier.value) {
+            SupabaseConfig.readyNotifier.removeListener(onReady);
+            ref.invalidateSelf();
+          }
+        }
+
+        SupabaseConfig.readyNotifier.addListener(onReady);
+        ref.onDispose(
+          () => SupabaseConfig.readyNotifier.removeListener(onReady),
+        );
+      }
+
       final repo = ref.watch(topicLessonRepositoryProvider);
       return repo.fetchUnits(
         lesson: queryKey.lessonName,

@@ -8,8 +8,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/widgets/startup_splash_screen.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/widgets/startup_splash_screen.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 void main() {
   testWidgets('Flutter açılış ekranı ilk kare', (tester) async {

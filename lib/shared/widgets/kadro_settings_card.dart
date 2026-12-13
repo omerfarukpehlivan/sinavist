@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 
 /// Ayar satırlarını (`ListTile` / `SwitchListTile`) standart kompakt dolgu
 /// ve eşit `Divider` çizgileriyle gruplayan kapsayıcı kart (`TASK-153`).

@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:kadro/core/utils/figure_svg.dart';
-import 'package:kadro/core/utils/math_text.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/utils/figure_svg.dart';
+import 'package:sinavist/core/utils/math_text.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -89,8 +89,8 @@ class GeneratedTestPdf {
 class TestPdfQuotaService {
   TestPdfQuotaService._();
 
-  static const String _dateKey = 'kadro_pdf_export_quota_date';
-  static const String _countKey = 'kadro_pdf_export_quota_count';
+  static const String _dateKey = 'sinavist_pdf_export_quota_date';
+  static const String _countKey = 'sinavist_pdf_export_quota_count';
   static const int dailyLimit = kDailyPdfExportLimit;
 
   static String _dayKey(DateTime dt) {
@@ -428,7 +428,7 @@ class TestPdfExportService {
   static const int maxQuestions = kMaxPdfQuestions;
   static const int dailyLimit = kDailyPdfExportLimit;
 
-  // Kadro Baskı Renk Paleti
+  // Sınavist Baskı Renk Paleti
   static const PdfColor _colorCobalt = PdfColor.fromInt(0xFF2140D4);
   static const PdfColor _colorInk = PdfColor.fromInt(0xFF0F172A);
   static const PdfColor _colorMuted = PdfColor.fromInt(0xFF475569);
@@ -485,7 +485,7 @@ class TestPdfExportService {
         .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
         .replaceAll(RegExp(r'^-+|-+$'), '');
     final clipped = ascii.length > 64 ? ascii.substring(0, 64) : ascii;
-    return 'kadro-${clipped.isEmpty ? 'test' : clipped}-a4.pdf';
+    return 'sinavist-${clipped.isEmpty ? 'test' : clipped}-a4.pdf';
   }
 
   /// Tarih etiketini `GG.AA.YYYY` biçiminde üretir.

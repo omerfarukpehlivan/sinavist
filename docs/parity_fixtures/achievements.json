@@ -113,12 +113,12 @@
     },
     {
       "id": "league_silver",
-      "title": "Gümüş Kadro",
+      "title": "Gümüş Lig",
       "tier": null
     },
     {
       "id": "league_gold",
-      "title": "Altın Kadro",
+      "title": "Altın Lig",
       "tier": null
     },
     {
@@ -514,7 +514,7 @@
       "expectedUnlocked": []
     },
     {
-      "name": "200 XP: Gümüş Kadro",
+      "name": "200 XP: Gümüş Lig",
       "input": {
         "totalSolved": 0,
         "totalCorrect": 0,
@@ -533,7 +533,7 @@
       ]
     },
     {
-      "name": "500 XP: Altın Kadro",
+      "name": "500 XP: Altın Lig",
       "input": {
         "totalSolved": 0,
         "totalCorrect": 0,

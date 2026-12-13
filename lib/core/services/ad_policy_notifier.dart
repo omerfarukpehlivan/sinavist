@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/ad_policy.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/core/utils/uuid_v4.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/models/sync_bundle.dart';
+import 'package:sinavist/core/services/ad_policy.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/core/utils/uuid_v4.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/stats/data/models/sync_bundle.dart';
 
 /// Kademeli reklam politikası (`TASK-193`) istemci durumu.
 ///
@@ -55,7 +55,7 @@ class AdPolicyState {
 ///
 /// - `get_sync_bundle` ve RPC yanıtlarından gelen `ad_state` / `ad_policy`
 ///   verilerini uygular.
-/// - Cihaz yüksek su işaretini (`kadro_device_ad_state`) monotonik korur (§8.4).
+/// - Cihaz yüksek su işaretini (`sinavist_device_ad_state`) monotonik korur (§8.4).
 /// - Hoş geldin hediyesi (`claim_welcome_gift`), ödüllü reklam (`claim_ad_reward`)
 ///   ve geçiş reklamı kaydı (`record_interstitial`) işlemlerini sunucuya
 ///   `SyncOutbox` üzerinden gönderir; çevrimdışıyken iyimser olarak yerelde

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/stats/data/league_tiers.dart';
-import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/stats/data/league_tiers.dart';
+import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-/// Görsel Kadro Lig Yolu (4 kademe: Bronz → Gümüş → Altın → Müsteşar).
+/// Görsel Lig Yolu (4 kademe: Bronz → Gümüş → Altın → Müsteşar).
 ///
 /// Açılan kademelerde onay tiki, aktif kademede primary vurgu, altta ilerleme
 /// çubuğu ve `"~X test kaldı"` öngörüsü gösterir.
@@ -39,7 +39,7 @@ class LeagueJourneyCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text('Kadro Lig Yolu', style: textTheme.titleMedium),
+                child: Text('Lig Yolu', style: textTheme.titleMedium),
               ),
               Text(
                 '${analytics.totalXp} XP',

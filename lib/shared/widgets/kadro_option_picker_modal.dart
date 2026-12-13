@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// [KadroOptionPickerModal] içindeki tek bir seçim satırının veri modeli.

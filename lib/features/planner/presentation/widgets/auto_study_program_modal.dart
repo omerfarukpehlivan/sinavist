@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/features/planner/data/services/auto_study_program_generator.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/planner/presentation/widgets/weekly_planner_calendar_grid.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/exam_target_picker_view.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/features/planner/data/services/auto_study_program_generator.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/planner/presentation/widgets/weekly_planner_calendar_grid.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/exam_target_picker_view.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kullanıcının hedef KPSS / MEB-AGS sınavını ve günlük çalışma süresi varyasyonunu (`15–90 dk`)

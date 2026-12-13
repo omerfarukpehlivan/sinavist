@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/utils/exam_utils.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/utils/exam_utils.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 void main() {
   group('Question Model', () {

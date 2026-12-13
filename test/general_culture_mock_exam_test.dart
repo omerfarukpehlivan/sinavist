@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_result_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

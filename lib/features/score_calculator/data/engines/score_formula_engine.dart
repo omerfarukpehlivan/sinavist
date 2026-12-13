@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/score_calculator/data/engines/a_group_score_engine.dart';
-import 'package:kadro/features/score_calculator/data/engines/dhbt_score_engine.dart';
-import 'package:kadro/features/score_calculator/data/engines/ekpss_score_engine.dart';
-import 'package:kadro/features/score_calculator/data/engines/meb_ags_score_engine.dart';
-import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/score_calculator/data/engines/a_group_score_engine.dart';
+import 'package:sinavist/features/score_calculator/data/engines/dhbt_score_engine.dart';
+import 'package:sinavist/features/score_calculator/data/engines/ekpss_score_engine.dart';
+import 'package:sinavist/features/score_calculator/data/engines/meb_ags_score_engine.dart';
+import 'package:sinavist/features/score_calculator/data/kpss_score_calculator.dart';
 
 /// Çoklu KPSS & MEB-AGS puan hesaplama motorlarının modlarını tanımlar.
 ///

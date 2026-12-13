@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Kadro uygulamasının "Tuğrul Kobaltı & Anadolu Altını" tasarım tokenları ve tema yapılandırması.
+/// Sınavist uygulamasının "Tuğrul Kobaltı & Anadolu Altını" tasarım tokenları ve tema yapılandırması.
 ///
 /// Renk dünyası doğrudan Tuğrul karakter illüstrasyonlarından türetilmiştir:
 /// Canlı Kobalt Mavisi (#2140D4), Zümrüt Yeşili (#0E9F6E), Anadolu Altını (#E28400)

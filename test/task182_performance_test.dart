@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/current_affairs/data/current_affairs_repository.dart';
-import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
+import 'package:sinavist/features/current_affairs/data/current_affairs_repository.dart';
+import 'package:sinavist/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

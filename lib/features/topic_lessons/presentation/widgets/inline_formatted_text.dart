@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
 
 /// Konu anlatımı metinlerindeki satır içi `**kalın**`, `*italik*` ve (TASK-172)
 /// `$...$` matematik biçimlendirmesini

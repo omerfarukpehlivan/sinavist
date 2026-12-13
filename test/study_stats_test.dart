@@ -2,14 +2,14 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/stats/presentation/quiz_history_screen.dart';
-import 'package:kadro/features/stats/presentation/quiz_session_detail_screen.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/stats/presentation/quiz_history_screen.dart';
+import 'package:sinavist/features/stats/presentation/quiz_session_detail_screen.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
 
 void main() {
   group('StudyStatsNotifier ve Canlı State Entegrasyon Testleri', () {
@@ -41,7 +41,7 @@ void main() {
         expect(container.read(studyStatsProvider).totalXp, equals(0));
         expect(
           container.read(studyStatsProvider).leagueTier,
-          equals('Bronz Kadro'),
+          equals('Bronz Lig'),
         );
         expect(
           container.read(studyStatsProvider).weakestLesson,
@@ -194,7 +194,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('Bronz Kadro'), findsWidgets);
+        expect(find.text('Bronz Lig'), findsWidgets);
         expect(find.text('0 XP'), findsWidgets);
         expect(find.text('1 Gün Seri'), findsOneWidget);
         expect(find.byType(BarChart), findsOneWidget);
@@ -203,12 +203,12 @@ void main() {
         expect(find.text('TAR · Tarih'), findsOneWidget);
         expect(find.text('Çözülen Testler Arşivi (0)'), findsOneWidget);
 
-        // TASK-38: KPSS Başarım Rozetleri ve Haftalık Kadro Ligi
+        // TASK-38: KPSS Başarım Rozetleri ve Haftalık Lig
         expect(find.text('KPSS Başarım Rozetleri'), findsOneWidget);
         // Birleşik katalog: açık sayacı ve rozetler (ikon + ipucu) görünür.
         expect(find.text('0 / 27 Açık'), findsOneWidget);
         expect(find.byTooltip('İlk Adım · 0/1 Soru'), findsOneWidget);
-        expect(find.text('Haftalık Kadro Ligi'), findsOneWidget);
+        expect(find.text('Haftalık Lig'), findsOneWidget);
       },
     );
 

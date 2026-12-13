@@ -1,5 +1,5 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 /// Ders → konu → 10'luk test sayısı (`TASK-197`).
 ///

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Ağ veya sunucu kaynaklı hata durumlarında Tuğrul maskotu ve "Tekrar Dene"

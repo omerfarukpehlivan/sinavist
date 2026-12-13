@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
+import 'package:sinavist/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/map_practice/data/models/map_challenge.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
-import 'package:kadro/shared/widgets/turkey_map/turkey_map.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/map_practice/data/models/map_challenge.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_confirm_dialog.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// İnteraktif Harita Pratiği ve Soru Çözüm Ekranı

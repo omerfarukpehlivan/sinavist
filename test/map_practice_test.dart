@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/map_practice/data/map_practice_data.dart';
-import 'package:kadro/features/map_practice/data/map_practice_repository.dart';
-import 'package:kadro/features/map_practice/data/models/map_challenge.dart';
-import 'package:kadro/features/map_practice/presentation/map_challenge_screen.dart';
-import 'package:kadro/features/map_practice/presentation/map_practice_hub_screen.dart';
-import 'package:kadro/shared/widgets/turkey_map/turkey_map.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_data.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_repository.dart';
+import 'package:sinavist/features/map_practice/data/models/map_challenge.dart';
+import 'package:sinavist/features/map_practice/presentation/map_challenge_screen.dart';
+import 'package:sinavist/features/map_practice/presentation/map_practice_hub_screen.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map.dart';
 
 void main() {
   group('MapPractice Model & Logic Birim Testleri', () {

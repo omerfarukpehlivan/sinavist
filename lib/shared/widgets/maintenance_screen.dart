@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/app_config_service.dart';
-import 'package:kadro/core/config/app_remote_config.dart';
+import 'package:sinavist/core/config/app_config_service.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Sistem bakımdayken tüm ekranları kilitleyen ve kullanıcıya bilgilendirme

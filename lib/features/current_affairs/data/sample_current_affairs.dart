@@ -1,4 +1,4 @@
-import 'package:kadro/features/current_affairs/data/models/current_affairs_bulletin.dart';
+import 'package:sinavist/features/current_affairs/data/models/current_affairs_bulletin.dart';
 
 /// Çevrimdışı ve ilk kurulumda anında erişilebilen aylık KPSS Güncel Bilgiler bülteni arşivi (`TASK-160`).
 ///

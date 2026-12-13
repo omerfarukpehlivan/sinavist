@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/features/flashcards/data/flashcard_review_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Rozetlerin `StudyStatsState`'te bulunmayan, hesap bazlı sayaçları.

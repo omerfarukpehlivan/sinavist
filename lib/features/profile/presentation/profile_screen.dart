@@ -2,30 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/auth/presentation/auth_screen.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/profile/presentation/widgets/achievement_showcase.dart';
-import 'package:kadro/features/profile/presentation/widgets/candidate_hero_card.dart';
-import 'package:kadro/features/profile/presentation/widgets/profile_metrics_card.dart';
-import 'package:kadro/features/profile/presentation/widgets/profile_privacy_tiles.dart';
-import 'package:kadro/features/quiz/data/models/quiz_font_size.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/reports/presentation/admin_reports_screen.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
-import 'package:kadro/shared/widgets/kadro_option_picker_modal.dart';
-import 'package:kadro/shared/widgets/kadro_settings_card.dart';
-import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
-import 'package:kadro/shared/widgets/page_header.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/target_exam_selector_bottom_sheet.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/auth/presentation/auth_screen.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/profile/presentation/widgets/achievement_showcase.dart';
+import 'package:sinavist/features/profile/presentation/widgets/candidate_hero_card.dart';
+import 'package:sinavist/features/profile/presentation/widgets/profile_metrics_card.dart';
+import 'package:sinavist/features/profile/presentation/widgets/profile_privacy_tiles.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_font_size.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/reports/presentation/admin_reports_screen.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/kadro_confirm_dialog.dart';
+import 'package:sinavist/shared/widgets/kadro_option_picker_modal.dart';
+import 'package:sinavist/shared/widgets/kadro_settings_card.dart';
+import 'package:sinavist/shared/widgets/legal_document_viewer_screen.dart';
+import 'package:sinavist/shared/widgets/page_header.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/target_exam_selector_bottom_sheet.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Profil sekmesi: Sınavist PRO durumu, hedef sınav ve uygulama tercihleri.
@@ -464,6 +464,20 @@ class ProfileScreen extends ConsumerWidget {
             ),
             onTap: () => LegalDocumentViewerScreen.showTermsOfService(context),
           ),
+          ListTile(
+            key: const ValueKey('profile_official_sources_tile'),
+            leading: const PhosphorIcon(
+              PhosphorIconsRegular.bank,
+              size: 20,
+            ),
+            title: const Text('Resmî Bilgi Kaynakları & Sorumluluk Reddi'),
+            subtitle: const Text('ÖSYM, Mevzuat ve MEB (.gov.tr) bağlantıları'),
+            trailing: const PhosphorIcon(
+              PhosphorIconsRegular.caretRight,
+              size: 16,
+            ),
+            onTap: () => _showOfficialSourcesDialog(context),
+          ),
           const AdPrivacyOptionsTile(),
           ListTile(
             key: const ValueKey('profile_report_ad_tile'),
@@ -603,6 +617,75 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   /// Apple App Review 2.5.18: Uygunsuz reklam bildirimi için destek e-postasını açar.
+  Future<void> _showOfficialSourcesDialog(BuildContext context) async {
+    const sources = <(String, String, String)>[
+      (
+        'ÖSYM (KPSS & E-KPSS Kılavuzları ve Takvim)',
+        'https://www.osym.gov.tr',
+        'Sınav takvimi, kılavuz kuralları, soru sayısı ve süre düzeni',
+      ),
+      (
+        'T.C. Mevzuat Bilgi Sistemi',
+        'https://www.mevzuat.gov.tr',
+        'Anayasa, kanunlar ve Vatandaşlık mevzuat bilgileri',
+      ),
+      (
+        'Millî Eğitim Bakanlığı (MEB)',
+        'https://www.meb.gov.tr',
+        'Eğitim ve müfredat referans bilgileri',
+      ),
+    ];
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogCtx) {
+        final theme = Theme.of(dialogCtx);
+        return AlertDialog(
+          title: const Text('Resmî Bilgi Kaynakları'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Sınavist bağımsız bir sınav hazırlık uygulamasıdır; herhangi bir devlet kurumunu temsil etmez, ÖSYM, MEB veya başka bir resmî kurumla bağlantısı yoktur. Sorular özgün olarak hazırlanmıştır.',
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 12),
+                for (final (title, url, desc) in sources)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    title: Text(
+                      title,
+                      style: theme.textTheme.labelLarge,
+                    ),
+                    subtitle: Text('$desc\n$url'),
+                    trailing: const PhosphorIcon(
+                      PhosphorIconsRegular.arrowSquareOut,
+                      size: 18,
+                    ),
+                    onTap: () async {
+                      await launchUrl(
+                        Uri.parse(url),
+                        mode: LaunchMode.externalApplication,
+                      );
+                    },
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogCtx).pop(),
+              child: const Text('Kapat'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Future<void> _reportInappropriateAd(BuildContext context) async {
     final uri = Uri(
       scheme: 'mailto',

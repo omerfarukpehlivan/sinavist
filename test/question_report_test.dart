@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/reports/data/models/question_report.dart';
-import 'package:kadro/features/reports/data/question_report_repository.dart';
-import 'package:kadro/features/reports/presentation/admin_reports_screen.dart';
-import 'package:kadro/features/reports/presentation/report_question_bottom_sheet.dart';
-import 'package:kadro/shared/widgets/kadro_dropdown.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/reports/data/models/question_report.dart';
+import 'package:sinavist/features/reports/data/question_report_repository.dart';
+import 'package:sinavist/features/reports/presentation/admin_reports_screen.dart';
+import 'package:sinavist/features/reports/presentation/report_question_bottom_sheet.dart';
+import 'package:sinavist/shared/widgets/kadro_dropdown.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

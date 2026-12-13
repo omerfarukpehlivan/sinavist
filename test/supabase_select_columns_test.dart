@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/config/app_config_service.dart';
-import 'package:kadro/features/current_affairs/data/current_affairs_repository.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
+import 'package:sinavist/core/config/app_config_service.dart';
+import 'package:sinavist/features/current_affairs/data/current_affairs_repository.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/topic_lessons/data/topic_lesson_repository.dart';
 
 /// TASK-182 güvenlik ağı: Repository'lerdeki `.select('a, b, c')` kolon
 /// listelerinin her birinin şemada (`docs/supabase_schema.sql` +

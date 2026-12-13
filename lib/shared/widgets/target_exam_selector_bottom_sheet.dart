@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/exam_target_picker_view.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/exam_target_picker_view.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kullanıcının hazırlandığı KPSS / MEB-AGS sınavını ve tüm boyutlarını

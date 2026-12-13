@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_painters.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_painters.dart';
 
 /// Çizim yüzeyi. `Listener` ham işaretçi olaylarını kullanır (`GestureDetector`'ın
 /// 18 px kaydırma eşiği çizginin başını yutardı).

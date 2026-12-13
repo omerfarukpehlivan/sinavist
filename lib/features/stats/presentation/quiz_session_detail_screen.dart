@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Çözülen bir test oturumunun karne ve analitik detay ekranı.

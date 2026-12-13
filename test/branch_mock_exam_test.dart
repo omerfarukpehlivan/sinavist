@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/exams/data/branch_mock_exam_generator.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/exams/data/branch_mock_exam_generator.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/presentation/exams_screen.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

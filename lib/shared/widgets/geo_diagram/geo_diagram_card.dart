@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/diagram_card_shell.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/diagram_card_shell.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'geo_diagram.dart';

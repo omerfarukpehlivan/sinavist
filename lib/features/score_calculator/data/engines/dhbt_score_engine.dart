@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/score_calculator/data/engines/score_formula_engine.dart';
-import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/score_calculator/data/engines/score_formula_engine.dart';
+import 'package:sinavist/features/score_calculator/data/kpss_score_calculator.dart';
 
 /// KPSS DHBT (`KPSSP122`, `KPSSP123`, `KPSSP124`) puan hesaplama motoru (`TASK-135`).
 ///

@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/core/utils/leitner_scheduler.dart';
-import 'package:kadro/features/mistakes/data/mistake_sync_rules.dart';
-import 'package:kadro/features/mistakes/data/models/mistake_review_entry.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/core/utils/leitner_scheduler.dart';
+import 'package:sinavist/features/mistakes/data/mistake_sync_rules.dart';
+import 'package:sinavist/features/mistakes/data/models/mistake_review_entry.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 
 /// Testlerde yanlış çözülen soruları Leitner (`1·3·7·14 gün`) kutu durumlarıyla
 /// bellekte, yerel depoda ([LocalStorageService]) ve Supabase'de yöneten repository.

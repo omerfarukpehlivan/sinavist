@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

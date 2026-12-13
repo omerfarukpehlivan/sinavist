@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:kadro/features/profile/data/models/achievement_badge.dart';
+import 'package:sinavist/features/profile/data/models/achievement_badge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Kutlama penceresinin "daha önce gösterildi" kaydı.
@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AchievementCelebrationStore {
   AchievementCelebrationStore._();
 
-  static String _key(String scope) => 'kadro_achievements_seen_$scope';
+  static String _key(String scope) => 'sinavist_achievements_seen_$scope';
 
   /// Bu oturumda ilk kez kazanılan rozetleri döner ve "gösterildi" olarak
   /// kaydeder. Kayıt yoksa (ilk çalıştırma) hiçbir rozet döndürmez.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/shared/widgets/geo_diagram/geo_diagram.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/shared/widgets/geo_diagram/geo_diagram.dart';
 
 void main() {
   group('GeoDiagram Model & Preset Birim Testleri', () {

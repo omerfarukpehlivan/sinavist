@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/app_remote_config.dart';
-import 'package:kadro/core/config/supabase_config.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
 
 /// Supabase `public.app_config` tablosundan uzaktan konfigürasyonu okuyan servis (TASK-94).
 ///

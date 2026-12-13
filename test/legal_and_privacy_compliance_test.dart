@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/legal/legal_documents.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
+import 'package:sinavist/core/legal/legal_documents.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/shared/widgets/legal_document_viewer_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

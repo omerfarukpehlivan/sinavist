@@ -7,7 +7,7 @@
 // Kaynak:  docs/legal/{gizlilik,kullanim-kosullari,cerez-politikasi}.md
 //          docs/legal/legal-config.json ({{alan}} değerleri)
 // Çıktı:   lib/core/legal/legal_texts.g.dart            (mobil)
-//          ../kadro-web/src/domain/legal-texts.generated.ts (web, depo yan yanaysa)
+//          ../sinavist-web/src/domain/legal-texts.generated.ts (web, depo yan yanaysa)
 //
 // Markdown alt kümesi: "# Başlık", "## Bölüm", paragraf, "- madde",
 // son satırda "Son güncelleme: ...". Elle düzenleme yapılmaz; kaynağı değiştirip yeniden üretin.
@@ -18,7 +18,7 @@ import path from 'node:path';
 
 const repoRoot = path.resolve(import.meta.dirname, '..', '..');
 const legalDir = path.join(repoRoot, 'docs', 'legal');
-const webRoot = path.resolve(repoRoot, '..', 'kadro-web');
+const webRoot = path.resolve(repoRoot, '..', 'sinavist-web');
 const checkOnly = process.argv.includes('--check');
 
 const config = JSON.parse(fs.readFileSync(path.join(legalDir, 'legal-config.json'), 'utf8'));

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/home/data/home_greeting.dart';
+import 'package:sinavist/features/home/data/home_greeting.dart';
 
 void main() {
   group('HomeGreeting saate göre selam', () {

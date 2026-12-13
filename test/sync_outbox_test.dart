@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/utils/uuid_v4.dart';
-import 'package:kadro/features/stats/data/sync_outbox.dart';
+import 'package:sinavist/core/utils/uuid_v4.dart';
+import 'package:sinavist/features/stats/data/sync_outbox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// TASK-187: Kalıcı gönderim kuyruğu (outbox) davranış testleri.

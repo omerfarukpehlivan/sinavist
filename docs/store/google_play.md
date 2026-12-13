@@ -46,10 +46,15 @@ Sınav tarihine ve tempona göre günlük program, isteğe bağlı hatırlatma.
 Hesabınla giriş yaptığında ilerlemen sinavist.com.tr ile eşitlenir.
 
 💎 ÜCRETSİZ VE SINAVİST PRO
-Günde 30 soru ücretsizdir; kısa bir reklam izleyerek +20 soru kazanabilirsin. Sınavist PRO ile sınırsız soru ve tüm denemeler açılır. PRO; aylık, yıllık (otomatik yenilenir, Google Play'den istediğin zaman iptal edilebilir) veya sınava kadar tek seferlik ödeme olarak sunulur.
+Günde 30 soru ücretsizdir; kısa bir reklam izleyerek +20 soru kazanabilirsin. Sınavist PRO ile sınırsız soru ve tüm denemeler açılır. PRO; aylık, 6 aylık veya yıllık abonelik olarak sunulur (otomatik yenilenir, Google Play'den istediğin zaman iptal edilebilir).
 
-ℹ️ ÖNEMLİ BİLGİ
-Sınavist bağımsız bir hazırlık uygulamasıdır; ÖSYM, MEB veya herhangi bir resmî kurumla bağlantısı yoktur. Sorular ÖSYM'nin çıkmış soruları değil, sınav formatına uygun hazırlanmış özgün sorulardır. Belirli bir puan veya atama garantisi verilmez.
+ℹ️ SORUMLULUK REDDİ VE RESMÎ BİLGİ KAYNAKLARI
+Sınavist bağımsız bir sınav hazırlık uygulamasıdır; herhangi bir devlet kurumunu temsil etmez ve ÖSYM, MEB veya herhangi bir resmî kurumla bağlantısı yoktur. Uygulamadaki sorular ÖSYM'nin çıkmış soruları değil, sınav formatına uygun hazırlanmış özgün sorulardır. Belirli bir puan veya atama garantisi verilmez.
+
+Uygulamada yer alan KPSS / E-KPSS sınav takvimi, kılavuz kuralları, süre/puan hesaplama bilgileri ve mevzuat içerikleri aşağıdaki resmî kamu kaynakları referans alınarak hazırlanmaktadır:
+• ÖSYM (KPSS & E-KPSS kılavuzları, sınav takvimi ve sınav düzeni): https://www.osym.gov.tr
+• T.C. Mevzuat Bilgi Sistemi (Anayasa ve Vatandaşlık mevzuatı): https://www.mevzuat.gov.tr
+• Millî Eğitim Bakanlığı (MEB müfredat ve eğitim bilgileri): https://www.meb.gov.tr
 
 Gizlilik Politikası: https://sinavist.com.tr/gizlilik
 Hesap silme: https://sinavist.com.tr/hesap-silme

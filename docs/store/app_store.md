@@ -16,7 +16,7 @@ kpss,ekpss,e-kpss,genel yetenek,genel kültür,deneme,lisans,önlisans,ortaöğr
 
 ## Açıklama (≤4000)
 `google_play.md` içindeki uzun açıklama kullanılır; yalnızca şu cümle değişir:
-"PRO; aylık, yıllık (otomatik yenilenir, Apple Kimliği ayarlarından istediğin zaman iptal edilebilir) veya sınava kadar tek seferlik ödeme olarak sunulur."
+"PRO; aylık, 6 aylık veya yıllık abonelik olarak sunulur (otomatik yenilenir, Apple Kimliği ayarlarından istediğin zaman iptal edilebilir)."
 (Mağaza adı geçen "Google Play" ifadesi App Store'da kullanılmaz.)
 
 ## Yenilikler (≤4000)

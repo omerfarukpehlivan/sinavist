@@ -1,13 +1,13 @@
 import 'dart:ui';
 
-import 'package:kadro/core/utils/figure_svg.dart';
-import 'package:kadro/core/utils/math_text.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/shared/widgets/climate_chart/climate_chart_models.dart';
-import 'package:kadro/shared/widgets/geo_diagram/geo_diagram_models.dart';
-import 'package:kadro/shared/widgets/population_pyramid/population_pyramid_models.dart';
-import 'package:kadro/shared/widgets/sun_diagram/sun_diagram_models.dart';
-import 'package:kadro/shared/widgets/turkey_map/turkey_map_models.dart';
+import 'package:sinavist/core/utils/figure_svg.dart';
+import 'package:sinavist/core/utils/math_text.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/shared/widgets/climate_chart/climate_chart_models.dart';
+import 'package:sinavist/shared/widgets/geo_diagram/geo_diagram_models.dart';
+import 'package:sinavist/shared/widgets/population_pyramid/population_pyramid_models.dart';
+import 'package:sinavist/shared/widgets/sun_diagram/sun_diagram_models.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map_models.dart';
 
 /// KPSS çalışma uygulamasındaki tek bir soruyu temsil eden model.
 ///

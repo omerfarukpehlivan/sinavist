@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/quiz/data/models/active_attempt.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/sync_outbox.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/active_attempt.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/stats/data/sync_outbox.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Yarım kalan testi cihazda ve bulutta saklayan depo (`TASK-187`).
@@ -39,7 +39,7 @@ class ActiveAttemptRepository {
   static ActiveAttempt? _pendingCloud;
 
   static String _storageKey(String? userId) =>
-      'kadro_active_attempt_v1_${(userId == null || userId.isEmpty) ? 'guest' : userId}';
+      'sinavist_active_attempt_v1_${(userId == null || userId.isEmpty) ? 'guest' : userId}';
 
   String? get _userId => SupabaseConfig.clientOrNull?.auth.currentUser?.id;
 

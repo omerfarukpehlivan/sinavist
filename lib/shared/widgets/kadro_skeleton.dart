@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/responsive_grid.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/responsive_grid.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 
 /// İçerik yüklenirken kullanılan, Flutter'ın yerleşik animasyonuyla yumuşak
 /// opaklık nabzı üreten tekil iskelet kutusu (`TASK-181`).

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
 
 void main() {
   test('KPSS Genel Kültür dersleri toplam 60 soru olmalı', () {

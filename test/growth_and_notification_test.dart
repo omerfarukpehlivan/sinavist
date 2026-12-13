@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/in_app_review_service.dart';
-import 'package:kadro/core/services/notification_service.dart';
+import 'package:sinavist/core/services/in_app_review_service.dart';
+import 'package:sinavist/core/services/notification_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

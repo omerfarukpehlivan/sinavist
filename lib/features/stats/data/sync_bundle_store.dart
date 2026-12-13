@@ -16,9 +16,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SyncBundleStore {
   const SyncBundleStore();
 
-  static const String _sincePrefix = 'kadro_sync_bundle_since_v1_';
-  static const String _pendingImportKey = 'kadro_guest_import_pending_v1';
-  static const String _importDoneKey = 'kadro_guest_import_done_v1';
+  static const String _sincePrefix = 'sinavist_sync_bundle_since_v1_';
+  static const String _pendingImportKey = 'sinavist_guest_import_pending_v1';
+  static const String _importDoneKey = 'sinavist_guest_import_done_v1';
 
   Future<DateTime?> loadSince(String userId) async {
     final prefs = await SharedPreferences.getInstance();

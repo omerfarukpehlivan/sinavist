@@ -1,9 +1,9 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/data/models/scratchpad_document.dart';
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
+import 'package:sinavist/features/quiz/data/models/scratchpad_document.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
 
 /// Tema renklerinden üretilen çizim paleti (§3.5). Değer eşitliği önbellek anahtarıdır.
 ///

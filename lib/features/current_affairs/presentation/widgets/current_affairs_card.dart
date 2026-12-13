@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/features/current_affairs/data/models/current_affairs_bulletin.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/features/current_affairs/data/models/current_affairs_bulletin.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Tek bir aylık güncel bilgiler maddesini kategori etiketi, ÖSYM soru potansiyeli

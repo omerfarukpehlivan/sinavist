@@ -234,7 +234,14 @@ class AdService {
       loadRewardedAd();
       return;
     }
-    await MobileAds.instance.initialize().timeout(const Duration(seconds: 5));
+    try {
+      await MobileAds.instance.initialize().timeout(const Duration(seconds: 5));
+    } on TimeoutException {
+      // Yavaş cihaz/ağda (soğuk WebView + adaptör başlatma) 5 sn aşılabilir.
+      // SDK arka planda başlatmayı sürdürür ve reklam istekleri sıraya alınır;
+      // zaman aşımını hata sayıp oturum boyunca reklamları kapatmıyoruz.
+      debugPrint('AdMob initialize 5 sn içinde bitmedi; arka planda sürüyor.');
+    }
     _isInitialized = true;
     loadRewardedAd();
   }

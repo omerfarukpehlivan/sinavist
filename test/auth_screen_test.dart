@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/auth/presentation/auth_screen.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/auth/presentation/auth_screen.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

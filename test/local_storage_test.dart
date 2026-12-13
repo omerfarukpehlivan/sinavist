@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

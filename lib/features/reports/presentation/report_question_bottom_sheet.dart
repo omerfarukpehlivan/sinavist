@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/reports/data/models/question_report.dart';
-import 'package:kadro/features/reports/data/question_report_repository.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_dropdown.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/reports/data/models/question_report.dart';
+import 'package:sinavist/features/reports/data/question_report_repository.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_dropdown.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Test esnasında kullanıcının hatalı soruyu sebep ve isteğe bağlı not ile

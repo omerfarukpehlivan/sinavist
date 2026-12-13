@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- isShrinkResources=true yalnızca Java/Kotlin/XML'den referans verilen
+     kaynakları tutar. Dart kodundan adıyla çağrılan kaynaklar (ör.
+     flutter_local_notifications'ın `@drawable/ic_stat_notification` ikonu)
+     burada açıkça korunmalıdır; aksi hâlde release paketinden silinir ve
+     bildirim eklentisi `invalid_icon` hatasıyla başlatılamaz. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_notification" />

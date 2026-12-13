@@ -717,7 +717,7 @@ class UserAdState {
   );
 }
 
-/// Cihaz düzeyinde yüksek su işareti (`kadro_device_ad_state`, `docs/ad_policy.md` §8.4).
+/// Cihaz düzeyinde yüksek su işareti (`sinavist_device_ad_state`, `docs/ad_policy.md` §8.4).
 ///
 /// Yeni hesap açarak veya oturumu kapatıp açarak balayını yeniden başlatmayı önler.
 class DeviceAdWatermark {

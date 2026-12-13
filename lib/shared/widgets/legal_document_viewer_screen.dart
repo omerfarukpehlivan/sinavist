@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/legal/legal_documents.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/core/legal/legal_documents.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kullanıcının Gizlilik Politikası, KVKK ve Kullanım Koşullarını internet olmasa dahi

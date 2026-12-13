@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

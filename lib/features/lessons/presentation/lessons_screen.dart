@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/quiz/presentation/widgets/resume_attempt_card.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/current_affairs/presentation/current_affairs_screen.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/lessons/presentation/widgets/lesson_progress_ring.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/responsive_grid.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/resume_attempt_card.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/current_affairs/presentation/current_affairs_screen.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/lessons/presentation/widgets/lesson_progress_ring.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/responsive_grid.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Dersler sekmesi: 4 KPSS Genel Kültür dersinin kendi karakter dünyası ve ağırlık dağılımı.
@@ -27,16 +27,17 @@ class LessonsScreen extends ConsumerWidget {
     final curriculum = ref.watch(activeCurriculumProvider);
     final activeLessons = curriculum.activeLessons;
     final upcomingLessons = curriculum.upcomingLessons;
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
-    final columns = screenWidth >= 1200 ? 3 : (screenWidth >= 720 ? 2 : 1);
+    final columns = ResponsiveBreakpoints.gridColumns(
+      context,
+      mobile: 1,
+      tablet: 2,
+      largeTablet: 3,
+    );
     final gridRunSpacing = columns == 1 ? 10.0 : 12.0;
 
-    return ResponsiveContentWrapper(
-      maxWidth: isLargeTablet ? 1240 : 720,
-      padding: EdgeInsets.zero,
-      child: Scrollbar(
-        child: ListView(
+    return ResponsivePageFrame(
+      showScrollbar: true,
+      child: ListView(
           padding: AppSpacing.pagePadding(context),
           children: [
             // Yarım kalan test varsa en üstte (TASK-187)
@@ -76,7 +77,6 @@ class LessonsScreen extends ConsumerWidget {
             const SizedBox(height: 24),
           ],
         ),
-      ),
     );
   }
 }

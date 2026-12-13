@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/current_affairs/data/models/current_affairs_bulletin.dart';
-import 'package:kadro/features/current_affairs/data/sample_current_affairs.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/current_affairs/data/models/current_affairs_bulletin.dart';
+import 'package:sinavist/features/current_affairs/data/sample_current_affairs.dart';
 
 /// Uzak veri kaynağından (`public.current_affairs_bulletins`) satır listesi döndüren
 /// test edilebilir fetcher fonksiyon imzası.

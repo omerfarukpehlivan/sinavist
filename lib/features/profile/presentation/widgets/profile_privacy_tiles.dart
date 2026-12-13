@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/core/services/notification_service.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/notification_service.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Profil > Uygulama: "Günlük hatırlatma" anahtarı (TASK-164).

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/offline_download_service.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/lessons/data/pool_test_counts.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
+import 'package:sinavist/core/services/offline_download_service.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/lessons/data/pool_test_counts.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kullanıcının seçili sınav boyutlarını temsil eden merkezi [ExamSelection] provider'ı.

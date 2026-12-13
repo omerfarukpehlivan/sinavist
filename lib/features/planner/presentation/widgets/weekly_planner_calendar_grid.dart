@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/planner/data/services/auto_study_program_generator.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/planner/data/services/auto_study_program_generator.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Haftalık 7 günlük (`Pzt–Paz`) görsel çalışma & dinlenme takvimi (`TASK-159`).

@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/planner/presentation/study_planner_screen.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/planner/presentation/study_planner_screen.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 void main() {
   group('PracticeHubScreen Widget Testleri', () {

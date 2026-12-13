@@ -2,11 +2,11 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
 
 void main() {
   group('StatsAnalyticsCalculator birim testleri', () {
@@ -94,7 +94,7 @@ void main() {
         expect(snap.sparklineNets, equals([4.5, 5.5, 7.5, 8.5]));
         expect(snap.avgSecondsPerQuestion, equals(55));
         expect(snap.isOnExamPace, isTrue);
-        expect(snap.leagueProgress.current.name, equals('Gümüş Kadro'));
+        expect(snap.leagueProgress.current.name, equals('Gümüş Lig'));
         expect(snap.leagueProgress.xpToNext, equals(150));
         expect(snap.estimatedTestsToNextTier, equals(1));
 
@@ -246,14 +246,14 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text('Çalışma İstikrarı'), findsOneWidget);
 
-          // Kadro Lig Yolu
+          // Lig Yolu
           await tester.scrollUntilVisible(
-            find.text('Kadro Lig Yolu'),
+            find.text('Lig Yolu'),
             200,
             scrollable: find.byType(Scrollable).first,
           );
           await tester.pumpAndSettle();
-          expect(find.text('Kadro Lig Yolu'), findsOneWidget);
+          expect(find.text('Lig Yolu'), findsOneWidget);
           expect(tester.takeException(), isNull);
         }
       },

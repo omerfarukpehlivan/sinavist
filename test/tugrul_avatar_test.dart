@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/core/constants/kpss_study_tips.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/core/constants/kpss_study_tips.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 void main() {
   group('StudyTipCategory ve TugrulMood Testleri', () {

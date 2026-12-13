@@ -6,25 +6,25 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kadro — KPSS B Grubu, A Grubu, E-KPSS, DHBT ve MEB-AGS + ÖABT için çoklu sınav hazırlık platformu, ÖSYM çeldirici tuzakları ve akıllı çalışma stüdyosu.">
+  <meta name="description" content="Sınavist — KPSS B Grubu, A Grubu, E-KPSS, DHBT ve MEB-AGS + ÖABT için çoklu sınav hazırlık platformu, ÖSYM çeldirici tuzakları ve akıllı çalışma stüdyosu.">
   <meta name="theme-color" content="#2140D4">
 
   <!-- Open Graph / Sosyal Paylaşım -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kadro — KPSS &amp; MEB-AGS Hazırlık Stüdyosu">
+  <meta property="og:title" content="Sınavist — KPSS &amp; MEB-AGS Hazırlık Stüdyosu">
   <meta property="og:description" content="Çoklu KPSS, ÖABT, DHBT, E-KPSS denemeleri, akıllı tekrar planı ve puan simülasyonu tek çalışma masasında.">
   <meta property="og:locale" content="tr_TR">
 
   <!-- iOS & PWA meta -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Kadro">
+  <meta name="apple-mobile-web-app-title" content="Sınavist">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>Kadro — KPSS &amp; MEB-AGS Hazırlık Platformu</title>
+  <title>Sınavist — KPSS &amp; MEB-AGS Hazırlık Platformu</title>
   <link rel="manifest" href="manifest.json">
 
   <style id="splash-screen-style">
@@ -45,17 +45,17 @@
         background-color: #0C101C;
         color: #F1F5FE;
       }
-      #kadro-loader-card {
+      #sinavist-loader-card {
         background-color: #151B2E !important;
         border-color: #2B3554 !important;
         box-shadow: 0 3px 0 0 #2B3554 !important;
       }
-      #kadro-loader-sub {
+      #sinavist-loader-sub {
         color: #A3AEC8 !important;
       }
     }
 
-    #kadro-loading {
+    #sinavist-loading {
       position: fixed;
       inset: 0;
       display: flex;
@@ -66,7 +66,7 @@
       transition: opacity 220ms ease-out;
     }
 
-    #kadro-loader-card {
+    #sinavist-loader-card {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -81,7 +81,7 @@
       text-align: center;
     }
 
-    #kadro-loader-badge {
+    #sinavist-loader-badge {
       width: 48px;
       height: 48px;
       border-radius: 14px;
@@ -97,18 +97,18 @@
       letter-spacing: -0.5px;
     }
 
-    #kadro-loader-title {
+    #sinavist-loader-title {
       font-size: 18px;
       font-weight: 700;
       color: inherit;
     }
 
-    #kadro-loader-sub {
+    #sinavist-loader-sub {
       font-size: 13px;
       color: #505A74;
     }
 
-    #kadro-loader-bar {
+    #sinavist-loader-bar {
       width: 100%;
       height: 6px;
       border-radius: 999px;
@@ -116,15 +116,15 @@
       overflow: hidden;
     }
 
-    #kadro-loader-bar-fill {
+    #sinavist-loader-bar-fill {
       width: 42%;
       height: 100%;
       border-radius: 999px;
       background-color: #2140D4;
-      animation: kadro-indeterminate 1.25s infinite ease-in-out;
+      animation: sinavist-indeterminate 1.25s infinite ease-in-out;
     }
 
-    @keyframes kadro-indeterminate {
+    @keyframes sinavist-indeterminate {
       0% { transform: translateX(-110%); }
       50% { transform: translateX(70%); }
       100% { transform: translateX(250%); }
@@ -133,7 +133,7 @@
 
   <script id="splash-screen-script">
     function removeSplashFromWeb() {
-      var loader = document.getElementById("kadro-loading");
+      var loader = document.getElementById("sinavist-loading");
       if (loader) {
         loader.style.opacity = "0";
         setTimeout(function () { loader.remove(); }, 230);
@@ -146,13 +146,13 @@
   </script>
 </head>
 <body>
-  <div id="kadro-loading" role="status" aria-live="polite" aria-label="Kadro yükleniyor">
-    <div id="kadro-loader-card">
-      <div id="kadro-loader-badge" aria-hidden="true">K</div>
-      <div id="kadro-loader-title">Kadro Hazırlanıyor</div>
-      <div id="kadro-loader-sub">Çoklu KPSS &amp; MEB-AGS çalışma masası başlatılıyor...</div>
-      <div id="kadro-loader-bar">
-        <div id="kadro-loader-bar-fill"></div>
+  <div id="sinavist-loading" role="status" aria-live="polite" aria-label="Sınavist yükleniyor">
+    <div id="sinavist-loader-card">
+      <div id="sinavist-loader-badge" aria-hidden="true">S</div>
+      <div id="sinavist-loader-title">Sınavist Hazırlanıyor</div>
+      <div id="sinavist-loader-sub">Çoklu KPSS &amp; MEB-AGS çalışma masası başlatılıyor...</div>
+      <div id="sinavist-loader-bar">
+        <div id="sinavist-loader-bar-fill"></div>
       </div>
     </div>
   </div>

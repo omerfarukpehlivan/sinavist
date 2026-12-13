@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/map_practice/data/map_practice_data.dart';
-import 'package:kadro/features/map_practice/data/models/map_challenge.dart';
-import 'package:kadro/shared/widgets/workshop_scope_bridge_banner.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_data.dart';
+import 'package:sinavist/features/map_practice/data/models/map_challenge.dart';
+import 'package:sinavist/shared/widgets/workshop_scope_bridge_banner.dart';
 
 /// Harita Pratik Deposu Soyut Arayüzü (Repository Pattern)
 ///

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

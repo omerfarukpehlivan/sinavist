@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/stats/data/league_tiers.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/stats/data/league_tiers.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 /// KPSS B Grubu hedef soru başı süre: 120 soru / 130 dk ≈ 65 sn.
 ///

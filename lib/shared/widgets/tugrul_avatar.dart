@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:kadro/core/constants/kpss_study_tips.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/core/constants/kpss_study_tips.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Tuğrul (Anadolu Kartalı) maskotunun 17 bağlamsal karakter sahnesi.

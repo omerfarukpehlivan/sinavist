@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
 
-/// Tüm Kadro uygulamasında kullanılan 8pt/4pt tabanlı standart boşluk (spacing/padding/margin) token'ları.
+/// Tüm Sınavist uygulamasında kullanılan 8pt/4pt tabanlı standart boşluk (spacing/padding/margin) token'ları.
 ///
 /// Web/Angular Karşılığı:
 /// Tailwind Spacing Scale (`p-1` (4px), `p-2` (8px), `p-3` (12px), `p-4` (16px), `p-5` (20px), `p-6` (24px))

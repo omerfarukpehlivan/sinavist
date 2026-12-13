@@ -1,6 +1,6 @@
 /// Haftalık lig kademesi (`profiles.league_tier`) için tek kaynak kural.
 ///
-/// Eşikler TASK-24'te tanımlandı, TASK-184 ile web (`kadro-web`
+/// Eşikler TASK-24'te tanımlandı, TASK-184 ile web (`sinavist-web`
 /// `src/domain/league.ts`) aynı kurala bağlandı. İki platformun aynı XP için
 /// aynı kademe adını vermesi `docs/parity_fixtures/league_tier.json` ile
 /// test edilir; eşik değişirse önce o fixture güncellenmelidir.
@@ -44,9 +44,9 @@ class LeagueProgress {
 
 /// Lig kademeleri ve XP → kademe hesabı.
 abstract final class LeagueTiers {
-  static const bronze = LeagueTier(name: 'Bronz Kadro', minXp: 0);
-  static const silver = LeagueTier(name: 'Gümüş Kadro', minXp: 200);
-  static const gold = LeagueTier(name: 'Altın Kadro', minXp: 500);
+  static const bronze = LeagueTier(name: 'Bronz Lig', minXp: 0);
+  static const silver = LeagueTier(name: 'Gümüş Lig', minXp: 200);
+  static const gold = LeagueTier(name: 'Altın Lig', minXp: 500);
   static const top = LeagueTier(name: 'Müsteşar Ligi', minXp: 1000);
 
   /// Artan `minXp` sırasıyla tüm kademeler.

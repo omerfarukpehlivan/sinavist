@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_workspace.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/option_tile.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_workspace.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Karalama kâğıdının alt cevap şeridi: Önceki, A–E şık hapları ve birincil

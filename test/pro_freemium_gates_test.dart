@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/ad_policy_notifier.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/core/services/ad_policy_notifier.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/exams/presentation/exams_screen.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Sabit denemeyi (TASK-190) Supabase yerine bellekten döndüren sahte depo.

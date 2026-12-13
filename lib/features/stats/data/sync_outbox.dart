@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/widgets.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/utils/uuid_v4.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/utils/uuid_v4.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Kuyruktaki bir işlemin sonucu.
@@ -114,7 +114,7 @@ class SyncOutbox with WidgetsBindingObserver {
 
   static final SyncOutbox instance = SyncOutbox._();
 
-  static const String storageKey = 'kadro_sync_outbox_v1';
+  static const String storageKey = 'sinavist_sync_outbox_v1';
 
   /// Kuyruk sınırsız büyümesin diye en eski işlemler bu sayının üstünde atılır.
   static const int maxOps = 200;

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/turkey_map/turkey_map_data.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map_data.dart';
 
 import 'models/map_challenge.dart';
 

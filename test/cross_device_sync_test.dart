@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 void main() {
   setUpAll(() {
@@ -53,7 +53,7 @@ void main() {
         expect(container.read(studyStatsProvider).streakDays, equals(1));
         expect(
           container.read(studyStatsProvider).leagueTier,
-          equals('Bronz Kadro'),
+          equals('Bronz Lig'),
         );
       });
 

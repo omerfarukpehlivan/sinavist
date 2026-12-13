@@ -1,6 +1,6 @@
 import 'dart:ui' show Offset, Rect;
 
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
 
 /// Tek bir kalem/fosforlu/silgi çizgisi. Noktalar tuvalin sol-üstüne göre mantıksal px.
 ///

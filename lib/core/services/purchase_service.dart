@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/config/supabase_config.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -25,25 +25,25 @@ class PurchaseAttemptResult {
 /// Sınavist PRO abonelik planları.
 enum SubscriptionPlan {
   monthly(
-    id: 'kadro_pro_monthly',
+    id: 'sinavist_pro_monthly',
     title: 'Aylık Plan',
-    priceText: '40 ₺ / Ay',
+    priceText: '55 ₺ / Ay',
     subText: 'Dilediğiniz zaman iptal edebilirsiniz',
     badge: null,
   ),
-  yearly(
-    id: 'kadro_pro_yearly',
-    title: 'Yıllık Plan',
-    priceText: '300 ₺ / Yıl',
-    subText: 'Aylık ~25 ₺ (%38 Avantaj)',
-    badge: 'En Çok Tercih Edilen',
+  sixMonth(
+    id: 'sinavist_pro_six_month',
+    title: '6 Aylık Plan',
+    priceText: '250 ₺ / 6 Ay',
+    subText: 'Aylık ~42 ₺ (%24 avantaj)',
+    badge: '%24 avantaj',
   ),
-  lifetime(
-    id: 'kadro_pro_lifetime',
-    title: 'Sınav Dönemi',
-    priceText: '349 ₺',
-    subText: 'Sınav tarihine kadar tek ödeme',
-    badge: 'Dönem Paketi',
+  yearly(
+    id: 'sinavist_pro_yearly',
+    title: 'Yıllık Plan',
+    priceText: '400 ₺ / Yıl',
+    subText: 'Aylık ~33 ₺ (%39 avantaj)',
+    badge: 'Önerilen · %39 avantaj',
   );
 
   final String id;
@@ -149,13 +149,13 @@ class PurchaseService {
         prices[SubscriptionPlan.monthly] =
             current.monthly!.storeProduct.priceString;
       }
+      if (current.sixMonth != null) {
+        prices[SubscriptionPlan.sixMonth] =
+            current.sixMonth!.storeProduct.priceString;
+      }
       if (current.annual != null) {
         prices[SubscriptionPlan.yearly] =
             current.annual!.storeProduct.priceString;
-      }
-      if (current.lifetime != null) {
-        prices[SubscriptionPlan.lifetime] =
-            current.lifetime!.storeProduct.priceString;
       }
       return prices;
     } catch (e) {
@@ -191,11 +191,11 @@ class PurchaseService {
           case SubscriptionPlan.monthly:
             packageToBuy = current.monthly;
             break;
+          case SubscriptionPlan.sixMonth:
+            packageToBuy = current.sixMonth;
+            break;
           case SubscriptionPlan.yearly:
             packageToBuy = current.annual;
-            break;
-          case SubscriptionPlan.lifetime:
-            packageToBuy = current.lifetime;
             break;
         }
 
@@ -206,7 +206,7 @@ class PurchaseService {
           final customerInfo = purchaseResult.customerInfo;
           final active =
               customerInfo.entitlements.active.containsKey('pro') ||
-              customerInfo.entitlements.active.containsKey('kadro_pro');
+              customerInfo.entitlements.active.containsKey('sinavist_pro');
           return PurchaseAttemptResult(isProGranted: active);
         }
       }
@@ -286,7 +286,7 @@ class PurchaseService {
     try {
       final customerInfo = await Purchases.restorePurchases();
       return customerInfo.entitlements.active.containsKey('pro') ||
-          customerInfo.entitlements.active.containsKey('kadro_pro');
+          customerInfo.entitlements.active.containsKey('sinavist_pro');
     } catch (e) {
       debugPrint('Purchases restorePurchases hatası: $e');
       return false;

@@ -44,7 +44,7 @@ class NotificationService {
       }
 
       const AndroidInitializationSettings androidSettings =
-          AndroidInitializationSettings('@mipmap/ic_launcher');
+          AndroidInitializationSettings('@drawable/ic_stat_notification');
 
       // İzin burada istenmez; `enableDailyReminders` çağrılınca istenir.
       const DarwinInitializationSettings iosSettings =

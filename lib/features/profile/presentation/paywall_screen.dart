@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/ad_policy.dart';
-import 'package:kadro/core/services/ad_policy_notifier.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/widgets/paywall_plan_card.dart';
-import 'package:kadro/features/profile/presentation/widgets/subscription_terms_notice.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/core/services/ad_policy.dart';
+import 'package:sinavist/core/services/ad_policy_notifier.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/widgets/paywall_plan_card.dart';
+import 'package:sinavist/features/profile/presentation/widgets/subscription_terms_notice.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Sınavist PRO abonelik seçenekleri ve kota bitimi teklif ekranı (Paywall, `TASK-193`).
@@ -62,10 +62,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     switch (plan) {
       case SubscriptionPlan.monthly:
         return '$livePrice / Ay';
+      case SubscriptionPlan.sixMonth:
+        return '$livePrice / 6 Ay';
       case SubscriptionPlan.yearly:
         return '$livePrice / Yıl';
-      case SubscriptionPlan.lifetime:
-        return livePrice;
     }
   }
 

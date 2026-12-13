@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/config/app_remote_config.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
 
 /// Enum anahtarından tip güvenli şekilde enum değeri çözen ortak yardımcı.
 T _enumFromKey<T extends Enum>(

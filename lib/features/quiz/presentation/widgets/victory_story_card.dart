@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 /// Tuğrul zafer madalyonu ve KPSS başarı özetini sunan paylaşılabilir sonuç kartı.
 class VictoryStoryCard extends StatelessWidget {

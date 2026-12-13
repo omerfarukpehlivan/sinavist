@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:ui' show Offset, PointerDeviceKind;
 
 import 'package:flutter/foundation.dart';
-import 'package:kadro/features/quiz/data/models/scratchpad_document.dart';
-import 'package:kadro/features/quiz/data/models/scratchpad_prefs.dart';
-import 'package:kadro/features/quiz/data/scratchpad_prefs_repository.dart';
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/data/models/scratchpad_document.dart';
+import 'package:sinavist/features/quiz/data/models/scratchpad_prefs.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_prefs_repository.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
 
 /// Karalama kâğıdı çalışma alanının durum denetleyicisi (`TASK-194`).
 ///

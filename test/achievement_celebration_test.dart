@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/profile/data/achievement_celebration_store.dart';
-import 'package:kadro/features/profile/data/models/achievement_badge.dart';
-import 'package:kadro/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/profile/data/achievement_celebration_store.dart';
+import 'package:sinavist/features/profile/data/models/achievement_badge.dart';
+import 'package:sinavist/features/profile/presentation/widgets/achievement_celebration_dialog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 List<AchievementBadge> _badges(int solved) => AchievementBadge.evaluate(

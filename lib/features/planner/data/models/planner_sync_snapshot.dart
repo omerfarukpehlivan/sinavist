@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:kadro/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
 
 /// Çalışma planının ve tamamlanan günlük görevlerin cihazlar ve oturumlar
 /// arasında kalıcı olarak senkronize edilmesini sağlayan durum anlık görüntüsü (Snapshot).

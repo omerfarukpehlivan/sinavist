@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/shared/widgets/exam_target_picker_view.dart';
-import 'package:kadro/shared/widgets/target_exam_selector_bottom_sheet.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/shared/widgets/exam_target_picker_view.dart';
+import 'package:sinavist/shared/widgets/target_exam_selector_bottom_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

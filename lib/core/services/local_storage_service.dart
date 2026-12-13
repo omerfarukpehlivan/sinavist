@@ -1,15 +1,15 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/services/ad_policy.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard_review_progress.dart';
-import 'package:kadro/features/mistakes/data/models/mistake_review_entry.dart';
-import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
+import 'package:sinavist/core/services/ad_policy.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard_review_progress.dart';
+import 'package:sinavist/features/mistakes/data/models/mistake_review_entry.dart';
+import 'package:sinavist/features/planner/data/models/planner_sync_snapshot.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/topic_lessons/data/models/topic_lesson_models.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Misafir modunda ve çevrimdışıyken bile verilerin cihazda kalıcı olarak saklanmasını sağlayan servis.
@@ -17,30 +17,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Angular'daki `localStorage` veya `Ionic Storage` sarmalayıcısının karşılığıdır.
 /// [SharedPreferences] kullanarak JSON formatında yerel depolama yapar.
 class LocalStorageService {
-  static const String _keyUserPreferences = 'kadro_user_preferences';
-  static const String _keyStudyStats = 'kadro_study_stats';
-  static const String _keyMistakes = 'kadro_mistakes';
-  static const String _keyStudyTasks = 'kadro_study_tasks';
-  static const String _keyPlannerCycleDay = 'kadro_planner_cycle_day';
+  static const String _keyUserPreferences = 'sinavist_user_preferences';
+  static const String _keyStudyStats = 'sinavist_study_stats';
+  static const String _keyMistakes = 'sinavist_mistakes';
+  static const String _keyStudyTasks = 'sinavist_study_tasks';
+  static const String _keyPlannerCycleDay = 'sinavist_planner_cycle_day';
   static const String _keyPlannerMaxUnlockedDay =
-      'kadro_planner_max_unlocked_day';
-  static String _keyPlannerDayTasks(int day) => 'kadro_planner_day_tasks_$day';
-  static const String _keyPlannerSnapshot = 'kadro_planner_snapshot';
+      'sinavist_planner_max_unlocked_day';
+  static String _keyPlannerDayTasks(int day) => 'sinavist_planner_day_tasks_$day';
+  static const String _keyPlannerSnapshot = 'sinavist_planner_snapshot';
   static String _keyAccountPlannerSnapshot(String accountKey) =>
-      'kadro_planner_snapshot_${accountKey.trim().toLowerCase()}';
+      'sinavist_planner_snapshot_${accountKey.trim().toLowerCase()}';
   static String _keyAccountUserPrefs(String accountKey) =>
-      'kadro_user_prefs_${accountKey.trim().toLowerCase()}';
+      'sinavist_user_prefs_${accountKey.trim().toLowerCase()}';
   static String _keyFlashcardReviews(String scopeNamespace) =>
-      'kadro_flashcard_reviews_${scopeNamespace.trim().toLowerCase()}';
+      'sinavist_flashcard_reviews_${scopeNamespace.trim().toLowerCase()}';
   static const String _keyCurrentAffairsReadIds =
-      'kadro_current_affairs_read_ids';
+      'sinavist_current_affairs_read_ids';
   static const String _keyCurrentAffairsBookmarkedIds =
-      'kadro_current_affairs_bookmarked_ids';
-  static const String _keyTopicLessonProgress = 'kadro_topic_lesson_progress';
+      'sinavist_current_affairs_bookmarked_ids';
+  static const String _keyTopicLessonProgress = 'sinavist_topic_lesson_progress';
   static String _keyTopicLessonUnitsCache(String lesson, String topic) =>
-      'kadro_topic_lesson_units_${lesson.trim().toLowerCase()}_${topic.trim().toLowerCase()}';
-  static const String _keyDownloadedPackages = 'kadro_downloaded_packages';
-  static const String _keyScratchpadPrefs = 'kadro_scratchpad_prefs_v1';
+      'sinavist_topic_lesson_units_${lesson.trim().toLowerCase()}_${topic.trim().toLowerCase()}';
+  static const String _keyDownloadedPackages = 'sinavist_downloaded_packages';
+  static const String _keyScratchpadPrefs = 'sinavist_scratchpad_prefs_v1';
   static String _keyOfflinePackage(String packageId) =>
       'offline_pkg_$packageId';
 
@@ -382,7 +382,7 @@ class LocalStorageService {
   /// Çalışma planı senkronizasyon anlık görüntüsünü (snapshot) yerel hafızaya kaydeder.
   ///
   /// Belirtilmişse oturum açmış kullanıcı hesabına özel bir anahtarla da
-  /// (`kadro_planner_snapshot_<accountKey>`) yedekler; böylece oturum kapatılıp açıldığında
+  /// (`sinavist_planner_snapshot_<accountKey>`) yedekler; böylece oturum kapatılıp açıldığında
   /// ilerleme kaybolmaz.
   ///
   /// Web/Angular Benzetmesi: `localStorage.setItem('user_planner_snapshot', ...)`
@@ -431,7 +431,7 @@ class LocalStorageService {
 
   /// Oturum kapatıldığında genel cihaz planlayıcı önbelleğini (günlük görevler dahil) temizler.
   ///
-  /// Hesaba özel (`kadro_planner_snapshot_<email>`) ve cihaz kota kayıtları korunur.
+  /// Hesaba özel (`sinavist_planner_snapshot_<email>`) ve cihaz kota kayıtları korunur.
   Future<void> clearActivePlannerCache() async {
     try {
       final prefs = await _getPrefs();
@@ -443,7 +443,7 @@ class LocalStorageService {
 
       final dayKeys = prefs
           .getKeys()
-          .where((k) => k.startsWith('kadro_planner_day_tasks_'))
+          .where((k) => k.startsWith('sinavist_planner_day_tasks_'))
           .toList();
       for (final key in dayKeys) {
         await prefs.remove(key);
@@ -579,9 +579,9 @@ class LocalStorageService {
   // --- 6. Hesap Bazlı İstatistikler & Cihaz Günlük Kota Koruması ---
 
   static String _keyAccountStudyStats(String accountKey) =>
-      'kadro_study_stats_account_${accountKey.trim().toLowerCase()}';
+      'sinavist_study_stats_account_${accountKey.trim().toLowerCase()}';
 
-  static const String _keyDeviceDailyQuota = 'kadro_device_daily_quota';
+  static const String _keyDeviceDailyQuota = 'sinavist_device_daily_quota';
 
   /// Oturum kapansa bile geri dönebilmek için istatistikleri hesap bazlı yedekler.
   ///
@@ -805,7 +805,7 @@ class LocalStorageService {
 
   /// Karalama kâğıdı cihaz tercihlerini ham JSON metni olarak okur (`TASK-194`).
   ///
-  /// Web/Angular Karşılığı: `localStorage.getItem('kadro_web_scratchpad_prefs_v1')`.
+  /// Web/Angular Karşılığı: `localStorage.getItem('sinavist_web_scratchpad_prefs_v1')`.
   Future<String?> loadScratchpadPrefsJson() async {
     try {
       final prefs = await _getPrefs();
@@ -818,7 +818,7 @@ class LocalStorageService {
 
   /// Karalama kâğıdı cihaz tercihlerini JSON metni olarak kaydeder (`TASK-194`).
   ///
-  /// Web/Angular Karşılığı: `localStorage.setItem('kadro_web_scratchpad_prefs_v1', json)`.
+  /// Web/Angular Karşılığı: `localStorage.setItem('sinavist_web_scratchpad_prefs_v1', json)`.
   Future<void> saveScratchpadPrefsJson(String json) async {
     try {
       final prefs = await _getPrefs();
@@ -831,12 +831,12 @@ class LocalStorageService {
 
   // --- 9. Kademeli Reklam Politikası Yerel Durumu & Cihaz Yüksek Su İşareti (TASK-193) ---
 
-  static const String _keyDeviceAdState = 'kadro_device_ad_state';
-  static const String _keyUserAdState = 'kadro_user_ad_state_v1';
-  static const String _keyAdPolicyConfig = 'kadro_ad_policy_config_v1';
-  static const String _keyWarmupNoticeSeen = 'kadro_ad_warmup_notice_seen_v1';
+  static const String _keyDeviceAdState = 'sinavist_device_ad_state';
+  static const String _keyUserAdState = 'sinavist_user_ad_state_v1';
+  static const String _keyAdPolicyConfig = 'sinavist_ad_policy_config_v1';
+  static const String _keyWarmupNoticeSeen = 'sinavist_ad_warmup_notice_seen_v1';
 
-  /// Cihaz düzeyinde yüksek su işaretini okur (`kadro_device_ad_state`).
+  /// Cihaz düzeyinde yüksek su işaretini okur (`sinavist_device_ad_state`).
   Future<DeviceAdWatermark> loadDeviceAdWatermark() async {
     try {
       final prefs = await _getPrefs();
@@ -942,8 +942,8 @@ class LocalStorageService {
   }
 
   /// Test izolasyonu veya fabrika ayarlarına dönüş için aktif oturum anahtarlarını temizler.
-  /// Cihaz günlük kota sayacı (`kadro_device_daily_quota`) ve cihaz reklam
-  /// yüksek su işareti (`kadro_device_ad_state`) suistimali önlemek için korunur.
+  /// Cihaz günlük kota sayacı (`sinavist_device_daily_quota`) ve cihaz reklam
+  /// yüksek su işareti (`sinavist_device_ad_state`) suistimali önlemek için korunur.
   Future<void> clearAll() async {
     try {
       final prefs = await _getPrefs();
@@ -966,12 +966,12 @@ class LocalStorageService {
       await prefs.remove(_keyUserAdState);
       final allKeys = prefs.getKeys();
       for (final key in allKeys) {
-        if (key.startsWith('kadro_planner_day_tasks_') ||
-            key.startsWith('kadro_planner_snapshot_') ||
-            key.startsWith('kadro_user_prefs_') ||
-            key.startsWith('kadro_study_stats_account_') ||
-            key.startsWith('kadro_flashcard_reviews_') ||
-            key.startsWith('kadro_topic_lesson_units_')) {
+        if (key.startsWith('sinavist_planner_day_tasks_') ||
+            key.startsWith('sinavist_planner_snapshot_') ||
+            key.startsWith('sinavist_user_prefs_') ||
+            key.startsWith('sinavist_study_stats_account_') ||
+            key.startsWith('sinavist_flashcard_reviews_') ||
+            key.startsWith('sinavist_topic_lesson_units_')) {
           await prefs.remove(key);
         }
       }

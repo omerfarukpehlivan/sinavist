@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/offline_download_service.dart';
-import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
+import 'package:sinavist/core/services/offline_download_service.dart';
+import 'package:sinavist/core/widgets/test_pdf_export_sheet.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/shared/widgets/kadro_confirm_dialog.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Bir [MockExamBlueprint] şablonu için çevrimdışı indirme paket anahtarını döner.

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 
-import 'package:kadro/shared/widgets/turkey_map/turkey_map.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

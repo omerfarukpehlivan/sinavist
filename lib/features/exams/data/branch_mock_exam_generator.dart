@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
 
 /// Tek bir ders için aktif sınav müfredatındaki (`ExamCurriculum`) resmi soru
 /// sayısına ve konu dağılımına göre süreli branş denemesi üreten motor (`TASK-154`).

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/utils/math_speech.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
+import 'package:sinavist/core/utils/math_speech.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Test ekranındaki şıkların durumunu temsil eden enum.

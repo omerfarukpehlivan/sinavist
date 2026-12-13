@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Telefonlarda alt çekmece (`showModalBottomSheet`), büyük tabletlerde (`>= 900px`)

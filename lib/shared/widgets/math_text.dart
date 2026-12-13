@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
-import 'package:kadro/core/utils/math_speech.dart';
-import 'package:kadro/core/utils/math_text.dart';
+import 'package:sinavist/core/utils/math_speech.dart';
+import 'package:sinavist/core/utils/math_text.dart';
 
 /// Matematik içerebilen metni gösteren bileşen (TASK-172).
 ///

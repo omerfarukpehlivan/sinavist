@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Ders kartlarında dersin çözülen test oranını ve kostümlü Tuğrul portresini (veya ikonunu)

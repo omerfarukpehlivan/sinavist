@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/utils/math_speech.dart';
+import 'package:sinavist/core/utils/math_speech.dart';
 
 /// `TASK-201`: Ekran okuyucu okunuşu mobil ve webde aynıdır.
 void main() {

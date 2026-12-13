@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/core/utils/leitner_scheduler.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard_review_progress.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/core/utils/leitner_scheduler.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard_review_progress.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 
 /// Hap bilgi kartlarının (`Flashcard`) seçili sınav kapsamındaki Leitner
 /// (`1·3·7·14 gün`) aralıklı tekrar ilerlemesini yöneten repository (`TASK-158`).

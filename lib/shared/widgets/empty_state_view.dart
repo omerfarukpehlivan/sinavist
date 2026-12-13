@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Veri bulunmadığında veya liste boş olduğunda gösterilen karakterli boş durum sahnesi.

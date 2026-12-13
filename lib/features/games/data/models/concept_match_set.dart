@@ -1,4 +1,4 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
 
 /// Eşleştirme kart çifti modeli.
 class ConceptPair {

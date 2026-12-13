@@ -1,4 +1,4 @@
-import 'package:kadro/core/utils/exam_utils.dart';
+import 'package:sinavist/core/utils/exam_utils.dart';
 
 /// Ders bazlı net ve doğruluk analizi (Tarih, Coğrafya, Vatandaşlık, Güncel Bilgiler).
 class LessonResult {

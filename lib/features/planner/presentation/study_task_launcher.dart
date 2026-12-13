@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/games/presentation/concept_match_screen.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/map_practice/data/map_practice_repository.dart';
-import 'package:kadro/features/map_practice/presentation/map_challenge_screen.dart';
-import 'package:kadro/features/map_practice/presentation/map_practice_hub_screen.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/games/presentation/concept_match_screen.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_repository.dart';
+import 'package:sinavist/features/map_practice/presentation/map_challenge_screen.dart';
+import 'package:sinavist/features/map_practice/presentation/map_practice_hub_screen.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 
 /// Çalışma planlayıcıdaki herhangi bir [StudyTask] öğesini doğrudan ilgili
 /// gerçek KPSS testine, hap bilgi kartı setine, harita oturumuna veya denemeye

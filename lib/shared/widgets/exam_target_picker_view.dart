@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/shared/widgets/kadro_dropdown.dart';
-import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/shared/widgets/kadro_dropdown.dart';
+import 'package:sinavist/shared/widgets/legal_document_viewer_screen.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// 5 KPSS/MEB-AGS sınav ailesini, öğrenim düzeyini, kapsam profilini, E-KPSS

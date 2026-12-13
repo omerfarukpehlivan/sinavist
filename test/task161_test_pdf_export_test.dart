@@ -3,15 +3,15 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/core/services/pdf/test_pdf_export_service.dart';
-import 'package:kadro/core/widgets/test_pdf_export_sheet.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/core/services/pdf/test_pdf_export_service.dart';
+import 'package:sinavist/core/widgets/test_pdf_export_sheet.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _sampleFigureSvg =
@@ -90,7 +90,7 @@ void main() {
       expect(pdf.questionCount, 5);
       expect(pdf.truncatedCount, 0);
       expect(pdf.pageCount, greaterThanOrEqualTo(3));
-      expect(pdf.fileName, startsWith('kadro-'));
+      expect(pdf.fileName, startsWith('sinavist-'));
       expect(pdf.fileName, endsWith('-a4.pdf'));
     });
 
@@ -317,7 +317,7 @@ void main() {
                             pageCount: 2,
                             questionCount: 120,
                             truncatedCount: 5,
-                            fileName: 'kadro-test-a4.pdf',
+                            fileName: 'sinavist-test-a4.pdf',
                           );
                         },
                         deliveryOverride: (pdf, action) async {

@@ -1,4 +1,4 @@
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
 
 /// KPSS Lisans Genel Kültür müfredatına uygun 200 adet sınav kazandıran
 /// şifreli, kodlamalı ve yüksek verimli hap bilgi kartı havuzu.

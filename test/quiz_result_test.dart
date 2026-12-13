@@ -1,15 +1,15 @@
-import 'package:kadro/features/quiz/presentation/widgets/victory_story_card.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/victory_story_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_result_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

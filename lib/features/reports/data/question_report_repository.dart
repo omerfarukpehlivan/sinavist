@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/network/client_rate_limiter.dart';
-import 'package:kadro/features/reports/data/models/question_report.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/network/client_rate_limiter.dart';
+import 'package:sinavist/features/reports/data/models/question_report.dart';
 
 /// Hatalı soru raporlarını Supabase bulut veritabanına ve çevrimdışı yerel
 /// belleğe ileten repository katmanı (TASK-47 & TASK-90).

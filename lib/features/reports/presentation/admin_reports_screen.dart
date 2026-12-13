@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/reports/data/models/question_report.dart';
-import 'package:kadro/features/reports/data/question_report_repository.dart';
-import 'package:kadro/shared/widgets/empty_state_view.dart';
-import 'package:kadro/shared/widgets/kadro_error_state.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
-import 'package:kadro/shared/widgets/page_header.dart';
-import 'package:kadro/shared/widgets/responsive_grid.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/reports/data/models/question_report.dart';
+import 'package:sinavist/features/reports/data/question_report_repository.dart';
+import 'package:sinavist/shared/widgets/empty_state_view.dart';
+import 'package:sinavist/shared/widgets/kadro_error_state.dart';
+import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
+import 'package:sinavist/shared/widgets/page_header.dart';
+import 'package:sinavist/shared/widgets/responsive_grid.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// İçerik editörü ve yönetici için bildirilen hatalı soruları inceleme ekranı (TASK-47).

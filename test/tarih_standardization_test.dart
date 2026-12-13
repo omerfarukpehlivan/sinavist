@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 void main() {
   group('TASK-84: Tarih Dersi 620 Soru & order_index Standardizasyon Testleri', () {

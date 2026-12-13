@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 /// Sınavist PRO üyeliği gerektiren bir eylem ücretsiz kullanıcı tarafından çağrıldığında fırlatılan özel istisna.
 ///

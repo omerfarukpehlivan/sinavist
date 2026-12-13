@@ -88,7 +88,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-37** | **Ders Filtreli Hap Bilgi Kartları (`FlashcardsScreen` + 4 Ders + XP Kazanımı)** | `sample_flashcards.dart` zenginleştirmesi, `FlashcardsScreen` içine 4 ders filtresi ve öğrenilen kart başına `+15 XP` ödülü eklenmesi | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-38** | **KPSS Başarım Rozetleri (`Achievements`) & Haftalık Kadro Lig Sıralaması (`Leaderboard` — `StatsScreen`)** | `StatsScreen` üzerine 4 KPSS Başarım Rozeti (`İlk Pençe`, `Keskin Nişancı`, `Deneme Fatihi`, `Gümüş Kadro`) ve RPC destekli Liderlik Tablosu kartı | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-39** | **Kalıcı Yerel Depolama Katmanı (`LocalStorageService` + `shared_preferences`)** | Misafir modunda dahi XP, Seri, Günlük Soru Sayısı, Hedefler, Yanlış Defteri ve Çalışma Planı verilerinin cihazda kalıcı saklanması | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-40** | **Kadro PRO 3'lü Paywall & RevenueCat (`purchases_flutter`) Entegrasyonu** | Aylık (89 ₺), İndirimli Yıllık (499 ₺) ve Sınava Kadar Tek Seferlik (349 ₺) satın alma ve PRO durum senkronizasyonu | 🟡 **Kısmi (Web bekliyor: `iyzico` ödeme ertelendi)** | ❌ | ✅ |
+| **TASK-40** | **Kadro PRO 3'lü Paywall & RevenueCat (`purchases_flutter`) Entegrasyonu** | Aylık (55 ₺), 6 Aylık (250 ₺) ve Yıllık (400 ₺) abonelik planları; Google Play + RevenueCat (`kadro_pro` / `default` Offering + Service Account JSON) entegrasyonu ve PRO durum senkronizasyonu | 🟡 **Kısmi (Web bekliyor: `iyzico` ödeme ertelendi; Mobil + Play Console + RevenueCat ✅)** | ❌ | ✅ |
 | **TASK-41** | **AdMob Ödüllü Video Reklam Motoru (`google_mobile_ads`)** | Günlük 30 soru limiti bittiğinde izlenen reklam ile +20 soru hakkı kazandıran gerçek AdMob Rewarded Ad motoru | ✅ **Tamamlandı** | 🚫 | ✅ |
 | **TASK-42** | **200 Soruluk Zengin Çekirdek KPSS Genel Kültür Havuzu** | Tarih (50), Coğrafya (50), Vatandaşlık (50), Güncel Bilgiler (50) özgün soru JSON ve Supabase seed verisinin oluşturulması | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-43** | **Akıllı Çalışma Bildirimleri (`flutter_local_notifications`) & Çökme Takibi (`sentry_flutter`)** | Günlük soru çözme ve seri koruma bildirimleri ile Sentry hata takip entegrasyonu | ✅ **Tamamlandı** | 🚫 | ✅ |
@@ -205,7 +205,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-161** | **Yazdırılabilir A4 Test PDF Oluşturucu — Kadro PRO (`TestPdfExportService`)** | Türkçe karakter uyumlu A4 kitapçık + kodlamalı optik form + cevap anahtarı PDF çıktısı ve `PaywallScreen` PRO kapısı | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-162** | **Çalışma Planlayıcı Sayfası ve Manuel Görev Düzenlemenin Kaldırılması & Ana Sayfada Tüm Günlük Görevlerin Eksiksiz Gösterimi** | Ayrı `StudyPlannerScreen` (`/planner`) sayfasının ve manuel görev ekleme/çıkarma diyaloglarının kaldırılması, planlayıcının doğrudan `HomeScreen` üzerindeki `HomeDailyPlanCard` widget'ına indirgenmesi; başlangıç kurulumundaki otomatik program akışının korunması; karttaki `.take(4)` / `.slice(0, 4)` kısıtlamasının kaldırılarak o günkü tüm görevlerin (örn. 5/5) eksiksiz listelenmesi; görev tamamlandığında anında üzeri çizilme (`line-through`) ve yeşil onay ikonu eşlenmesi | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-163** | **Test Sonu Karnesinde Günlük Görev Akışı & Sıradaki Göreve Kesintisiz Geçiş (`QuizResultScreen` / Flow State)** | Günlük plandan bir görev çözülüp bittiğinde test karnesi başlığında `✓ Günlük Görev Tamamlandı · X/Y` onay rozeti ve yeşil akış bandı gösterilmesi; günün sıradaki görevi varsa tek tıkla doğrudan sıradaki testi başlatan **"Sıradaki Göreve Geç: [Görev] →"** birincil butonu ve **"Ana Sayfaya Dön"** ikincil butonu; günün tüm görevleri bittiğinde ise **"Günü Tamamladın! Ana Sayfaya Dön"** kutlama aksiyonu sunulması | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
-| **TASK-164** | **🚀 Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-compliance` skill denetimi)** | Play Store'a çıkmadan önce zorunlu: canlı `/gizlilik` + `/hesap-silme` sayfaları, hesap silme hatasının kullanıcıya gösterilmesi, AdMob UMP rıza formu, gerçek AdMob/RevenueCat kimliklerinin `--dart-define` ile verilmesi, `POST_NOTIFICATIONS` izni ve izin akışı, Veri Güvenliği formu, 12 test kullanıcısı / 14 gün kapalı test; sonunda `/app-store-audit` yeniden çalıştırılıp kritik bulgu sıfırlanır | 🟡 **Kısmi (Mobil bekliyor)** (web tarafı bitti; mobilde Play Console beyanları, kapalı test ve sürüm kontrolleri açık) | ✅ | ❌ |
+| **TASK-164** | **🚀 Yayın Öncesi Mağaza Uyumluluk Kapısı (`app-store-compliance` skill denetimi)** | Play Store'a çıkmadan önce zorunlu: canlı `/gizlilik` + `/hesap-silme`, AdMob UMP, `--dart-define` kimlikler, `POST_NOTIFICATIONS`, Veri Güvenliği, Play Console 11/11 + Kapalı test (`1 (1.0.0)`), RevenueCat + Play Abonelikler (55/250/400 ₺) | 🟡 **Kısmi (Mobil: Play 11/11, Kapalı Test gönderimi, Abonelikler & RevenueCat ✅ · Kalan: 12 testçi × 14 gün, gerçek cihaz doğrulaması, yeni fiyatlı `1.0.1` AAB & iOS)** | ✅ | ❌ |
 | **TASK-165** | **GY Türkçe Dersinin Aktifleştirilmesi ("Yakında" → Hazır) & GY-GK Kapsam Sorgusu Düzeltmesi** | Canlıdaki 710 Türkçe sorusu (`lisans_gygk`, 11 konu) ile Türkçe'nin KPSS Lisans GY-GK müfredatında diğer dersler gibi açılması (konu testleri, branş denemesi, planlayıcı, pratik merkezi); Matematik "Yakında" kalır; GY-GK modunda GK sorularının buluttan gelmemesine yol açan `contains(exam_scopes)` filtresinin kabul edilen kapsam kümesiyle `overlaps` olarak düzeltilmesi | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-166** | **B Grubunda Tek Profil — "Sadece GK / Tam GY-GK" Ayrımının Kaldırılması** | Gerçek KPSS’de GY ve GK aynı oturumda olduğu için 60/120 seçiminin kaldırılması; B Grubu seçen herkes tüm dersleri görür (Lisans: 4 GK + Türkçe aktif, Matematik Yakında); eski `only_gk` kayıtlarının `full_gygk`’ya normalize edilmesi; Tam GY-GK denemesi Matematik gelene kadar Yakında; `exam_scopes.json` eşleniklik dosyası | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
 | **TASK-167** | **B Grubu Ortak Soru Havuzu — Lisans / Ön Lisans / Ortaöğretim & Alt Düzey Deneme Zor Soru Tavanı** | Üç B Grubu düzeyinin tek GY-GK havuzunu paylaşması (`09` SQL: `b_grubu_gk` / `b_grubu_gygk` etiketleri, Türkçe `education_level` NULL); Türkçe’nin üç düzeyde aktif olması; Ön Lisans/Ortaöğretim denemelerinde bölüm başına zor soru ≤ %15 tavanı; `mock_difficulty_cap.json` eşleniklik dosyası | 🟢 **Tamamlandı (Eşlenik)** | ✅ | ✅ |
@@ -249,11 +249,12 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-205** | **Tarih, Coğrafya ve Vatandaşlık Doğru Şık Dağılımı** | B Grubu'nda doğru şık harfi yığılması giderilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-206** | **Tarih Soruları Okuması & Kaynak Atfı Temizliği** | Paylaşılan İnkılap sorularının kalanı okunur; olgu hataları ve kişi eseri atıfları düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-207** | **KPSS B Tarih Soruları Okuması** | E-KPSS'ye paylaşılmayan Tarih soruları okunur ve hatalar düzeltilir | ✅ **Tamamlandı** | ✅ | ✅ |
-| **TASK-208** | **E-KPSS Engel Grubu İçin KVKK: Açık Rıza & Gizlilik Metni** | Sağlık verisi sayılan engel grubu seçimi açık rızayla alınır; hukuki metinler tamamlanır | 🔄 **Devam Ediyor** (kod & taslak metin iki platformda hazır; `legal-config.json` veri sorumlusu alanları ve hukukçu onayı bekliyor) | ✅ | ✅ |
+| **TASK-208** | **E-KPSS Engel Grubu İçin KVKK: Açık Rıza & Gizlilik Metni** | Sağlık verisi sayılan engel grubu seçimi açık rızayla alınır; hukuki metinler tamamlanır | ✅ **Tamamlandı** (kod + `legal-config.json` + mobil/web metinler yayında; hukukçu gözden geçirmesi opsiyonel) | ✅ | ✅ |
 | **TASK-209** | **E-KPSS Vatandaşlık Tam Okuması & Güncel Tarih Kontrolü** | Yayından önce Vatandaşlık soruları okunur, eskimiş Güncel soruları ayıklanır | ✅ **Tamamlandı** | ✅ | ✅ |
 | **TASK-210** | **Kişi Eseri Notlarla Benzerlik Taraması** | Soruların telifli ders notlarından kopyalanmadığı denetlenir | ⏳ **Planlandı** (PDF'ler kullanıcıdan gerekli) | ❌ | ❌ |
 | **TASK-211** | **E-KPSS Açılışı Sonrası Küçük Düzeltmeler** | Planlayıcı tarihi, lig adı, deneme listesi ve test uyarıları düzeltilir | 🟢 **Tamamlandı (Eşlenik)** *(not: web canlı tarayıcı erişilebilirlik turu TASK-201 ile birlikte)* | ✅ | ✅ |
-| **TASK-212** | **Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)** | Mağaza metinleri, ikon, özellik grafiği ve cihaz ekran görüntüleri | 🔄 **Devam Ediyor** (metin, ikon ve özellik grafiği hazır; cihaz ekran görüntüleri ve konsola yükleme açık) | 🚫 | ❌ |
+| **TASK-212** | **Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)** | Mağaza metinleri, ikon, özellik grafiği ve telefon/tablet ekran görüntüleri | 🔄 **Devam Ediyor** (Play Store metin + ikon + grafik + 8 telefon & 4 tablet görseli yüklendi ve incelemede ✅ · Kalan: App Store Connect yüklemesi, yeni 55/250/400 ₺ `05_pro.png`) | 🚫 | ❌ |
+| **TASK-213** | **Tablet (7" & 10") Responsive Düzen Cilası & Boşluk/Taşma Giderme** | Tablet ekranlarında (dikey/yatay) yan/alt boşlukların, dar `maxWidth` kısıtlarının ve kart yerleşiminin dengeli doldurulması; `ResponsiveBreakpoints` & ana ekranların tablet uyumu | ✅ **Tamamlandı** | 🚫 | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -6734,6 +6735,17 @@ ADIM 4: Doğrulama & Testler
   - Web (`kadro-web`): `/hesap-silme` sayfası Android + iOS, E-KPSS engel grubu, reklam sayaçları, Apple yetki iptali ve App Store abonelik iptal yoluyla güncellendi; `src/proxy.ts` matcher'ına `app-ads.txt` istisnası eklendi; `sitemap.ts` `lastModified` `2026-12-06` yapıldı.
   - Doğrulama: `flutter analyze` 0 hata / 0 uyarı, ilgili 23 Flutter uyumluluk/gizlilik testi yeşil, `build_legal_texts.mjs --check` temiz, web `npm run test:parity` 316/316 yeşil, `npx tsc --noEmit` temiz.
   - **Kalan tek engeller (kullanıcı / panel adımları):** `sinavist.app` DNS + Vercel yayını, `legal-config.json` veri sorumlusu alanları (TASK-208), Apple Developer + Supabase Apple provider & `revoke-apple-token` deploy (TASK-188/192), Play Console & App Store Connect panel formları ve gerçek cihaz release derleme/testleri.
+- **Play Console & RevenueCat Kurulumu (2026-12-08 — Yapılanlar & Kalanlar):**
+  - ✅ **Yapılanlar:**
+    - Play Console **11/11** uygulama kurulumu tamamlandı: Oturum açma bilgileri (misafir modu + hesap erişimi), Hedef kitle (**18+**), Veri güvenliği (8 veri türü + `https://sinavist.com.tr/hesap-silme`), Varsayılan mağaza girişi (`tr-TR`, ikon, özellik grafiği, 8 telefon `1080×2160` + 4 tablet `1920×1080`).
+    - **Kapalı test - Alpha (`1 (1.0.0)`):** Türkiye hedeflemesi, `Sınavist Kapalı Test` e-posta listesi, `destek@sinavist.com.tr` geri bildirim kanalı, `TASK-213` dahil `app-release.aab` (`92.5 MB`) yüklendi ve **14 değişiklik 0 hata / 0 uyarı** ile Google incelemesine gönderildi (ön kontroller geçti, inceleme sürüyor).
+    - **Google Payments & Abonelikler:** Satıcı ödeme profili (`SINAVIST`) açıldı; 3 Sınavist PRO aboneliği oluşturuldu ve **`Etkin`** yapıldı: `kadro_pro_monthly` (`55,00 ₺/ay`), `kadro_pro_six_month` (`250,00 ₺/6 ay`), `kadro_pro_yearly` (`400,00 ₺/yıl`). Mobil (`kadro`), Web (`kadro-web`) ve `docs/fiyatlandirma.md` aynı 3 plana güncellendi.
+    - **Google Cloud & RevenueCat:** `Sinavist` (`wise-aegis-517114-f7`) projesi, `Google Play Android Developer API`, `revenuecat-play@wise-aegis-517114-f7.iam.gserviceaccount.com` servis hesabı + Play Console finans/sipariş izinleri (`Etkin`), RevenueCat `kadro_pro` entitlement + `default` Offering (`$rc_monthly`, `$rc_six_month`, `$rc_annual`) ve Service Account JSON yüklemesi tamamlandı (katalog ve abonelik okuma doğrulandı; paket adı doğrulaması ilk kapalı test onayıyla otomatik yeşile dönecek).
+  - ⏳ **Kalanlar:**
+    - Kapalı test onayı sonrası **12+ testçi Gmail** eklenip **14 gün kesintisiz** kapalı testin tamamlanması ve **Üretime başvur** gönderimi.
+    - Gerçek Android cihazda kapalı test üzerinden giriş, bulut senkronizasyonu, ödüllü reklam ve PRO satın alma akışının doğrulanması.
+    - Yeni 3'lü fiyat koduyla (`55 / 250 / 400 ₺`) sonraki kapalı test sürümünün (`1.0.1` / `versionCode 2`) derlenip yüklenmesi.
+    - Apple Developer destek yanıtı sonrası iOS App Store Connect gönderimi (`TASK-188 / 192`).
 - **Amaç:** Google Play (ve ileride App Store) gönderiminde ret yememek. 2026-11-21 tarihli `/app-store-audit` denetiminde çıkan engelleyici bulguları kapatmak; bu görev bitmeden **yayına çıkılmaz**.
 - **Platform Uygulanabilirliği:** Ortak — yasal sayfalar web'de, uygulama içi düzeltmeler mobilde.
 - **Denetim aracı:** `.claude/skills/app-store-compliance/` (mjmirza/app-store-compliance v2.4.0) ve `/app-store-audit` komutu. Tarayıcı `.claude/`, `.agents/` klasörlerini de taradığı için yalnızca gönderilen dosyalar (`lib`, `android`, `ios`, `assets`, `pubspec.*`) geçici bir kopyaya alınıp taranır.
@@ -8386,7 +8398,7 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 
 ### 📦 TASK-212: Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)
 
-- **Durum:** 🔄 Devam Ediyor (2026-12-06) · 🌐 Web 🚫 · 📱 Mobil 🔄 (metinler, ikon, özellik grafiği ve App Store boyutunda iPhone/iPad görüntüleri hazır; Play 9:16 kırpma, E-KPSS ve dolu İstatistik ekranı ile PRO fiyat doğrulaması bekliyor)
+- **Durum:** 🔄 Devam Ediyor (2026-12-08) · 🌐 Web 🚫 · 📱 Mobil 🔄 (Google Play vitrini — metin, ikon, özellik grafiği, 8 telefon `1080×2160` ve 4 `TASK-213` tablet `1920×1080` görseli — Play Console'a yüklendi ve incelemede ✅; kalan: App Store Connect yüklemesi ve yeni 55/250/400 ₺ fiyatlarla `05_pro.png` yenileme)
 - **Amaç:** Google Play (`com.sinavist.app`) ve App Store incelemeleri için eksiksiz, kurallara uygun mağaza vitrini metinleri, görselleri ve ekran görüntüleri hazırlanır.
 - **Bağımlılık:** `TASK-164`
 
@@ -8397,17 +8409,39 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
   - App Store tanıtım metni (Promotional Text), açıklama, anahtar kelimeler (≤100 karakter), yenilikler notu, destek URL (`https://sinavist.com.tr`), gizlilik URL (`https://sinavist.com.tr/gizlilik`), iletişim (`destek@sinavist.com.tr`)
 - **Görseller:**
   - Google Play uygulama simgesi (`512×512` PNG) ve Özellik Grafiği (`1024×500` PNG/JPG)
-  - Telefon ekran görüntüleri (minimum 4–6 ekran: Ana Sayfa / Günlük Hedef, Soru Çözüm Stüdyosu, E-KPSS & Müfredat, Deneme Sınavı & Puan Hesaplayıcı, Analiz / Hata Defteri, Sınavist PRO) — Play Store (1080×1920 / 9:16) ve App Store (`6.9"` / `6.5"` iPhone boyutları)
-  - Gerekirse 7"/10" tablet veya iPad ekran görüntüleri
+  - Telefon ekran görüntüleri (`docs/store/ekran_play_1080x1920/` — 8 adet `1080×2160` Play Store, `ekran_iphone_69/` — 10 adet `1320×2868` App Store)
+  - Tablet ekran görüntüleri (`docs/store/ekran_tablet_1920x1080/` — 4 adet `1920×1080` 16:9 Play 7" & 10" tablet, `ekran_ipad_13/` — 3 adet `2064×2752` iPad 13")
 
 #### ✅ Kabul Kriterleri
-- [x] Play Store ve App Store metinleri (`docs/store/google_play.md`, `app_store.md`) hazır ve karakter sınırları doğrulanmış (ad: `Sınavist: KPSS & E-KPSS`, 32 karakterlik `KPSS & E-KPSS Hazırlık` kalıbı 30 sınırını aşar)
+- [x] Play Store ve App Store metinleri (`docs/store/google_play.md`, `app_store.md`) hazır, karakter sınırları doğrulanmış ve yeni 3'lü abonelik (55/250/400 ₺) metnine güncellenmiş
 - [x] `512×512` ikon ve `1024×500` özellik grafiği üretildi (`docs/store/`)
-- [ ] Telefon / iPhone / iPad ekran görüntüleri cihazdan alınacak (`docs/store/gorseller.md`)
-- [ ] Play Console ve App Store Connect vitrin alanlarına yüklemeye hazır
+- [x] Google Play telefon (`ekran_play_1080x1920/`, 8 adet) ve `TASK-213` tablet (`ekran_tablet_1920x1080/`, 4 adet) ekran görüntüleri üretildi ve Play Console vitrinine yüklenip incelemeye gönderildi
+- [ ] App Store Connect vitrin alanlarına yükleme (Apple Developer onayı sonrası) ve `05_pro.png` görselinin yeni 55/250/400 ₺ fiyatlarla yenilenmesi
 
 #### 📝 Uygulama Notu (2026-12-06)
 - Tek kaynak `docs/store/` (`google_play.md`, `app_store.md`, `gorseller.md`); eski `docs/store_listing.md` geçersiz.
 - Ekran görüntüleri: `ekran_iphone_69/` (1320×2868, 10 adet), `ekran_ipad_13/` (2064×2752, 3 adet). PRO ekranındaki fiyatlar simülatör değeridir, mağaza fiyatıyla doğrulanmadı.
 - Bu çalışma sırasında bulunan ve düzeltilen hatalar: `SupabaseConfig.initializeSafely` 4 sn zaman aşımında bulut bağlantısını kalıcı kapatıyordu (konu anlatımı girişi, senkron ve giriş sessizce kapanıyordu) → `7031356`; konu anlatımı bölüm özetlerinde ham LaTeX görünüyordu → `3b8a5de` (web'de sorun yok).
 - Açık gözlem: Supabase hazır olmadan girilen konuda "Konu Anlatımı" kartı ilk girişte görünmeyebiliyor (ikinci girişte görünür); sağlayıcı hazır olunca yenilenmiyor.
+
+### 📦 TASK-213: Tablet (7" & 10") Responsive Düzen Cilası & Boşluk/Taşma Giderme
+
+- **Durum:** ✅ Tamamlandı · 🌐 Web 🚫 · 📱 Mobil ✅
+- **Amaç:** 7" ve 10" tablet ekranlarında (dikey ve yatay) kenarlarda ve altta kalan aşırı boşlukları gidererek `ResponsiveBreakpoints`, `ResponsivePageFrame` ve ana ekranların (Ana Sayfa, Dersler, Denemeler, İstatistik, Pratik) tablet ekranını dengeli ve dolu kullanmasını sağlamak; Play Store 7" & 10" tablet ekran görüntüleri için temiz görünüm elde etmek.
+- **Bağımlılık:** `TASK-181`, `TASK-212`
+
+#### 📱 Mobil Kapsamı (`kadro`)
+- `lib/core/utils/responsive_layout.dart`: 7" (`600px–839px`) ve 10" (`>=840px`) tablet kırılımlarında `isWideTablet`, `maxContentWidth`, `horizontalPadding`, `gridColumns` ve `ResponsivePageFrame` eklendi/optimize edildi; `isCompact` yatay tabletleri (`960×600`) kapsamayacak şekilde düzeltildi.
+- `HomeScreen`, `LessonsScreen`, `ExamsScreen`, `PracticeHubScreen`, `StatsScreen` (+ `StatsKpiGrid`): Tablet genişliklerinde `ResponsivePageFrame` ile tam viewport dolumu, 7" dikey tabletlerde 2 sütunlu ızgara, 10" dikey ve 7"/10" yatay tabletlerde 2 sütunlu bento / 1×4 KPI / 3 sütunlu kart düzeni uygulandı.
+- `flutter analyze --no-fatal-infos` ve `test/task213_tablet_layout_test.dart` dahil tüm responsive/tablet testleri (73 test) yeşil geçti.
+
+#### ✅ Kabul Kriterleri
+- [x] Tablet (`600×960`, `960×600`, `800×1280`, `1280×800`, `1920×1080`) boyutlarında aşırı kenar/alt boşluğu ve taşma (`overflow`) yok
+- [x] `flutter analyze` ve responsive widget testleri hatasız geçer
+- [x] `task-board.md` üzerinde `TASK-213` durumu güncellenir
+
+### 📦 TASK-214: `kadro` → `sinavist` Derin Yeniden Adlandırma (Mobil + Web)
+
+- **Durum:** ✅ Tamamlandı · 🌐 Web ✅ · 📱 Mobil ✅
+- **Amaç:** Paket adları (`pubspec.yaml` `name: sinavist`, `package:sinavist/`, `package.json` `sinavist-web`), platform yapılandırmaları (`ios/Runner/Info.plist`, `web/`, `macos/`, `linux/`, `windows/`), abonelik ürün kimlikleri ve RevenueCat yetkisi (`sinavist_pro`, `sinavist_pro_monthly`, `sinavist_pro_six_month`, `sinavist_pro_yearly`), lig adları (`Bronz Lig`, `Gümüş Lig`, `Altın Lig`, `Müsteşar Ligi` + parity fikstürleri) ve yerel kayıt/çerez/önbellek anahtarlarının (`sinavist_*`) iki depoda hizalanması.
+- **Not:** `sinavist-web` içindeki `../kadro/docs/...` göreli yolları üst klasör adları (`kadro` → `sinavist`, `kadro-web` → `sinavist-web`) değiştirilirken güncellenmek üzere geçici olarak korundu.

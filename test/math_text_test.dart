@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/utils/figure_svg.dart';
-import 'package:kadro/core/utils/math_text.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/topic_lessons/presentation/widgets/inline_formatted_text.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
-import 'package:kadro/shared/widgets/question_figure.dart';
+import 'package:sinavist/core/utils/figure_svg.dart';
+import 'package:sinavist/core/utils/math_text.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/topic_lessons/presentation/widgets/inline_formatted_text.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
+import 'package:sinavist/shared/widgets/question_figure.dart';
 
 /// TASK-172 — Matematik gösterimi ve soru şekilleri.
 ///

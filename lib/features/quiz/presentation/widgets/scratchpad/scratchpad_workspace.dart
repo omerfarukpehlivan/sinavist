@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_canvas.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_toolbar.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_canvas.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_toolbar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Karalama kâğıdı bileşenlerinin test ve erişilebilirlik anahtarları (`TASK-194`).

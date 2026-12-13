@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/shared/widgets/turkey_map/turkey_map_models.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/shared/widgets/turkey_map/turkey_map_models.dart';
 
 /// Harita tabanlı pratik kategorileri.
 ///

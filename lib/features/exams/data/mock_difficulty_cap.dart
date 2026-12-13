@@ -1,4 +1,4 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
 
 /// KPSS B Grubu deneme sınavlarında (tam deneme, GK oturum denemesi, branş
 /// denemesi, hızlı mola) bölüm bazlı maksimum zor soru (`difficultyLevel == 3`)

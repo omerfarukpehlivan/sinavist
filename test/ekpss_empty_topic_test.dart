@@ -4,10 +4,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
 
 /// `TASK-197`: Dört engel grubu ve üç düzeyde boş açılan konu testi yoktur.
 void main() {

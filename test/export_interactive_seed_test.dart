@@ -2,10 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/flashcards/data/sample_flashcards.dart';
-import 'package:kadro/features/games/data/models/concept_match_set.dart';
-import 'package:kadro/features/games/data/models/true_false_item.dart';
-import 'package:kadro/features/map_practice/data/map_practice_data.dart';
+import 'package:sinavist/features/flashcards/data/sample_flashcards.dart';
+import 'package:sinavist/features/games/data/models/concept_match_set.dart';
+import 'package:sinavist/features/games/data/models/true_false_item.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_data.dart';
 
 String escapeSql(String? str) {
   if (str == null) return '';

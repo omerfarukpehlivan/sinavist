@@ -1,9 +1,9 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
-import 'package:kadro/features/flashcards/data/sample_flashcards.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/shared/widgets/workshop_scope_bridge_banner.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/flashcards/data/flashcard_review_repository.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/data/sample_flashcards.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/shared/widgets/workshop_scope_bridge_banner.dart';
 
 /// Seçili sınav kapsamında o gün tekrar vadesi gelmiş Yanlış Defteri soruları
 /// ve Hap Bilgi Kartlarının toplu özetini hesaplayan salt-okunur yardımcı (`TASK-158`).

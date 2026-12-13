@@ -7,7 +7,7 @@
 /// Web/Angular Karşılığı: `aria-label` üreten saf bir pipe.
 library;
 
-import 'package:kadro/core/utils/math_text.dart';
+import 'package:sinavist/core/utils/math_text.dart';
 
 const Map<String, String> _commandWords = {
   'cdot': 'çarpı',

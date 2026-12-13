@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 
 void main() {
   testWidgets(

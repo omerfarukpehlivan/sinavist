@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/core/services/notification_service.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/main.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/notification_service.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -71,10 +71,10 @@ void main() {
       'MyApp kurulum sonrası (onboarding=true) ve bozuk yerel JSON durumunda HomeScreen çizer',
       (WidgetTester tester) async {
         SharedPreferences.setMockInitialValues({
-          'kadro_user_preferences': '{bozuk_json',
-          'kadro_study_tasks': 'not_a_list',
-          'kadro_planner_snapshot': '42',
-          'kadro_mistakes': '{"invalid": true}',
+          'sinavist_user_preferences': '{bozuk_json',
+          'sinavist_study_tasks': 'not_a_list',
+          'sinavist_planner_snapshot': '42',
+          'sinavist_mistakes': '{"invalid": true}',
         });
 
         tester.view.physicalSize = const Size(390, 844);

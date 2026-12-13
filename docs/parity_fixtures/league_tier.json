@@ -1,48 +1,48 @@
 {
-  "$comment": "Haftalık lig kademesi (profiles.league_tier) için mobil ve web ortak beklenen çıktıları. Kanonik eşikler TASK-24'ten gelir; TASK-184 ile iki platform hizalandı. Kademe, toplam XP'nin ulaştığı en yüksek minXp eşiğidir (negatif XP 0 sayılır). progressPercent, mevcut kademenin minXp değerinden sonraki kademenin minXp değerine kadar olan aralıkta aşağı yuvarlanır (floor); son kademede nextTier null, xpToNextTier 0 ve progressPercent 100'dür. 'Gümüş Kadro' başarım rozeti, kademe Gümüş Kadro veya üstü olduğunda açılır.",
-  "defaultTier": "Bronz Kadro",
+  "$comment": "Haftalık lig kademesi (profiles.league_tier) için mobil ve web ortak beklenen çıktıları. Kanonik eşikler TASK-24'ten gelir; TASK-184 ile iki platform hizalandı. Kademe, toplam XP'nin ulaştığı en yüksek minXp eşiğidir (negatif XP 0 sayılır). progressPercent, mevcut kademenin minXp değerinden sonraki kademenin minXp değerine kadar olan aralıkta aşağı yuvarlanır (floor); son kademede nextTier null, xpToNextTier 0 ve progressPercent 100'dür. 'Gümüş Lig' başarım rozeti, kademe Gümüş Lig veya üstü olduğunda açılır.",
+  "defaultTier": "Bronz Lig",
   "tiers": [
-    { "name": "Bronz Kadro", "minXp": 0 },
-    { "name": "Gümüş Kadro", "minXp": 200 },
-    { "name": "Altın Kadro", "minXp": 500 },
+    { "name": "Bronz Lig", "minXp": 0 },
+    { "name": "Gümüş Lig", "minXp": 200 },
+    { "name": "Altın Lig", "minXp": 500 },
     { "name": "Müsteşar Ligi", "minXp": 1000 }
   ],
   "cases": [
     {
       "totalXp": -15,
-      "expected": { "tier": "Bronz Kadro", "nextTier": "Gümüş Kadro", "xpToNextTier": 200, "progressPercent": 0, "silverBadgeUnlocked": false }
+      "expected": { "tier": "Bronz Lig", "nextTier": "Gümüş Lig", "xpToNextTier": 200, "progressPercent": 0, "silverBadgeUnlocked": false }
     },
     {
       "totalXp": 0,
-      "expected": { "tier": "Bronz Kadro", "nextTier": "Gümüş Kadro", "xpToNextTier": 200, "progressPercent": 0, "silverBadgeUnlocked": false }
+      "expected": { "tier": "Bronz Lig", "nextTier": "Gümüş Lig", "xpToNextTier": 200, "progressPercent": 0, "silverBadgeUnlocked": false }
     },
     {
       "totalXp": 150,
-      "expected": { "tier": "Bronz Kadro", "nextTier": "Gümüş Kadro", "xpToNextTier": 50, "progressPercent": 75, "silverBadgeUnlocked": false }
+      "expected": { "tier": "Bronz Lig", "nextTier": "Gümüş Lig", "xpToNextTier": 50, "progressPercent": 75, "silverBadgeUnlocked": false }
     },
     {
       "totalXp": 199,
-      "expected": { "tier": "Bronz Kadro", "nextTier": "Gümüş Kadro", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": false }
+      "expected": { "tier": "Bronz Lig", "nextTier": "Gümüş Lig", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": false }
     },
     {
       "totalXp": 200,
-      "expected": { "tier": "Gümüş Kadro", "nextTier": "Altın Kadro", "xpToNextTier": 300, "progressPercent": 0, "silverBadgeUnlocked": true }
+      "expected": { "tier": "Gümüş Lig", "nextTier": "Altın Lig", "xpToNextTier": 300, "progressPercent": 0, "silverBadgeUnlocked": true }
     },
     {
       "totalXp": 250,
-      "expected": { "tier": "Gümüş Kadro", "nextTier": "Altın Kadro", "xpToNextTier": 250, "progressPercent": 16, "silverBadgeUnlocked": true }
+      "expected": { "tier": "Gümüş Lig", "nextTier": "Altın Lig", "xpToNextTier": 250, "progressPercent": 16, "silverBadgeUnlocked": true }
     },
     {
       "totalXp": 499,
-      "expected": { "tier": "Gümüş Kadro", "nextTier": "Altın Kadro", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": true }
+      "expected": { "tier": "Gümüş Lig", "nextTier": "Altın Lig", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": true }
     },
     {
       "totalXp": 500,
-      "expected": { "tier": "Altın Kadro", "nextTier": "Müsteşar Ligi", "xpToNextTier": 500, "progressPercent": 0, "silverBadgeUnlocked": true }
+      "expected": { "tier": "Altın Lig", "nextTier": "Müsteşar Ligi", "xpToNextTier": 500, "progressPercent": 0, "silverBadgeUnlocked": true }
     },
     {
       "totalXp": 999,
-      "expected": { "tier": "Altın Kadro", "nextTier": "Müsteşar Ligi", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": true }
+      "expected": { "tier": "Altın Lig", "nextTier": "Müsteşar Ligi", "xpToNextTier": 1, "progressPercent": 99, "silverBadgeUnlocked": true }
     },
     {
       "totalXp": 1000,

@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_filter_chips.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/score_calculator/data/engines/score_formula_engine.dart';
-import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
-import 'package:kadro/shared/widgets/kadro_dropdown.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_filter_chips.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/score_calculator/data/engines/score_formula_engine.dart';
+import 'package:sinavist/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:sinavist/shared/widgets/kadro_dropdown.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// KPSS Puan Hesaplama Robotu (P3 / P93 / P94) & Son 3 Sınav Karşılaştırma ekranı.

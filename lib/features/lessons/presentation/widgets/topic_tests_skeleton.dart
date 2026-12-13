@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/lessons/presentation/widgets/topic_test_card_layout.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/lessons/presentation/widgets/topic_test_card_layout.dart';
+import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
 
 /// Konu test listesinin (başlık kartı + Konu Anlatımı kartı + test kartları)
 /// yükleme iskeleti.

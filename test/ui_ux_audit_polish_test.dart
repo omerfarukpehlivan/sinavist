@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/app/widgets/app_top_bar.dart';
-import 'package:kadro/features/auth/presentation/auth_screen.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
+import 'package:sinavist/features/auth/presentation/auth_screen.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/option_tile.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _PresetStudyStatsNotifier extends StudyStatsNotifier {

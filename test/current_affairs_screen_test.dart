@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:kadro/app/router.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/current_affairs/data/current_affairs_repository.dart';
-import 'package:kadro/features/current_affairs/data/models/current_affairs_bulletin.dart';
-import 'package:kadro/features/current_affairs/presentation/current_affairs_screen.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/app/router.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/current_affairs/data/current_affairs_repository.dart';
+import 'package:sinavist/features/current_affairs/data/models/current_affairs_bulletin.dart';
+import 'package:sinavist/features/current_affairs/presentation/current_affairs_screen.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

@@ -1,5 +1,5 @@
 # ==============================================================================
-# Kadro KPSS Genel Kültür — Android ProGuard & R8 Küçültme ve Obfuskasyon Kuralları
+# Sınavist KPSS Genel Kültür — Android ProGuard & R8 Küçültme ve Obfuskasyon Kuralları
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -55,3 +55,45 @@
 -dontwarn com.google.android.play.core.splitcompat.**
 -dontwarn com.google.android.play.core.splitinstall.**
 -dontwarn com.google.android.play.core.tasks.**
+
+# ------------------------------------------------------------------------------
+# 6. AndroidX Startup, WorkManager & Room (AGP 9 / R8 Full Mode Crash Fix)
+# ------------------------------------------------------------------------------
+-keep class androidx.startup.** { *; }
+-keep class * implements androidx.startup.Initializer { *; }
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.work.ListenableWorker { public <init>(android.content.Context, androidx.work.WorkerParameters); }
+-keep class androidx.room.** { *; }
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class * extends androidx.room.RoomDatabase$Callback { *; }
+-keepclassmembers class * extends androidx.room.RoomDatabase {
+    <init>(...);
+}
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+
+# ------------------------------------------------------------------------------
+# 7. Bildirimler, RevenueCat, Billing & AdMob
+# ------------------------------------------------------------------------------
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+-keep class com.revenuecat.** { *; }
+-keep class com.android.billingclient.** { *; }
+-keep class com.google.android.gms.ads.** { *; }
+-keep class com.google.android.ump.** { *; }
+
+# ------------------------------------------------------------------------------
+# 8. Gson (flutter_local_notifications zamanlanmış bildirimleri Gson + TypeToken
+#    ile SharedPreferences'a yazar/okur; R8 full mode'da generic imza ve
+#    TypeToken alt sınıfları korunmazsa ScheduledNotificationReceiver /
+#    yeniden başlatma sonrası planlama çöker.)
+# ------------------------------------------------------------------------------
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName <fields>;
+}
+-dontwarn com.google.gson.**

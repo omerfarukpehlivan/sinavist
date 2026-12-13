@@ -1,4 +1,4 @@
-import 'package:kadro/core/utils/leitner_scheduler.dart';
+import 'package:sinavist/core/utils/leitner_scheduler.dart';
 
 /// Tekil bir Hap Bilgi Kartının (`Flashcard`) seçili sınav kapsamındaki Leitner
 /// aralıklı tekrar ilerlemesini temsil eder (`TASK-158`).

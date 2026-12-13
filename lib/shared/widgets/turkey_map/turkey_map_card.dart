@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/shared/widgets/diagram_card_shell.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/shared/widgets/diagram_card_shell.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'turkey_map.dart';

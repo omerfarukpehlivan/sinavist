@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
 
 /// Müfredat veya tekil ders modülünün içerik ve çözülebilirlik durumunu ifade eder.
 ///

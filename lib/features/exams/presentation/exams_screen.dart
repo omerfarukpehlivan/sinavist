@@ -1,26 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/quiz/presentation/widgets/resume_attempt_card.dart';
-import 'package:kadro/core/services/offline_download_service.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/branch_mock_exam_generator.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/question_repository.dart';
-import 'package:kadro/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_filter_chips.dart';
-import 'package:kadro/shared/widgets/responsive_grid.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/resume_attempt_card.dart';
+import 'package:sinavist/core/services/offline_download_service.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/branch_mock_exam_generator.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/question_repository.dart';
+import 'package:sinavist/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_filter_chips.dart';
+import 'package:sinavist/shared/widgets/responsive_grid.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Denemeler sekmesi: optik formlu Tuğrul sınav merkezi, aktif sınav türüne göre
@@ -63,10 +63,15 @@ class ExamsScreen extends ConsumerWidget {
             for (final blueprint in blueprints)
               if (blueprint.id != primaryBlueprint.id) blueprint,
           ];
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
-    final isWideHero = ResponsiveBreakpoints.usesDialogOverlay(context);
-    final gridColumns = screenWidth >= 1200 ? 3 : (screenWidth >= 760 ? 2 : 1);
+    final isWideHero =
+        ResponsiveBreakpoints.isWideTablet(context) ||
+        MediaQuery.sizeOf(context).width >= 720;
+    final gridColumns = ResponsiveBreakpoints.gridColumns(
+      context,
+      mobile: 1,
+      tablet: 2,
+      largeTablet: 3,
+    );
 
     final primaryActionButton = FilledButton.icon(
       onPressed: () => launchBlueprintExamWithGuard(
@@ -177,11 +182,9 @@ class ExamsScreen extends ConsumerWidget {
       ),
     );
 
-    return ResponsiveContentWrapper(
-      maxWidth: isLargeTablet ? 1240 : 720,
-      padding: EdgeInsets.zero,
-      child: Scrollbar(
-        child: ListView(
+    return ResponsivePageFrame(
+      showScrollbar: true,
+      child: ListView(
           padding: AppSpacing.pagePadding(context),
           children: [
             // Yarım kalan test varsa en üstte (TASK-187)
@@ -348,7 +351,6 @@ class ExamsScreen extends ConsumerWidget {
             const _ScoreCalculatorShortcutCard(),
           ],
         ),
-      ),
     );
   }
 }

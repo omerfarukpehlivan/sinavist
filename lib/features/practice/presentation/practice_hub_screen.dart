@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/current_affairs/presentation/current_affairs_screen.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/games/presentation/concept_match_screen.dart';
-import 'package:kadro/features/games/presentation/true_false_blitz_screen.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/map_practice/presentation/map_practice_hub_screen.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/responsive_grid.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/current_affairs/presentation/current_affairs_screen.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/exams/presentation/widgets/blueprint_exam_launcher.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/games/presentation/concept_match_screen.dart';
+import 'package:sinavist/features/games/presentation/true_false_blitz_screen.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/map_practice/presentation/map_practice_hub_screen.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/responsive_grid.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Çalışma Türleri ve Antrenman Sahası ekranı (`PracticeHubScreen`).
@@ -95,9 +95,13 @@ class PracticeHubScreen extends ConsumerWidget {
       selection,
       curriculum: curriculum,
     );
-    final screenWidth = MediaQuery.sizeOf(context).width;
-    final isLargeTablet = ResponsiveBreakpoints.isLargeTablet(context);
-    final toolColumns = screenWidth >= 900 ? 2 : 1;
+    final isWideTablet = ResponsiveBreakpoints.isWideTablet(context);
+    final toolColumns = ResponsiveBreakpoints.gridColumns(
+      context,
+      mobile: 1,
+      tablet: 2,
+      largeTablet: 2,
+    );
 
     final primaryTilesRow = IntrinsicHeight(
       child: Row(
@@ -239,11 +243,9 @@ class PracticeHubScreen extends ConsumerWidget {
       ),
     ];
 
-    return ResponsiveContentWrapper(
-      maxWidth: isLargeTablet ? 1240 : 720,
-      padding: EdgeInsets.zero,
-      child: Scrollbar(
-        child: ListView(
+    return ResponsivePageFrame(
+      showScrollbar: true,
+      child: ListView(
           padding: AppSpacing.pagePadding(context),
           children: [
             // Canlı antrenman karşılama şeridi (kutu banner yerine sayfayla bütünleşen sahne)
@@ -275,7 +277,7 @@ class PracticeHubScreen extends ConsumerWidget {
                   const SizedBox(width: 12),
                   TugrulAvatar(
                     mood: TugrulMood.practice,
-                    size: isLargeTablet ? 82 : 64,
+                    size: isWideTablet ? 82 : 64,
                     tooltip: 'Çalışma Modu İpuçları',
                     onTap: () => TugrulTipsSheet.show(
                       context,
@@ -287,7 +289,7 @@ class PracticeHubScreen extends ConsumerWidget {
             ),
             AppSpacing.gapSm,
 
-            if (isLargeTablet)
+            if (isWideTablet)
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -335,7 +337,7 @@ class PracticeHubScreen extends ConsumerWidget {
               SectionTitle('Özel Antrenman', accentColor: colorScheme.tertiary),
               distractorBanner,
             ],
-            if (isLargeTablet) ...[
+            if (isWideTablet) ...[
               AppSpacing.gapMd,
               SectionTitle(
                 'Tekrar ve kavramlar',
@@ -355,7 +357,6 @@ class PracticeHubScreen extends ConsumerWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

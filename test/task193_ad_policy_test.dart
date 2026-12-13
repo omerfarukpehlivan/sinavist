@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/ad_policy.dart';
-import 'package:kadro/core/services/ad_policy_notifier.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/core/services/ad_policy.dart';
+import 'package:sinavist/core/services/ad_policy_notifier.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -195,7 +195,7 @@ void main() {
       },
     );
 
-    test('Oturum kapatma cihaz yüksek su işaretini (kadro_device_ad_state) sıfırlamaz; yeni hesap balayını yeniden başlatamaz', () async {
+    test('Oturum kapatma cihaz yüksek su işaretini (sinavist_device_ad_state) sıfırlamaz; yeni hesap balayını yeniden başlatamaz', () async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/profile/presentation/widgets/paywall_plan_card.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/profile/presentation/widgets/paywall_plan_card.dart';
 
 void main() {
   Widget host({double textScale = 1}) => MaterialApp(

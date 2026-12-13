@@ -1,4 +1,4 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
 
 /// "60 Saniyede Pençe" Doğru / Yanlış hızlı düello oyunu önerme modeli.
 ///

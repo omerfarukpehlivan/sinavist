@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/features/exams/presentation/exams_screen.dart';
-import 'package:kadro/features/practice/presentation/practice_hub_screen.dart';
-import 'package:kadro/features/score_calculator/data/kpss_score_calculator.dart';
-import 'package:kadro/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/features/exams/presentation/exams_screen.dart';
+import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart';
+import 'package:sinavist/features/score_calculator/data/kpss_score_calculator.dart';
+import 'package:sinavist/features/score_calculator/presentation/kpss_score_calculator_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

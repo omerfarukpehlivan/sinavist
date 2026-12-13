@@ -3,17 +3,17 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/core/utils/leitner_scheduler.dart';
-import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
-import 'package:kadro/features/flashcards/data/sample_flashcards.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/core/utils/leitner_scheduler.dart';
+import 'package:sinavist/features/flashcards/data/flashcard_review_repository.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/data/sample_flashcards.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -115,7 +115,7 @@ void main() {
       );
 
       SharedPreferences.setMockInitialValues({
-        'kadro_mistakes': jsonEncode([legacyQuestion.toJson()]),
+        'sinavist_mistakes': jsonEncode([legacyQuestion.toJson()]),
       });
 
       final storage = LocalStorageService();

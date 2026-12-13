@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/features/stats/data/stats_analytics_calculator.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Mobil-öncelikli 2×2 Analitik KPI Izgarası:
@@ -19,6 +20,23 @@ class StatsKpiGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (ResponsiveBreakpoints.isWideTablet(context)) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: _XpLeagueKpiCard(analytics: analytics)),
+            AppSpacing.gapHorizontalSm,
+            Expanded(child: _AvgNetKpiCard(analytics: analytics)),
+            AppSpacing.gapHorizontalSm,
+            Expanded(child: _AccuracyKpiCard(analytics: analytics)),
+            AppSpacing.gapHorizontalSm,
+            Expanded(child: _PaceStreakKpiCard(analytics: analytics)),
+          ],
+        ),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

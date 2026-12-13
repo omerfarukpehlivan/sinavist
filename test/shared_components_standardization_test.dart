@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/diagram_card_shell.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
-import 'package:kadro/shared/widgets/kadro_filter_chips.dart';
-import 'package:kadro/shared/widgets/kadro_option_picker_modal.dart';
-import 'package:kadro/shared/widgets/kadro_settings_card.dart';
-import 'package:kadro/shared/widgets/page_header.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/diagram_card_shell.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/kadro_confirm_dialog.dart';
+import 'package:sinavist/shared/widgets/kadro_filter_chips.dart';
+import 'package:sinavist/shared/widgets/kadro_option_picker_modal.dart';
+import 'package:sinavist/shared/widgets/kadro_settings_card.dart';
+import 'package:sinavist/shared/widgets/page_header.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 void main() {

@@ -1,6 +1,6 @@
-import 'package:kadro/core/legal/legal_texts.g.dart';
+import 'package:sinavist/core/legal/legal_texts.g.dart';
 
-/// Kadro hukuki metinleri ve yasal bağlantılar.
+/// Sınavist hukuki metinleri ve yasal bağlantılar.
 ///
 /// Metinlerin kendisi `docs/legal/*.md` dosyalarından üretilen
 /// [LegalTexts] sınıfındadır (`node tools/legal/build_legal_texts.mjs`);

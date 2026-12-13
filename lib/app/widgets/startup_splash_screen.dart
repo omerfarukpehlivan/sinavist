@@ -2,19 +2,19 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/core/services/ad_service.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/core/services/notification_service.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/features/flashcards/data/flashcard_review_repository.dart';
-import 'package:kadro/features/mistakes/data/mistake_repository.dart';
-import 'package:kadro/features/planner/data/models/planner_sync_snapshot.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/core/services/notification_service.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/features/flashcards/data/flashcard_review_repository.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
+import 'package:sinavist/features/planner/data/models/planner_sync_snapshot.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 
 /// Uygulama açılışında gerçek başlatma adımlarını çalıştırırken
 /// maskotları sırayla döndüren yükleme ekranını gösteren kök sarmalayıcı.

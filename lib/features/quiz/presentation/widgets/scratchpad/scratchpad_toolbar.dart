@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/quiz/data/models/scratchpad_prefs.dart';
-import 'package:kadro/features/quiz/data/scratchpad_rules.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_painters.dart';
-import 'package:kadro/features/quiz/presentation/widgets/scratchpad/scratchpad_workspace.dart';
+import 'package:sinavist/features/quiz/data/models/scratchpad_prefs.dart';
+import 'package:sinavist/features/quiz/data/scratchpad_rules.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_controller.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_painters.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpad_workspace.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Karalama kâğıdının üst araç çubuğu (`TASK-194`, §2.7 & §4.8).

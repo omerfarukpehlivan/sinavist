@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/widgets/app_navigation_bar.dart';
-import 'package:kadro/features/auth/presentation/auth_screen.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:kadro/features/planner/data/models/study_program_pace.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/planner/presentation/widgets/home_daily_plan_card.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/main.dart';
+import 'package:sinavist/app/widgets/app_navigation_bar.dart';
+import 'package:sinavist/features/auth/presentation/auth_screen.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:sinavist/features/planner/data/models/study_program_pace.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/planner/presentation/widgets/home_daily_plan_card.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/home/presentation/home_screen.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/shared/widgets/target_exam_selector_bottom_sheet.dart';
+import 'package:sinavist/features/home/presentation/home_screen.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/shared/widgets/target_exam_selector_bottom_sheet.dart';
 
 void main() {
   group('KpssExamTarget & ExamRemainingDetails Takvim Matematiği Testleri', () {

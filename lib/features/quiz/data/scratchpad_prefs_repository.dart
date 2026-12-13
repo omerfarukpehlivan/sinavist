@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
-import 'package:kadro/features/quiz/data/models/scratchpad_prefs.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
+import 'package:sinavist/features/quiz/data/models/scratchpad_prefs.dart';
 
 /// Karalama kâğıdı tercihlerini cihaz yerel depolamasından okuyan ve kaydeden depo.
 ///

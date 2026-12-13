@@ -1,7 +1,7 @@
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/data/models/exam_curriculum.dart';
-import 'package:kadro/core/utils/exam_calendar_utils.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
+import 'package:sinavist/core/utils/exam_calendar_utils.dart';
 
 /// Seçilen günlük süre ve sınava kalan gün karşılaştırmasının sonucu.
 class PaceAdvisory {

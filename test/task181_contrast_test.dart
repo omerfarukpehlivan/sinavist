@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/app/widgets/app_navigation_bar.dart';
-import 'package:kadro/features/quiz/presentation/widgets/option_tile.dart';
-import 'package:kadro/shared/widgets/kadro_error_state.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/app/widgets/app_navigation_bar.dart';
+import 'package:sinavist/features/quiz/presentation/widgets/option_tile.dart';
+import 'package:sinavist/shared/widgets/kadro_error_state.dart';
 
 /// İki opak (veya arka plan üzerine harmanlanmış) renk arasındaki WCAG 2.1
 /// kontrast oranını (`1.0` – `21.0`) hesaplar.

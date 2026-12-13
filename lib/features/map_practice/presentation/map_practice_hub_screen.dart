@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/map_practice/data/map_practice_repository.dart';
-import 'package:kadro/features/map_practice/data/models/map_challenge.dart';
-import 'package:kadro/features/map_practice/presentation/map_challenge_screen.dart';
-import 'package:kadro/shared/widgets/adaptive_overlay.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/section_title.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
-import 'package:kadro/shared/widgets/tugrul_avatar.dart';
-import 'package:kadro/shared/widgets/workshop_scope_bridge_banner.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/map_practice/data/map_practice_repository.dart';
+import 'package:sinavist/features/map_practice/data/models/map_challenge.dart';
+import 'package:sinavist/features/map_practice/presentation/map_challenge_screen.dart';
+import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/section_title.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
+import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/shared/widgets/workshop_scope_bridge_banner.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Harita ile Öğren & Dilsiz Harita Atölyesi Ana Ekranı

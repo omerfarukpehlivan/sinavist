@@ -3,13 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-import 'package:kadro/core/services/ad_policy_notifier.dart';
-import 'package:kadro/core/services/local_storage_service.dart';
+import 'package:sinavist/core/services/ad_policy_notifier.dart';
+import 'package:sinavist/core/services/local_storage_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/league_tiers.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/xp_calculator.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/stats/data/league_tiers.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/xp_calculator.dart';
 
 /// Belirli bir sınav kapsamı (`examScope`) veya tüm çalışmalar için filtrelenmiş
 /// istatistik özeti görünümü.

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/shared/widgets/kadro_skeleton.dart';
+import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Konu test kartının SABİT yükseklikli iç düzeni.

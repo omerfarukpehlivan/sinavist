@@ -1,5 +1,5 @@
-import 'package:kadro/core/utils/figure_svg.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/utils/figure_svg.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 /// Konu anlatımı içindeki uyarı/bilgi kutusu (`callout`) türleri (`TASK-168`).
 ///

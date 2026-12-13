@@ -19,6 +19,10 @@ class SupabaseConfig {
 
   static bool _initialized = false;
 
+  /// Supabase arka planda hazır olduğunda dinleyicileri (ör. `topicLessonUnitsProvider`)
+  /// uyarmak için kullanılan bildirimci.
+  static final ValueNotifier<bool> readyNotifier = ValueNotifier<bool>(false);
+
   static bool get _isFlutterTest =>
       !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
 
@@ -59,6 +63,7 @@ class SupabaseConfig {
     try {
       await Supabase.initialize(url: url, publishableKey: anonKey);
       _initialized = true;
+      readyNotifier.value = true;
     } catch (e) {
       debugPrint('[SupabaseConfig] Başlatma başarısız, yerel modda: $e');
       _initFuture = null; // Sonraki çağrıda yeniden denenebilsin.

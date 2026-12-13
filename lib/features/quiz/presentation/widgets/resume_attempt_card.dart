@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/quiz/data/active_attempt_repository.dart';
-import 'package:kadro/features/quiz/data/models/active_attempt.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/shared/widgets/kadro_confirm_dialog.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/quiz/data/active_attempt_repository.dart';
+import 'package:sinavist/features/quiz/data/models/active_attempt.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/shared/widgets/kadro_confirm_dialog.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// "Kaldığınız yerden devam edin" kartı (`TASK-187`).

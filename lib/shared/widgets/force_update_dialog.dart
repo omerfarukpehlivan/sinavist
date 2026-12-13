@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/config/app_remote_config.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/flashcards/data/models/flashcard.dart';
-import 'package:kadro/features/flashcards/data/sample_flashcards.dart';
-import 'package:kadro/features/flashcards/presentation/flashcards_screen.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/flashcards/data/models/flashcard.dart';
+import 'package:sinavist/features/flashcards/data/sample_flashcards.dart';
+import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 void main() {
   group('TASK-81: 200 Kartlık KPSS Hap Bilgi Havuzu Doğrulama Testleri', () {

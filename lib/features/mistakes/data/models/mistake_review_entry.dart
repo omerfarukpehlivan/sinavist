@@ -1,5 +1,5 @@
-import 'package:kadro/core/utils/leitner_scheduler.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/utils/leitner_scheduler.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 
 /// Yanlış Defteri içindeki bir sorunun Leitner (`1·3·7·14 gün`) aralıklı tekrar
 /// durumunu tutan veri modeli (`TASK-158`).

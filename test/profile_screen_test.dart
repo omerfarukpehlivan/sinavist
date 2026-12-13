@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/features/auth/data/auth_notifier.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/profile/data/models/achievement_badge.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/profile/presentation/widgets/achievement_showcase.dart';
-import 'package:kadro/features/profile/presentation/widgets/candidate_hero_card.dart';
-import 'package:kadro/features/profile/presentation/widgets/profile_metrics_card.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/profile/data/models/achievement_badge.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/profile/presentation/widgets/achievement_showcase.dart';
+import 'package:sinavist/features/profile/presentation/widgets/candidate_hero_card.dart';
+import 'package:sinavist/features/profile/presentation/widgets/profile_metrics_card.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 void main() {
   group('TASK-65 Profil Ekranı Evrimi Widget & Model Testleri', () {
@@ -84,7 +84,7 @@ void main() {
         expect(find.text('Çözülen Soru'), findsOneWidget);
         expect(find.text('Doğru Oranı'), findsOneWidget);
         expect(find.text('Toplam XP'), findsOneWidget);
-        expect(find.textContaining('Kadro Ligi'), findsOneWidget);
+        expect(find.text('Bronz Lig'), findsOneWidget);
 
         // 3. Başarı Rozetleri Vitrini Testleri
         expect(find.byType(AchievementShowcase), findsOneWidget);

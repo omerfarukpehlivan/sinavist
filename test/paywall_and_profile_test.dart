@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/services/ad_policy_notifier.dart';
-import 'package:kadro/features/onboarding/presentation/onboarding_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/profile/presentation/profile_screen.dart';
-import 'package:kadro/features/quiz/data/models/quiz_mode.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/core/services/ad_policy_notifier.dart';
+import 'package:sinavist/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/profile/presentation/profile_screen.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_mode.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -115,16 +115,17 @@ void main() {
 
         // 3 Paket seçeneğinin render edildiğini doğrula
         expect(find.text('Aylık Plan'), findsOneWidget);
+        expect(find.text('6 Aylık Plan'), findsOneWidget);
         expect(find.text('Yıllık Plan'), findsOneWidget);
-        expect(find.text('Sınav Dönemi'), findsOneWidget);
-        expect(find.text('En Çok Tercih Edilen'), findsOneWidget);
+        expect(find.text('%24 avantaj'), findsOneWidget);
+        expect(find.text('Önerilen · %39 avantaj'), findsOneWidget);
 
         // 'Aylık Plan' seç
         await tester.tap(find.text('Aylık Plan'));
         await tester.pumpAndSettle();
 
         // CTA butonu seçilen pakete göre güncellenmeli
-        expect(find.text('Sınavist PRO\'ya Geç (40 ₺ / Ay)'), findsOneWidget);
+        expect(find.text('Sınavist PRO\'ya Geç (55 ₺ / Ay)'), findsOneWidget);
 
         // PRO Satın Alma butonuna tıkla
         final proButtonFinder = find.byKey(

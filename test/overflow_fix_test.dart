@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/app/theme.dart';
-import 'package:kadro/app/widgets/app_navigation_bar.dart';
-import 'package:kadro/app/widgets/app_top_bar.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/features/lessons/data/kpss_lessons.dart';
-import 'package:kadro/features/lessons/presentation/lesson_topics_screen.dart';
-import 'package:kadro/features/lessons/presentation/lessons_screen.dart';
-import 'package:kadro/features/lessons/presentation/topic_tests_screen.dart';
-import 'package:kadro/features/mistakes/presentation/mistakes_screen.dart';
-import 'package:kadro/features/profile/presentation/paywall_screen.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
-import 'package:kadro/features/quiz/data/models/quiz_result.dart';
-import 'package:kadro/features/quiz/presentation/quiz_result_screen.dart';
-import 'package:kadro/features/quiz/presentation/quiz_screen.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
-import 'package:kadro/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/app/theme.dart';
+import 'package:sinavist/app/widgets/app_navigation_bar.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/features/lessons/data/kpss_lessons.dart';
+import 'package:sinavist/features/lessons/presentation/lesson_topics_screen.dart';
+import 'package:sinavist/features/lessons/presentation/lessons_screen.dart';
+import 'package:sinavist/features/lessons/presentation/topic_tests_screen.dart';
+import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
+import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
+import 'package:sinavist/features/quiz/data/models/quiz_result.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_result_screen.dart';
+import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/stats/presentation/stats_screen.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 void main() {
@@ -150,8 +150,8 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.text(SubscriptionPlan.lifetime.title), findsOneWidget);
-        expect(find.text(SubscriptionPlan.lifetime.badge!), findsOneWidget);
+        expect(find.text(SubscriptionPlan.sixMonth.title), findsOneWidget);
+        expect(find.text(SubscriptionPlan.sixMonth.badge!), findsOneWidget);
         expect(find.text(SubscriptionPlan.yearly.title), findsOneWidget);
         expect(find.text(SubscriptionPlan.yearly.badge!), findsOneWidget);
 

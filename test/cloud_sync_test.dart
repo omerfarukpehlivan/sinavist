@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/features/planner/data/models/study_task.dart';
-import 'package:kadro/features/planner/data/study_planner_notifier.dart';
-import 'package:kadro/features/stats/data/cloud_sync_repository.dart';
-import 'package:kadro/features/stats/data/models/quiz_session_record.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/features/planner/data/models/study_task.dart';
+import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
+import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
+import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 void main() {
   group('CloudSyncRepository ve Supabase Entegrasyon Testleri', () {
@@ -46,7 +46,7 @@ void main() {
       await expectLater(
         repository.syncProfileStats(
           totalXp: 150,
-          leagueTier: 'Gümüş Kadro',
+          leagueTier: 'Gümüş Lig',
           dailyGoalQuestions: 30,
         ),
         completes,
@@ -232,7 +232,7 @@ void main() {
         expect(leaderboard.length, greaterThanOrEqualTo(4));
         expect(leaderboard.first.displayName, contains('Zeynep K.'));
         expect(leaderboard.first.totalXp, 640);
-        expect(leaderboard.first.leagueTier, 'Altın Kadro');
+        expect(leaderboard.first.leagueTier, 'Altın Lig');
       },
     );
 

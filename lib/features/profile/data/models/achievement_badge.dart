@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/features/profile/data/achievement_extras.dart';
-import 'package:kadro/features/stats/data/league_tiers.dart';
-import 'package:kadro/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/profile/data/achievement_extras.dart';
+import 'package:sinavist/features/stats/data/league_tiers.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kademeli rozetlerin seviyesi. Kademesiz rozetlerde `null` kullanılır.

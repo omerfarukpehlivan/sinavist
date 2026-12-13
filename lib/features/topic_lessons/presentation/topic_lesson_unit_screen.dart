@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/theme/app_spacing.dart';
-import 'package:kadro/core/utils/responsive_layout.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/lessons/presentation/topic_tests_screen.dart';
-import 'package:kadro/features/profile/data/user_preferences_notifier.dart';
-import 'package:kadro/features/topic_lessons/data/models/topic_lesson_models.dart';
-import 'package:kadro/features/topic_lessons/data/topic_lesson_repository.dart';
-import 'package:kadro/features/topic_lessons/presentation/widgets/topic_lesson_block_widgets.dart';
-import 'package:kadro/shared/widgets/kadro_badge.dart';
-import 'package:kadro/shared/widgets/tactile_card.dart';
+import 'package:sinavist/core/theme/app_spacing.dart';
+import 'package:sinavist/core/utils/responsive_layout.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/lessons/presentation/topic_tests_screen.dart';
+import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/topic_lessons/data/models/topic_lesson_models.dart';
+import 'package:sinavist/features/topic_lessons/data/topic_lesson_repository.dart';
+import 'package:sinavist/features/topic_lessons/presentation/widgets/topic_lesson_block_widgets.dart';
+import 'package:sinavist/shared/widgets/kadro_badge.dart';
+import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:kadro/shared/widgets/math_text.dart';
+import 'package:sinavist/shared/widgets/math_text.dart';
 
 /// Tek bir konu anlatımı bölümünün (`TopicLessonUnit`) bloklarını sırayla
 /// okunaklı kitapçık düzeninde (`maxWidth: 720`, `line-height >= 1.5`) çizen ekran (`TASK-168`).

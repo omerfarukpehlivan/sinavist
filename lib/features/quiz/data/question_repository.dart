@@ -4,15 +4,15 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:kadro/core/config/supabase_config.dart';
-import 'package:kadro/features/exams/data/mock_difficulty_cap.dart';
-import 'package:kadro/features/exams/data/models/exam_selection.dart';
-import 'package:kadro/features/exams/data/models/mock_exam_blueprint.dart';
-import 'package:kadro/features/games/data/models/concept_match_set.dart';
-import 'package:kadro/features/games/data/models/true_false_item.dart';
-import 'package:kadro/features/lessons/data/curriculum_registry.dart';
-import 'package:kadro/features/lessons/data/pool_test_counts.dart';
-import 'package:kadro/features/quiz/data/models/question.dart';
+import 'package:sinavist/core/config/supabase_config.dart';
+import 'package:sinavist/features/exams/data/mock_difficulty_cap.dart';
+import 'package:sinavist/features/exams/data/models/exam_selection.dart';
+import 'package:sinavist/features/exams/data/models/mock_exam_blueprint.dart';
+import 'package:sinavist/features/games/data/models/concept_match_set.dart';
+import 'package:sinavist/features/games/data/models/true_false_item.dart';
+import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
+import 'package:sinavist/features/lessons/data/pool_test_counts.dart';
+import 'package:sinavist/features/quiz/data/models/question.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show PostgrestFilterBuilder, PostgrestList;
 

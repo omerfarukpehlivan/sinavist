@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kadro/core/services/purchase_service.dart';
-import 'package:kadro/shared/widgets/legal_document_viewer_screen.dart';
+import 'package:sinavist/core/services/purchase_service.dart';
+import 'package:sinavist/shared/widgets/legal_document_viewer_screen.dart';
 
 /// Paywall'da satın alma butonunun hemen altında duran zorunlu abonelik
 /// bilgilendirmesi (Apple 3.1.2, Google Play Abonelik politikası — TASK-164).
@@ -36,20 +36,16 @@ class SubscriptionTermsNotice extends StatelessWidget {
         (localizedPrice != null && localizedPrice.trim().isNotEmpty)
         ? localizedPrice.trim()
         : plan.priceText.split(' /').first;
-    switch (plan) {
-      case SubscriptionPlan.monthly:
-      case SubscriptionPlan.yearly:
-        final period = plan == SubscriptionPlan.monthly ? 'ay' : 'yıl';
-        return 'Ödeme, satın alma onayıyla $store hesabınızdan alınır. '
-            'Abonelik her $period $effectivePrice olarak '
-            'otomatik yenilenir; dönem bitiminden en az 24 saat önce iptal '
-            'edilmezse yeni dönem ücretlendirilir. İstediğiniz zaman '
-            '$cancelPath menüsünden iptal edebilirsiniz.';
-      case SubscriptionPlan.lifetime:
-        return 'Tek seferlik ödemedir ($effectivePrice) ve otomatik yenilenmez. Ödeme, satın '
-            'alma onayıyla $store hesabınızdan alınır; PRO erişimi hedef '
-            'sınav gününe kadar geçerlidir.';
-    }
+    final renewalPhrase = switch (plan) {
+      SubscriptionPlan.monthly => 'her ay $effectivePrice',
+      SubscriptionPlan.sixMonth => '6 ayda bir $effectivePrice',
+      SubscriptionPlan.yearly => 'her yıl $effectivePrice',
+    };
+    return 'Ödeme, satın alma onayıyla $store hesabınızdan alınır. '
+        'Abonelik $renewalPhrase olarak '
+        'otomatik yenilenir; dönem bitiminden en az 24 saat önce iptal '
+        'edilmezse yeni dönem ücretlendirilir. İstediğiniz zaman '
+        '$cancelPath menüsünden iptal edebilirsiniz.';
   }
 
   @override

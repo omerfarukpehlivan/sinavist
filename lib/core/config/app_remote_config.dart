@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-/// Kadro Uzaktan Yapılandırma ve Sürüm Modeli (TASK-94 & TASK-126).
+/// Sınavist Uzaktan Yapılandırma ve Sürüm Modeli (TASK-94 & TASK-126).
 ///
 /// Angular/Web Karşılığı: `EnvironmentConfig` / Remote Feature Flags & Schedule Overrides.
 class AppRemoteConfig {
