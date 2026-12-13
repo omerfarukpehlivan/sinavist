@@ -14,6 +14,7 @@ import 'package:sinavist/shared/widgets/exam_target_picker_view.dart';
 import 'package:sinavist/shared/widgets/responsive_grid.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/tour/data/tour_progress.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Kişiselleştirilmiş KPSS / MEB-AGS sınav, süre ve çalışma rotası kurulum ekranı.
@@ -107,6 +108,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           examScope: effectiveExam.scopeKey,
           cycleDay: 1,
         );
+
+    // İlk kurulum bu cihazda bitti: Ana Sayfa karşılama turunu açacak.
+    if (widget.isMandatory) {
+      ref.read(tourProgressProvider.notifier).queueWelcomeTour();
+    }
 
     if (mounted && !widget.isMandatory && Navigator.of(context).canPop()) {
       Navigator.of(context).pop();

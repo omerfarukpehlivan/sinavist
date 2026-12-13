@@ -26,6 +26,7 @@ import 'package:sinavist/shared/widgets/page_header.dart';
 import 'package:sinavist/shared/widgets/section_title.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/target_exam_selector_bottom_sheet.dart';
+import 'package:sinavist/features/tour/presentation/welcome_tour_gate.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Profil sekmesi: Sınavist PRO durumu, hedef sınav ve uygulama tercihleri.
@@ -406,6 +407,17 @@ class ProfileScreen extends ConsumerWidget {
                 _showQuizModeDialog(context, ref, prefs.defaultQuizMode),
           ),
           const DailyReminderTile(),
+          ListTile(
+            key: const ValueKey('profile_replay_tour_tile'),
+            leading: const PhosphorIcon(PhosphorIconsRegular.compass, size: 20),
+            title: const Text('Tanıtım Turunu Tekrar İzle'),
+            subtitle: const Text('Uygulamanın bölümlerini yeniden görün'),
+            trailing: const PhosphorIcon(
+              PhosphorIconsRegular.caretRight,
+              size: 16,
+            ),
+            onTap: () => replayWelcomeTour(context, ref),
+          ),
           const ListTile(
             leading: PhosphorIcon(PhosphorIconsRegular.info, size: 20),
             title: Text('Hakkında'),
@@ -466,10 +478,7 @@ class ProfileScreen extends ConsumerWidget {
           ),
           ListTile(
             key: const ValueKey('profile_official_sources_tile'),
-            leading: const PhosphorIcon(
-              PhosphorIconsRegular.bank,
-              size: 20,
-            ),
+            leading: const PhosphorIcon(PhosphorIconsRegular.bank, size: 20),
             title: const Text('Resmî Bilgi Kaynakları & Sorumluluk Reddi'),
             subtitle: const Text('ÖSYM, Mevzuat ve MEB (.gov.tr) bağlantıları'),
             trailing: const PhosphorIcon(
@@ -656,10 +665,7 @@ class ProfileScreen extends ConsumerWidget {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    title: Text(
-                      title,
-                      style: theme.textTheme.labelLarge,
-                    ),
+                    title: Text(title, style: theme.textTheme.labelLarge),
                     subtitle: Text('$desc\n$url'),
                     trailing: const PhosphorIcon(
                       PhosphorIconsRegular.arrowSquareOut,

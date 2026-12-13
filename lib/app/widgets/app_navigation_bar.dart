@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
 
 /// 6 sekmeli canlı EdTech alt gezinme çubuğu.
 ///
@@ -71,25 +72,37 @@ class AppNavigationBar extends StatelessWidget {
                 selectedIcon: PhosphorIcon(PhosphorIconsFill.house),
                 label: 'Ana Sayfa',
               ),
-              NavigationDestination(
-                icon: PhosphorIcon(PhosphorIconsRegular.books),
-                selectedIcon: PhosphorIcon(PhosphorIconsFill.books),
-                label: 'Dersler',
+              TourAnchor(
+                id: TourAnchorIds.navLessons,
+                child: NavigationDestination(
+                  icon: PhosphorIcon(PhosphorIconsRegular.books),
+                  selectedIcon: PhosphorIcon(PhosphorIconsFill.books),
+                  label: 'Dersler',
+                ),
               ),
-              NavigationDestination(
-                icon: PhosphorIcon(PhosphorIconsRegular.target),
-                selectedIcon: PhosphorIcon(PhosphorIconsFill.target),
-                label: 'Pratik',
+              TourAnchor(
+                id: TourAnchorIds.navPractice,
+                child: NavigationDestination(
+                  icon: PhosphorIcon(PhosphorIconsRegular.target),
+                  selectedIcon: PhosphorIcon(PhosphorIconsFill.target),
+                  label: 'Pratik',
+                ),
               ),
-              NavigationDestination(
-                icon: PhosphorIcon(PhosphorIconsRegular.timer),
-                selectedIcon: PhosphorIcon(PhosphorIconsFill.timer),
-                label: 'Denemeler',
+              TourAnchor(
+                id: TourAnchorIds.navExams,
+                child: NavigationDestination(
+                  icon: PhosphorIcon(PhosphorIconsRegular.timer),
+                  selectedIcon: PhosphorIcon(PhosphorIconsFill.timer),
+                  label: 'Denemeler',
+                ),
               ),
-              NavigationDestination(
-                icon: PhosphorIcon(PhosphorIconsRegular.chartBar),
-                selectedIcon: PhosphorIcon(PhosphorIconsFill.chartBar),
-                label: 'İstatistik',
+              TourAnchor(
+                id: TourAnchorIds.navStats,
+                child: NavigationDestination(
+                  icon: PhosphorIcon(PhosphorIconsRegular.chartBar),
+                  selectedIcon: PhosphorIcon(PhosphorIconsFill.chartBar),
+                  label: 'İstatistik',
+                ),
               ),
               NavigationDestination(
                 icon: PhosphorIcon(PhosphorIconsRegular.userCircle),

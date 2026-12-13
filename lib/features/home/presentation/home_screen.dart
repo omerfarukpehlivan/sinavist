@@ -17,6 +17,8 @@ import 'package:sinavist/features/planner/presentation/widgets/home_daily_plan_c
 import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
 import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/tour/presentation/starter_checklist_card.dart';
+import 'package:sinavist/features/tour/presentation/welcome_tour_gate.dart';
 import 'package:sinavist/shared/widgets/section_title.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/target_exam_selector_bottom_sheet.dart';
@@ -35,6 +37,10 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    return WelcomeTourGate(child: _buildContent(context, ref));
+  }
+
+  Widget _buildContent(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authProvider);
     final greeting = HomeGreeting.build(
       time: DateTime.now(),
@@ -105,6 +111,9 @@ class HomeScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const HomeDailyPlanCard(),
+                      const StarterChecklistCard(
+                        margin: EdgeInsets.only(top: 16),
+                      ),
                       if (leitnerSummary.hasDueItems) ...[
                         AppSpacing.gapMd,
                         _LeitnerQueueHomeBanner(summary: leitnerSummary),
@@ -166,6 +175,9 @@ class HomeScreen extends ConsumerWidget {
           // 3. Bugünün Çalışma Planı (öncelikli içerik: görevler)
           const HomeDailyPlanCard(),
           AppSpacing.gapMd,
+
+          // 3b. Yeni adaylar için "Sınavist'i Keşfedin" görevleri
+          const StarterChecklistCard(),
 
           // 4. Leitner Akıllı Aralıklı Tekrar Kuyruğu
           if (leitnerSummary.hasDueItems) ...[
@@ -247,6 +259,7 @@ class _DesktopHomeBentoLayout extends StatelessWidget {
               ),
               AppSpacing.gapMd,
               const HomeDailyPlanCard(),
+              const StarterChecklistCard(margin: EdgeInsets.only(top: 16)),
               if (leitnerSummary.hasDueItems) ...[
                 AppSpacing.gapMd,
                 _LeitnerQueueHomeBanner(summary: leitnerSummary),

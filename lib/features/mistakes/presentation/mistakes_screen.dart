@@ -25,6 +25,7 @@ import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:sinavist/shared/widgets/math_text.dart';
 import 'package:sinavist/shared/widgets/question_figure.dart';
+import 'package:sinavist/features/tour/data/tour_progress.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Yanlış yapılan soruların biriktiği ve tekrar çözülebildiği Yanlış Defteri ekranı.
@@ -51,6 +52,16 @@ class _MistakesScreenState extends ConsumerState<MistakesScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        ref
+            .read(tourProgressProvider.notifier)
+            .markStarterTask(StarterTaskIds.mistakes);
+      } catch (_) {
+        // ProviderScope olmayan izole ekran testleri.
+      }
+    });
     if (widget.onCompleted != null &&
         widget.mistakeRepository.getMistakes().isEmpty) {
       _hasNotifiedCompletion = true;

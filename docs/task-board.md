@@ -255,6 +255,7 @@ Mobil (`kadro` = Telefon & Tablet, Flutter) ve Web (`kadro-web`, Next.js) iki ay
 | **TASK-211** | **E-KPSS Açılışı Sonrası Küçük Düzeltmeler** | Planlayıcı tarihi, lig adı, deneme listesi ve test uyarıları düzeltilir | 🟢 **Tamamlandı (Eşlenik)** *(not: web canlı tarayıcı erişilebilirlik turu TASK-201 ile birlikte)* | ✅ | ✅ |
 | **TASK-212** | **Mağaza Vitrini (Google Play & App Store Metinleri, Ekran Görüntüleri ve Özellik Grafiği)** | Mağaza metinleri, ikon, özellik grafiği ve telefon/tablet ekran görüntüleri | 🔄 **Devam Ediyor** (Play Store metin + ikon + grafik + 8 telefon & 4 tablet görseli yüklendi ve incelemede ✅ · Kalan: App Store Connect yüklemesi, yeni 55/250/400 ₺ `05_pro.png`) | 🚫 | ❌ |
 | **TASK-213** | **Tablet (7" & 10") Responsive Düzen Cilası & Boşluk/Taşma Giderme** | Tablet ekranlarında (dikey/yatay) yan/alt boşlukların, dar `maxWidth` kısıtlarının ve kart yerleşiminin dengeli doldurulması; `ResponsiveBreakpoints` & ana ekranların tablet uyumu | ✅ **Tamamlandı** | 🚫 | ✅ |
+| **TASK-215** | **İlk Kullanım Tanıtım Turu (Karşılama Turu, Yerinde İpuçları & "Sınavist'i Keşfedin" Kartı)** | Kurulumdan sonra Tuğrul anlatımlı 6 adımlık vurgu turu, ilk ziyarette tek seferlik ekran ipuçları, Ana Sayfa'da 5 görevli keşif kartı ve Profil'de "Tanıtım Turunu Tekrar İzle" | ✅ **Tamamlandı** (yalnızca mobil) | 🚫 | ✅ |
 | *[GELECEK FAZ]* | **"Pazar 20:00" Türkiye Geneli Canlı KPSS Denemesi (Canlı Etkinlik)** | Tüm adayların aynı anda başladığı, canlı geri sayımlı Türkiye sıralaması çıkaran eş zamanlı canlı deneme ekranı | ⏸️ **Kullanıcı Kesin Onayı Bekleniyor (İleri Faz)** | ❌ | ❌ |
 
 ### 📊 Aktif Mobil & Web Eşleniklik Özeti
@@ -8445,3 +8446,23 @@ ADIM 3 (ayrı alt adım — Google Ad Manager hesabı ve çerez onayı hazır ol
 - **Durum:** ✅ Tamamlandı · 🌐 Web ✅ · 📱 Mobil ✅
 - **Amaç:** Paket adları (`pubspec.yaml` `name: sinavist`, `package:sinavist/`, `package.json` `sinavist-web`), platform yapılandırmaları (`ios/Runner/Info.plist`, `web/`, `macos/`, `linux/`, `windows/`), abonelik ürün kimlikleri ve RevenueCat yetkisi (`sinavist_pro`, `sinavist_pro_monthly`, `sinavist_pro_six_month`, `sinavist_pro_yearly`), lig adları (`Bronz Lig`, `Gümüş Lig`, `Altın Lig`, `Müsteşar Ligi` + parity fikstürleri) ve yerel kayıt/çerez/önbellek anahtarlarının (`sinavist_*`) iki depoda hizalanması.
 - **Not:** `sinavist-web` içindeki `../kadro/docs/...` göreli yolları üst klasör adları (`kadro` → `sinavist`, `kadro-web` → `sinavist-web`) değiştirilirken güncellenmek üzere geçici olarak korundu.
+
+### 📦 TASK-215: İlk Kullanım Tanıtım Turu (Karşılama Turu, Yerinde İpuçları & "Sınavist'i Keşfedin" Kartı)
+
+- **Durum:** ✅ Tamamlandı · 🌐 Web 🚫 (karar 2026-12-14: yalnızca mobil) · 📱 Mobil ✅
+- **Amaç:** Uygulamayı ilk kez kuran adaya, onu sıkmadan bölümleri tanıtmak. Üç katman: (1) kurulumdan sonra bir kez açılan karşılama turu, (2) bir özelliğin ilk ziyaretinde tek balonluk ipucu, (3) kullandırarak öğreten başlangıç görevleri kartı.
+- **Karar (2026-12-14):** Yeni paket eklenmedi; vurgu katmanı projeye özel yazıldı (`SpotlightTour`). Tur kayıtları yalnızca cihazda tutulur (`sinavist_tour_progress_v1`); bulutla eşitlenmez.
+
+#### 📱 Mobil Kapsamı (`sinavist`)
+- `lib/features/tour/`: `TourProgressNotifier` (kayıt), `TourAnchor` + `TourAnchorRegistry` (GlobalKey'siz vurgu noktaları), `SpotlightTour` (şeffaf rota; geri tuşu turu atlar), `TourLauncher` (tek kapı: aynı anda tek tur, oturum başına en fazla bir yerinde ipucu, üstte başka rota varken açılmaz, öğe ekranda yoksa "görüldü" sayılmaz, `FLUTTER_TEST` ortamında kapalı), `TourDefinitions` (tüm metinler, "siz" dili), `WelcomeTourGate`, `StarterChecklistCard`.
+- **Karşılama turu** (`welcome.v1`): Günlük plan kartı → Dersler → Pratik → Denemeler → İstatistik → Tuğrul avatarı; son adımda "İlk Testimi Çöz" (bugünkü plandaki ilk test görevi açılır) / "Kendim Keşfedeyim". Yalnızca zorunlu kurulum bu cihazda tamamlandığında kuyruğa girer; eski kullanıcılar ve başka cihazda giriş yapanlar görmez. Telefon alt menüsü ve tablet rayı desteklenir.
+- **Yerinde ipuçları:** soru ekranı (`quiz.v1`: mod rozeti, karalama, işaretle, soru bildir; süreli denemelerde açılmaz), bilgi kartları (`flashcards.v1`), İstatistik lig kartı (`stats.v1`), konu testleri konu anlatımı kartı (`topic_tests.v1`).
+- **"Sınavist'i Keşfedin" kartı:** konu testi ve deneme test geçmişinden; bilgi kartı, yanlış defteri ve puan hesaplama ilgili ekran kullanıldığında işaretlenir. Kapatılabilir; hepsi bitince Tuğrul tebrik satırı.
+- **Profil:** "Tanıtım Turunu Tekrar İzle" satırı Ana Sayfa'ya dönüp karşılama turunu yeniden açar.
+- `test/tour_system_test.dart` (11 test).
+
+#### ✅ Kabul Kriterleri
+- [x] Tur her adımda atlanabilir; son adım eylemi çalışır
+- [x] Aynı tur kendiliğinden ikinci kez açılmaz; turlar rozet kutlaması vb. pencerelerle üst üste binmez
+- [x] `flutter analyze` hata/uyarısız; tüm test paketi yeşil
+

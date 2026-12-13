@@ -13,6 +13,7 @@ import 'package:sinavist/shared/widgets/kadro_dropdown.dart';
 import 'package:sinavist/shared/widgets/section_title.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/tour/data/tour_progress.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// KPSS Puan Hesaplama Robotu (P3 / P93 / P94) & Son 3 Sınav Karşılaştırma ekranı.
@@ -38,6 +39,16 @@ class _KpssScoreCalculatorScreenState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      try {
+        ref
+            .read(tourProgressProvider.notifier)
+            .markStarterTask(StarterTaskIds.calculator);
+      } catch (_) {
+        // ProviderScope olmayan izole ekran testleri.
+      }
+    });
     final fromParam = _parseInitialExamParam(widget.initialExamParam);
     if (fromParam != null) {
       _engineMode = fromParam;

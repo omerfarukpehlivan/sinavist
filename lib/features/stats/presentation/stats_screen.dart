@@ -27,6 +27,8 @@ import 'package:sinavist/shared/widgets/kadro_error_state.dart';
 import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/tour/presentation/tour_definitions.dart';
+import 'package:sinavist/features/tour/presentation/tour_launcher.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 String _abbreviateLesson(String lessonName) {
@@ -88,6 +90,18 @@ class StatsScreen extends ConsumerStatefulWidget {
 }
 
 class _StatsScreenState extends ConsumerState<StatsScreen> {
+  bool _tourRequested = false;
+
+  /// İstatistik sekmesinin ilk ziyaretinde lig sistemi ipucunu dener.
+  void _maybeRequestTour() {
+    if (_tourRequested) return;
+    _tourRequested = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      TourLauncher.maybeShowContextual(context, ref, TourDefinitions.stats);
+    });
+  }
+
   bool _onlyActiveScope = true;
 
   // Ağır analitik hesaplamaları yalnızca state/kapsam değiştiğinde yeniden üret.
@@ -130,6 +144,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _maybeRequestTour();
     final stats = ref.watch(studyStatsProvider);
     final selection = readOrWatchExamSelection(ref);
     final curriculum = readOrWatchCurriculum(ref);
@@ -209,79 +224,79 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       return ResponsivePageFrame(
         showScrollbar: true,
         child: ListView(
-            padding: AppSpacing.pagePadding(context),
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(child: headerRow),
-                  const SizedBox(width: 16),
-                  scopeChips,
-                ],
-              ),
-              AppSpacing.gapMd,
-              StatsKpiGrid(analytics: _cachedAnalytics),
-              AppSpacing.gapMd,
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: isLargeTablet ? 7 : 6,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (summary.weakestLesson != 'Henüz veri yok') ...[
-                          _WeakLessonActionCard(
-                            weakestLesson: summary.weakestLesson,
-                            selection: selection,
-                          ),
-                          AppSpacing.gapMd,
-                        ],
-                        StatsTrendChartCard(sessions: summary.sessions),
-                        AppSpacing.gapMd,
-                        StatsLessonComparisonCard(rows: _cachedLessonRows),
-                        AppSpacing.gapMd,
-                        _LessonAccuracyChartCard(
-                          summary: summary,
-                          curriculum: curriculum,
-                          includeAllSolvedLessons: !_onlyActiveScope,
+          padding: AppSpacing.pagePadding(context),
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(child: headerRow),
+                const SizedBox(width: 16),
+                scopeChips,
+              ],
+            ),
+            AppSpacing.gapMd,
+            StatsKpiGrid(analytics: _cachedAnalytics),
+            AppSpacing.gapMd,
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: isLargeTablet ? 7 : 6,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (summary.weakestLesson != 'Henüz veri yok') ...[
+                        _WeakLessonActionCard(
+                          weakestLesson: summary.weakestLesson,
+                          selection: selection,
                         ),
                         AppSpacing.gapMd,
-                        _MasteryHeatmapCard(
-                          summary: summary,
-                          curriculum: curriculum,
-                          includeAllSolvedLessons: !_onlyActiveScope,
-                        ),
                       ],
-                    ),
+                      StatsTrendChartCard(sessions: summary.sessions),
+                      AppSpacing.gapMd,
+                      StatsLessonComparisonCard(rows: _cachedLessonRows),
+                      AppSpacing.gapMd,
+                      _LessonAccuracyChartCard(
+                        summary: summary,
+                        curriculum: curriculum,
+                        includeAllSolvedLessons: !_onlyActiveScope,
+                      ),
+                      AppSpacing.gapMd,
+                      _MasteryHeatmapCard(
+                        summary: summary,
+                        curriculum: curriculum,
+                        includeAllSolvedLessons: !_onlyActiveScope,
+                      ),
+                    ],
                   ),
-                  SizedBox(width: isLargeTablet ? 20 : 16),
-                  Expanded(
-                    flex: 5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        StudyActivityHeatmapCard(
-                          data: _cachedHeatmap,
-                          streakDays: stats.streakDays,
-                        ),
-                        AppSpacing.gapMd,
-                        LeagueJourneyCard(analytics: _cachedAnalytics),
-                        AppSpacing.gapMd,
-                        _LeaderboardCard(
-                          stats: stats,
-                          examFamily: selection.family,
-                        ),
-                        AppSpacing.gapMd,
-                        _AchievementsCard(stats: stats),
-                        AppSpacing.gapMd,
-                        _RecentSessionsCard(stats: stats, summary: summary),
-                      ],
-                    ),
+                ),
+                SizedBox(width: isLargeTablet ? 20 : 16),
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      StudyActivityHeatmapCard(
+                        data: _cachedHeatmap,
+                        streakDays: stats.streakDays,
+                      ),
+                      AppSpacing.gapMd,
+                      LeagueJourneyCard(analytics: _cachedAnalytics),
+                      AppSpacing.gapMd,
+                      _LeaderboardCard(
+                        stats: stats,
+                        examFamily: selection.family,
+                      ),
+                      AppSpacing.gapMd,
+                      _AchievementsCard(stats: stats),
+                      AppSpacing.gapMd,
+                      _RecentSessionsCard(stats: stats, summary: summary),
+                    ],
                   ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
+          ],
         ),
       );
     }

@@ -15,6 +15,7 @@ import 'package:sinavist/features/practice/presentation/practice_hub_screen.dart
 import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:sinavist/features/profile/presentation/profile_screen.dart';
 import 'package:sinavist/features/stats/presentation/stats_screen.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Uygulama kabuğu (shell): ilk açılışta zorunlu kurulum, ardından 6 sekmeli telefon & tablet düzeni.
@@ -47,6 +48,14 @@ class _AppShellState extends ConsumerState<AppShell> {
     'İstatistik',
     'Profil',
   ];
+
+  /// Raydaki ikon vurgusunu altındaki etiketi de kapsayacak kadar büyütür.
+  static const EdgeInsets _railAnchorInflate = EdgeInsets.fromLTRB(
+    22,
+    10,
+    22,
+    30,
+  );
 
   int get _currentIndex =>
       widget.navigationShell?.currentIndex ?? _fallbackIndex;
@@ -131,22 +140,38 @@ class _AppShellState extends ConsumerState<AppShell> {
                   label: Text('Ana Sayfa'),
                 ),
                 NavigationRailDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.books),
+                  icon: TourAnchor(
+                    id: TourAnchorIds.navLessons,
+                    inflate: _railAnchorInflate,
+                    child: PhosphorIcon(PhosphorIconsRegular.books),
+                  ),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.books),
                   label: Text('Dersler'),
                 ),
                 NavigationRailDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.target),
+                  icon: TourAnchor(
+                    id: TourAnchorIds.navPractice,
+                    inflate: _railAnchorInflate,
+                    child: PhosphorIcon(PhosphorIconsRegular.target),
+                  ),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.target),
                   label: Text('Pratik'),
                 ),
                 NavigationRailDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.timer),
+                  icon: TourAnchor(
+                    id: TourAnchorIds.navExams,
+                    inflate: _railAnchorInflate,
+                    child: PhosphorIcon(PhosphorIconsRegular.timer),
+                  ),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.timer),
                   label: Text('Denemeler'),
                 ),
                 NavigationRailDestination(
-                  icon: PhosphorIcon(PhosphorIconsRegular.chartBar),
+                  icon: TourAnchor(
+                    id: TourAnchorIds.navStats,
+                    inflate: _railAnchorInflate,
+                    child: PhosphorIcon(PhosphorIconsRegular.chartBar),
+                  ),
                   selectedIcon: PhosphorIcon(PhosphorIconsFill.chartBar),
                   label: Text('İstatistik'),
                 ),

@@ -6,6 +6,7 @@ import 'package:sinavist/features/planner/data/models/study_task.dart';
 import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
 import 'package:sinavist/features/planner/presentation/study_task_launcher.dart';
 import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -33,224 +34,231 @@ class HomeDailyPlanCard extends ConsumerWidget {
     final isAllDone =
         planner.totalCount > 0 && planner.completedCount == planner.totalCount;
 
-    return TactileCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          // 1. Üst Başlık ve Kompakt İlerleme Rozeti
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: colorScheme.primaryContainer,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                alignment: Alignment.center,
-                child: PhosphorIcon(
-                  PhosphorIconsFill.listChecks,
-                  color: colorScheme.primary,
-                  size: 18,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  'Bugünün Çalışma Planı',
-                  softWrap: true,
-                  style: textTheme.titleMedium?.copyWith(
-                    color: colorScheme.onSurface,
+    return TourAnchor(
+      id: TourAnchorIds.homeDailyPlan,
+      child: TactileCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 1. Üst Başlık ve Kompakt İlerleme Rozeti
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  alignment: Alignment.center,
+                  child: PhosphorIcon(
+                    PhosphorIconsFill.listChecks,
+                    color: colorScheme.primary,
+                    size: 18,
                   ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              KadroBadge(
-                label: '${planner.completedCount}/${planner.totalCount}',
-                backgroundColor: isAllDone
-                    ? colorScheme.secondaryContainer
-                    : colorScheme.surfaceContainerHighest,
-                foregroundColor: isAllDone
-                    ? colorScheme.onSecondaryContainer
-                    : colorScheme.onSurfaceVariant,
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-
-          // 2. Program Özeti Satırı
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              KadroBadge(
-                label: 'Gün ${planner.cycleDay}',
-                backgroundColor: colorScheme.surfaceContainerLow,
-                foregroundColor: planner.isViewingPastDay
-                    ? colorScheme.tertiary
-                    : colorScheme.onSurface,
-                borderColor: planner.isViewingPastDay
-                    ? colorScheme.tertiary.withAlpha(140)
-                    : colorScheme.outlineVariant,
-              ),
-              if (planner.isViewingPastDay)
-                const KadroBadge(
-                  label: 'Tekrar',
-                  tone: KadroBadgeTone.tertiary,
-                ),
-              Text(
-                prefs.hasActiveStudyProgram
-                    ? prefs.studyProgramPace.label
-                    : 'Program Seç',
-                softWrap: true,
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-
-          // 3. Günlük İlerleme Çubuğu
-          Row(
-            children: [
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    minHeight: 6,
-                    value: progress,
-                    backgroundColor: colorScheme.surfaceContainerHighest,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      isAllDone ? colorScheme.secondary : colorScheme.primary,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Bugünün Çalışma Planı',
+                    softWrap: true,
+                    style: textTheme.titleMedium?.copyWith(
+                      color: colorScheme.onSurface,
                     ),
                   ),
                 ),
+                const SizedBox(width: 6),
+                KadroBadge(
+                  label: '${planner.completedCount}/${planner.totalCount}',
+                  backgroundColor: isAllDone
+                      ? colorScheme.secondaryContainer
+                      : colorScheme.surfaceContainerHighest,
+                  foregroundColor: isAllDone
+                      ? colorScheme.onSecondaryContainer
+                      : colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // 2. Program Özeti Satırı
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                KadroBadge(
+                  label: 'Gün ${planner.cycleDay}',
+                  backgroundColor: colorScheme.surfaceContainerLow,
+                  foregroundColor: planner.isViewingPastDay
+                      ? colorScheme.tertiary
+                      : colorScheme.onSurface,
+                  borderColor: planner.isViewingPastDay
+                      ? colorScheme.tertiary.withAlpha(140)
+                      : colorScheme.outlineVariant,
+                ),
+                if (planner.isViewingPastDay)
+                  const KadroBadge(
+                    label: 'Tekrar',
+                    tone: KadroBadgeTone.tertiary,
+                  ),
+                Text(
+                  prefs.hasActiveStudyProgram
+                      ? prefs.studyProgramPace.label
+                      : 'Program Seç',
+                  softWrap: true,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // 3. Günlük İlerleme Çubuğu
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      minHeight: 6,
+                      value: progress,
+                      backgroundColor: colorScheme.surfaceContainerHighest,
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        isAllDone ? colorScheme.secondary : colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                  '${planner.completedCount}/${planner.totalCount} görev',
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+
+            // 4. Okunaklı Görev Kutuları (Tüm Görevler Eksiksiz)
+            if (planner.tasks.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  'Bugün için planlanan tüm görevleri tamamladınız veya henüz görev bulunmuyor.',
+                  style: textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              )
+            else
+              ...planner.tasks.map((task) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: _DailyPlanTaskItem(
+                    task: task,
+                    onLaunch: () =>
+                        StudyTaskLauncher.launch(context, ref, task),
+                  ),
+                );
+              }),
+
+            // 5. Gün Geçiş Aksiyonları
+            if (planner.canAdvanceToNextDay) ...[
+              const SizedBox(height: 4),
+              FilledButton.icon(
+                onPressed: () {
+                  notifier.advanceToNextDay(
+                    examTarget: prefs.targetExam,
+                    pace: prefs.studyProgramPace,
+                    focusLesson: prefs.focusLesson,
+                    curriculum: activeCurriculum,
+                    examScope: prefs.examSelection.scopeKey,
+                  );
+                },
+                style: FilledButton.styleFrom(
+                  backgroundColor: colorScheme.secondary,
+                  foregroundColor: colorScheme.onSecondary,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                ),
+                icon: const PhosphorIcon(
+                  PhosphorIconsBold.arrowRight,
+                  size: 16,
+                ),
+                label: Text(
+                  planner.isViewingPastDay
+                      ? 'Sıradaki Güne Dön (Gün ${planner.cycleDay + 1}) →'
+                      : 'Günü Tamamladınız! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
+                  softWrap: true,
+                  textAlign: TextAlign.center,
+                ),
               ),
-              const SizedBox(width: 10),
-              Text(
-                '${planner.completedCount}/${planner.totalCount} görev',
-                style: textTheme.labelSmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w600,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+            ] else if (planner.isViewingPastDay &&
+                planner.cycleDay < planner.maxUnlockedDay) ...[
+              const SizedBox(height: 4),
+              OutlinedButton.icon(
+                onPressed: () => notifier.goToDay(
+                  planner.cycleDay + 1,
+                  examTarget: prefs.targetExam,
+                  pace: prefs.studyProgramPace,
+                  focusLesson: prefs.focusLesson,
+                  curriculum: activeCurriculum,
+                  examScope: prefs.examSelection.scopeKey,
+                ),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                ),
+                icon: const PhosphorIcon(
+                  PhosphorIconsRegular.arrowRight,
+                  size: 15,
+                ),
+                label: Text(
+                  'Sonraki Açık Güne Git (Gün ${planner.cycleDay + 1})',
+                  softWrap: true,
+                  textAlign: TextAlign.center,
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-
-          // 4. Okunaklı Görev Kutuları (Tüm Görevler Eksiksiz)
-          if (planner.tasks.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                'Bugün için planlanan tüm görevleri tamamladınız veya henüz görev bulunmuyor.',
-                style: textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
+            if (planner.hasPreviousDay) ...[
+              const SizedBox(height: 4),
+              TextButton.icon(
+                onPressed: () {
+                  notifier.goToPreviousDay(
+                    examTarget: prefs.targetExam,
+                    pace: prefs.studyProgramPace,
+                    focusLesson: prefs.focusLesson,
+                    curriculum: activeCurriculum,
+                    examScope: prefs.examSelection.scopeKey,
+                  );
+                },
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  minimumSize: const Size(0, 32),
+                ),
+                icon: const PhosphorIcon(
+                  PhosphorIconsRegular.arrowLeft,
+                  size: 15,
+                ),
+                label: Text(
+                  'Önceki Güne Dön (Gün ${planner.cycleDay - 1} Tekrarı)',
+                  softWrap: true,
+                  textAlign: TextAlign.center,
                 ),
               ),
-            )
-          else
-            ...planner.tasks.map((task) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: _DailyPlanTaskItem(
-                  task: task,
-                  onLaunch: () => StudyTaskLauncher.launch(context, ref, task),
-                ),
-              );
-            }),
-
-          // 5. Gün Geçiş Aksiyonları
-          if (planner.canAdvanceToNextDay) ...[
-            const SizedBox(height: 4),
-            FilledButton.icon(
-              onPressed: () {
-                notifier.advanceToNextDay(
-                  examTarget: prefs.targetExam,
-                  pace: prefs.studyProgramPace,
-                  focusLesson: prefs.focusLesson,
-                  curriculum: activeCurriculum,
-                  examScope: prefs.examSelection.scopeKey,
-                );
-              },
-              style: FilledButton.styleFrom(
-                backgroundColor: colorScheme.secondary,
-                foregroundColor: colorScheme.onSecondary,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 12,
-                ),
-              ),
-              icon: const PhosphorIcon(PhosphorIconsBold.arrowRight, size: 16),
-              label: Text(
-                planner.isViewingPastDay
-                    ? 'Sıradaki Güne Dön (Gün ${planner.cycleDay + 1}) →'
-                    : 'Günü Tamamladınız! Sonraki Güne Geç (Gün ${planner.cycleDay + 1}) →',
-                softWrap: true,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ] else if (planner.isViewingPastDay &&
-              planner.cycleDay < planner.maxUnlockedDay) ...[
-            const SizedBox(height: 4),
-            OutlinedButton.icon(
-              onPressed: () => notifier.goToDay(
-                planner.cycleDay + 1,
-                examTarget: prefs.targetExam,
-                pace: prefs.studyProgramPace,
-                focusLesson: prefs.focusLesson,
-                curriculum: activeCurriculum,
-                examScope: prefs.examSelection.scopeKey,
-              ),
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-              ),
-              icon: const PhosphorIcon(
-                PhosphorIconsRegular.arrowRight,
-                size: 15,
-              ),
-              label: Text(
-                'Sonraki Açık Güne Git (Gün ${planner.cycleDay + 1})',
-                softWrap: true,
-                textAlign: TextAlign.center,
-              ),
-            ),
+            ],
           ],
-          if (planner.hasPreviousDay) ...[
-            const SizedBox(height: 4),
-            TextButton.icon(
-              onPressed: () {
-                notifier.goToPreviousDay(
-                  examTarget: prefs.targetExam,
-                  pace: prefs.studyProgramPace,
-                  focusLesson: prefs.focusLesson,
-                  curriculum: activeCurriculum,
-                  examScope: prefs.examSelection.scopeKey,
-                );
-              },
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                minimumSize: const Size(0, 32),
-              ),
-              icon: const PhosphorIcon(
-                PhosphorIconsRegular.arrowLeft,
-                size: 15,
-              ),
-              label: Text(
-                'Önceki Güne Dön (Gün ${planner.cycleDay - 1} Tekrarı)',
-                softWrap: true,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:sinavist/features/stats/data/league_tiers.dart';
 import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
 
 /// Görsel Lig Yolu (4 kademe: Bronz → Gümüş → Altın → Müsteşar).
 ///
@@ -26,90 +27,92 @@ class LeagueJourneyCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final progress = analytics.leagueProgress;
 
-    return TactileCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              PhosphorIcon(
-                PhosphorIconsFill.trophy,
-                size: 18,
-                color: colorScheme.tertiary,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text('Lig Yolu', style: textTheme.titleMedium),
-              ),
-              Text(
-                '${analytics.totalXp} XP',
-                style: textTheme.labelMedium?.copyWith(
-                  color: colorScheme.primary,
-                  fontWeight: FontWeight.w700,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+    return TourAnchor(
+      id: TourAnchorIds.statsLeague,
+      child: TactileCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                PhosphorIcon(
+                  PhosphorIconsFill.trophy,
+                  size: 18,
+                  color: colorScheme.tertiary,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              for (var i = 0; i < LeagueTiers.all.length; i++) ...[
-                if (i > 0) const SizedBox(width: 6),
-                Expanded(
-                  child: _TierStepTile(
-                    label: _shortTierName(LeagueTiers.all[i]),
-                    minXp: LeagueTiers.all[i].minXp,
-                    isUnlocked: LeagueTiers.hasReached(
-                      analytics.totalXp,
-                      LeagueTiers.all[i],
-                    ),
-                    isCurrent: LeagueTiers.all[i].name == progress.current.name,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: progress.fraction,
-              minHeight: 7,
-              backgroundColor: colorScheme.surfaceContainerHighest,
-              valueColor: AlwaysStoppedAnimation<Color>(colorScheme.primary),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Text(
-                  progress.next == null
-                      ? 'Tüm lig basamaklarını tamamladınız!'
-                      : '${progress.next!.name} için ${progress.xpToNext} XP kaldı',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              if (progress.next != null) ...[
                 const SizedBox(width: 8),
+                Expanded(child: Text('Lig Yolu', style: textTheme.titleMedium)),
                 Text(
-                  '~${analytics.estimatedTestsToNextTier} test kaldı',
-                  style: textTheme.labelSmall?.copyWith(
+                  '${analytics.totalXp} XP',
+                  style: textTheme.labelMedium?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.w700,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ],
-            ],
-          ),
-        ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                for (var i = 0; i < LeagueTiers.all.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 6),
+                  Expanded(
+                    child: _TierStepTile(
+                      label: _shortTierName(LeagueTiers.all[i]),
+                      minXp: LeagueTiers.all[i].minXp,
+                      isUnlocked: LeagueTiers.hasReached(
+                        analytics.totalXp,
+                        LeagueTiers.all[i],
+                      ),
+                      isCurrent:
+                          LeagueTiers.all[i].name == progress.current.name,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: progress.fraction,
+                minHeight: 7,
+                backgroundColor: colorScheme.surfaceContainerHighest,
+                valueColor: AlwaysStoppedAnimation<Color>(colorScheme.primary),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    progress.next == null
+                        ? 'Tüm lig basamaklarını tamamladınız!'
+                        : '${progress.next!.name} için ${progress.xpToNext} XP kaldı',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                if (progress.next != null) ...[
+                  const SizedBox(width: 8),
+                  Text(
+                    '~${analytics.estimatedTestsToNextTier} test kaldı',
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colorScheme.primary,
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

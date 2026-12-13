@@ -19,6 +19,9 @@ import 'package:sinavist/features/lessons/presentation/widgets/topic_test_card_l
 import 'package:sinavist/features/lessons/presentation/widgets/topic_tests_skeleton.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
+import 'package:sinavist/features/tour/presentation/tour_definitions.dart';
+import 'package:sinavist/features/tour/presentation/tour_launcher.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// Bir konuya ait soruları 10'ar soruluk aşamalı seviye testlerine bölen ekran.
@@ -46,6 +49,22 @@ class TopicTestsScreen extends ConsumerStatefulWidget {
 }
 
 class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
+  bool _tourRequested = false;
+
+  /// İlk konu test listesinde konu anlatımı kartı ipucunu dener.
+  void _maybeRequestTour() {
+    if (_tourRequested) return;
+    _tourRequested = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      TourLauncher.maybeShowContextual(
+        context,
+        ref,
+        TourDefinitions.topicTests,
+      );
+    });
+  }
+
   bool _isLoading = true;
   List<Question> _allQuestions = [];
   List<List<Question>> _testChunks = [];
@@ -149,6 +168,7 @@ class _TopicTestsScreenState extends ConsumerState<TopicTestsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _maybeRequestTour();
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final mood = TugrulMoodExtension.fromLesson(widget.lessonName);
@@ -395,33 +415,36 @@ class _TopicLessonEntryCard extends StatelessWidget {
 
     return Padding(
       padding: AppSpacing.cardMarginBottom,
-      child: TactileCard(
-        key: const ValueKey('open_topic_lesson'),
-        onTap: open,
-        backgroundColor: colorScheme.primaryContainer.withAlpha(60),
-        borderColor: colorScheme.primary.withAlpha(140),
-        lipColor: colorScheme.primary.withAlpha(160),
-        child: Row(
-          children: [
-            PhosphorIcon(
-              PhosphorIconsRegular.bookOpenText,
-              color: colorScheme.primary,
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                'Konu Anlatımı',
-                style: textTheme.titleSmall?.copyWith(
-                  color: colorScheme.onSurface,
+      child: TourAnchor(
+        id: TourAnchorIds.topicLessonCard,
+        child: TactileCard(
+          key: const ValueKey('open_topic_lesson'),
+          onTap: open,
+          backgroundColor: colorScheme.primaryContainer.withAlpha(60),
+          borderColor: colorScheme.primary.withAlpha(140),
+          lipColor: colorScheme.primary.withAlpha(160),
+          child: Row(
+            children: [
+              PhosphorIcon(
+                PhosphorIconsRegular.bookOpenText,
+                color: colorScheme.primary,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Konu Anlatımı',
+                  style: textTheme.titleSmall?.copyWith(
+                    color: colorScheme.onSurface,
+                  ),
                 ),
               ),
-            ),
-            PhosphorIcon(
-              PhosphorIconsRegular.caretRight,
-              size: 18,
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ],
+              PhosphorIcon(
+                PhosphorIconsRegular.caretRight,
+                size: 18,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ],
+          ),
         ),
       ),
     );

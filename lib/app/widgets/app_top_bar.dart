@@ -4,6 +4,7 @@ import 'package:sinavist/core/utils/responsive_layout.dart';
 import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:sinavist/features/profile/presentation/paywall_screen.dart';
 import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
@@ -41,13 +42,17 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
       title: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TugrulAvatar(
-            mood: TugrulMood.coach,
-            size: isCompact ? 32 : 36,
-            ringWidth: 2,
-            hasShadow: false,
-            tooltip: 'Çalışma İpuçları',
-            onTap: () => TugrulTipsSheet.show(context, mood: TugrulMood.coach),
+          TourAnchor(
+            id: TourAnchorIds.topBarTugrul,
+            child: TugrulAvatar(
+              mood: TugrulMood.coach,
+              size: isCompact ? 32 : 36,
+              ringWidth: 2,
+              hasShadow: false,
+              tooltip: 'Çalışma İpuçları',
+              onTap: () =>
+                  TugrulTipsSheet.show(context, mood: TugrulMood.coach),
+            ),
           ),
           SizedBox(width: isCompact ? 8 : 10),
           Flexible(

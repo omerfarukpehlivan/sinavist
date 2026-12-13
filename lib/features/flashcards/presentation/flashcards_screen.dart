@@ -23,6 +23,10 @@ import 'package:sinavist/shared/widgets/empty_state_view.dart';
 import 'package:sinavist/shared/widgets/tactile_card.dart';
 import 'package:sinavist/shared/widgets/tugrul_avatar.dart';
 import 'package:sinavist/shared/widgets/workshop_scope_bridge_banner.dart';
+import 'package:sinavist/features/tour/data/tour_progress.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
+import 'package:sinavist/features/tour/presentation/tour_definitions.dart';
+import 'package:sinavist/features/tour/presentation/tour_launcher.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 /// KPSS Hap Bilgi Kartları (Flashcards) Ekranı.
@@ -59,6 +63,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
   int _learnedCount = 0;
   int _repeatCount = 0;
   bool _hasNotifiedCompletion = false;
+  bool _tourRequested = false;
   late bool _showDueOnly;
   List<String>? _dueSessionIds;
   String? _loadedScopeKey;
@@ -230,6 +235,15 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
     }
   }
 
+  /// "Sınavist'i keşfedin" kartındaki bilgi kartı görevini tamamlar.
+  void _markStarterTask() {
+    try {
+      ref
+          .read(tourProgressProvider.notifier)
+          .markStarterTask(StarterTaskIds.flashcards);
+    } catch (_) {}
+  }
+
   void _onRepeat() {
     final activeDeck = _filteredCards;
     if (activeDeck.isEmpty || _currentIndex >= activeDeck.length) return;
@@ -240,6 +254,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
       isLearned: false,
       examScope: scopeKey,
     );
+    _markStarterTask();
 
     setState(() {
       _repeatCount++;
@@ -261,6 +276,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
       isLearned: true,
       examScope: scopeKey,
     );
+    _markStarterTask();
 
     try {
       ref
@@ -364,6 +380,18 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
             examScope: selection.scopeKey,
           );
 
+    if (!_tourRequested && filtered.isNotEmpty && !_isCompleted) {
+      _tourRequested = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        TourLauncher.maybeShowContextual(
+          context,
+          ref,
+          TourDefinitions.flashcards,
+        );
+      });
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Bilgi Kartları')),
       body: SafeArea(
@@ -442,61 +470,67 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                   ),
                   const SizedBox(height: 16),
                   Expanded(
-                    child: GestureDetector(
-                      key: const ValueKey('flashcard_flip_detector'),
-                      onTap: _flipCard,
-                      child: AnimatedSwitcher(
-                        duration: animDuration,
-                        transitionBuilder: (child, animation) =>
-                            FadeTransition(opacity: animation, child: child),
-                        child: _FlashcardFace(
-                          key: ValueKey(_isBackVisible),
-                          isBack: _isBackVisible,
-                          topic: _currentCard.topic,
-                          reviewBox: currentBox,
-                          text: _isBackVisible
-                              ? _currentCard.backText
-                              : _currentCard.frontText,
+                    child: TourAnchor(
+                      id: TourAnchorIds.flashcardFace,
+                      child: GestureDetector(
+                        key: const ValueKey('flashcard_flip_detector'),
+                        onTap: _flipCard,
+                        child: AnimatedSwitcher(
+                          duration: animDuration,
+                          transitionBuilder: (child, animation) =>
+                              FadeTransition(opacity: animation, child: child),
+                          child: _FlashcardFace(
+                            key: ValueKey(_isBackVisible),
+                            isBack: _isBackVisible,
+                            topic: _currentCard.topic,
+                            reviewBox: currentBox,
+                            text: _isBackVisible
+                                ? _currentCard.backText
+                                : _currentCard.frontText,
+                          ),
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _onRepeat,
-                          icon: const PhosphorIcon(
-                            PhosphorIconsRegular.arrowsClockwise,
-                            size: 16,
+                  TourAnchor(
+                    id: TourAnchorIds.flashcardActions,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: _onRepeat,
+                            icon: const PhosphorIcon(
+                              PhosphorIconsRegular.arrowsClockwise,
+                              size: 16,
+                            ),
+                            label: const Text('Tekrar Et'),
                           ),
-                          label: const Text('Tekrar Et'),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _flipCard,
-                          icon: const PhosphorIcon(
-                            PhosphorIconsRegular.arrowsLeftRight,
-                            size: 16,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: _flipCard,
+                            icon: const PhosphorIcon(
+                              PhosphorIconsRegular.arrowsLeftRight,
+                              size: 16,
+                            ),
+                            label: const Text('Kartı Çevir'),
                           ),
-                          label: const Text('Kartı Çevir'),
                         ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: _onLearned,
-                          icon: const PhosphorIcon(
-                            PhosphorIconsBold.check,
-                            size: 16,
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: _onLearned,
+                            icon: const PhosphorIcon(
+                              PhosphorIconsBold.check,
+                              size: 16,
+                            ),
+                            label: const Text('Biliyorum'),
                           ),
-                          label: const Text('Biliyorum'),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               );
@@ -550,54 +584,60 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
                   ),
                   const SizedBox(height: 16),
                   Expanded(
-                    child: GestureDetector(
-                      key: const ValueKey('flashcard_flip_detector'),
-                      onTap: _flipCard,
-                      child: AnimatedSwitcher(
-                        duration: animDuration,
-                        transitionBuilder: (child, animation) {
-                          return FadeTransition(
-                            opacity: animation,
-                            child: child,
-                          );
-                        },
-                        child: _FlashcardFace(
-                          key: ValueKey(_isBackVisible),
-                          isBack: _isBackVisible,
-                          topic: _currentCard.topic,
-                          reviewBox: currentBox,
-                          text: _isBackVisible
-                              ? _currentCard.backText
-                              : _currentCard.frontText,
+                    child: TourAnchor(
+                      id: TourAnchorIds.flashcardFace,
+                      child: GestureDetector(
+                        key: const ValueKey('flashcard_flip_detector'),
+                        onTap: _flipCard,
+                        child: AnimatedSwitcher(
+                          duration: animDuration,
+                          transitionBuilder: (child, animation) {
+                            return FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            );
+                          },
+                          child: _FlashcardFace(
+                            key: ValueKey(_isBackVisible),
+                            isBack: _isBackVisible,
+                            topic: _currentCard.topic,
+                            reviewBox: currentBox,
+                            text: _isBackVisible
+                                ? _currentCard.backText
+                                : _currentCard.frontText,
+                          ),
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _onRepeat,
-                          icon: const PhosphorIcon(
-                            PhosphorIconsRegular.arrowsClockwise,
-                            size: 16,
+                  TourAnchor(
+                    id: TourAnchorIds.flashcardActions,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: _onRepeat,
+                            icon: const PhosphorIcon(
+                              PhosphorIconsRegular.arrowsClockwise,
+                              size: 16,
+                            ),
+                            label: const Text('Tekrar Et'),
                           ),
-                          label: const Text('Tekrar Et'),
                         ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: _onLearned,
-                          icon: const PhosphorIcon(
-                            PhosphorIconsBold.check,
-                            size: 16,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: _onLearned,
+                            icon: const PhosphorIcon(
+                              PhosphorIconsBold.check,
+                              size: 16,
+                            ),
+                            label: const Text('Biliyorum'),
                           ),
-                          label: const Text('Biliyorum'),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               );

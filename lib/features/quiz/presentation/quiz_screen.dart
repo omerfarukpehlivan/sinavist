@@ -36,6 +36,9 @@ import 'package:sinavist/features/quiz/presentation/widgets/scratchpad/scratchpa
 import 'package:sinavist/features/stats/data/models/quiz_session_record.dart';
 import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 import 'package:sinavist/features/stats/data/xp_calculator.dart';
+import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
+import 'package:sinavist/features/tour/presentation/tour_definitions.dart';
+import 'package:sinavist/features/tour/presentation/tour_launcher.dart';
 import 'package:sinavist/shared/widgets/adaptive_overlay.dart';
 import 'package:sinavist/shared/widgets/kadro_skeleton.dart';
 import 'package:sinavist/shared/widgets/climate_chart/climate_chart_card.dart';
@@ -172,6 +175,9 @@ class QuizScreen extends ConsumerStatefulWidget {
 class _QuizScreenState extends ConsumerState<QuizScreen> {
   late List<Question> _questions;
   bool _isLoading = false;
+
+  /// İlk test ekranı tanıtım turu bu ekranda bir kez denenir.
+  bool _quizTourRequested = false;
 
   /// Seçili kapsamda soru bulunamadı; başka ailenin örnek soruları gösterilmez
   /// (`TASK-196`).
@@ -1176,6 +1182,15 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
       );
     }
 
+    // Süreli denemelerde tur açılmaz; araçlar ilk normal testte tanıtılır.
+    if (!_quizTourRequested && _effectiveExamDuration == null) {
+      _quizTourRequested = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        TourLauncher.maybeShowContextual(context, ref, TourDefinitions.quiz);
+      });
+    }
+
     const labels = ['A', 'B', 'C', 'D', 'E'];
     final question = _currentQuestion;
     final quizFontSize = ref.watch(
@@ -1450,7 +1465,13 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
           style: Theme.of(context).textTheme.titleSmall,
         ),
         actions: [
-          _QuizModeBadge(mode: _effectiveMode, onToggle: _toggleQuizMode),
+          TourAnchor(
+            id: TourAnchorIds.quizMode,
+            child: _QuizModeBadge(
+              mode: _effectiveMode,
+              onToggle: _toggleQuizMode,
+            ),
+          ),
           if (_effectiveExamDuration != null)
             _ExamTimerBadge(
               remainingSeconds: _remainingSeconds,
@@ -1461,30 +1482,33 @@ class _QuizScreenState extends ConsumerState<QuizScreen> {
             tooltip: 'Soru Gezinti Paleti',
             onPressed: _showQuestionPaletteBottomSheet,
           ),
-          IconButton(
-            icon: const PhosphorIcon(PhosphorIconsBold.flag, size: 20),
-            tooltip: 'Hatalı Soru Bildir',
-            onPressed: () {
-              AdaptiveOverlay.showModal<void>(
-                context: context,
-                title: 'Hatalı Soru Bildir',
-                headerIcon: PhosphorIconsRegular.flag,
-                headerIconColor: Theme.of(context).colorScheme.error,
-                showMobileHeader: true,
-                dialogMaxWidth: 520,
-                builder: (ctx) => Padding(
-                  padding: EdgeInsets.only(
-                    bottom: MediaQuery.of(ctx).viewInsets.bottom,
+          TourAnchor(
+            id: TourAnchorIds.quizReport,
+            child: IconButton(
+              icon: const PhosphorIcon(PhosphorIconsBold.flag, size: 20),
+              tooltip: 'Hatalı Soru Bildir',
+              onPressed: () {
+                AdaptiveOverlay.showModal<void>(
+                  context: context,
+                  title: 'Hatalı Soru Bildir',
+                  headerIcon: PhosphorIconsRegular.flag,
+                  headerIconColor: Theme.of(context).colorScheme.error,
+                  showMobileHeader: true,
+                  dialogMaxWidth: 520,
+                  builder: (ctx) => Padding(
+                    padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(ctx).viewInsets.bottom,
+                    ),
+                    child: ReportQuestionBottomSheet(
+                      question: _currentQuestion,
+                      testTitle:
+                          widget.customTitle ??
+                          '${_currentQuestion.lesson} Testi',
+                    ),
                   ),
-                  child: ReportQuestionBottomSheet(
-                    question: _currentQuestion,
-                    testTitle:
-                        widget.customTitle ??
-                        '${_currentQuestion.lesson} Testi',
-                  ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -1585,63 +1609,69 @@ class _QuestionMetaBar extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (onOpenScratchpad != null)
-                _ScratchpadEntryButton(
-                  onTap: onOpenScratchpad!,
-                  showIntroDot: showScratchpadIntroDot,
+                TourAnchor(
+                  id: TourAnchorIds.quizScratchpad,
+                  child: _ScratchpadEntryButton(
+                    onTap: onOpenScratchpad!,
+                    showIntroDot: showScratchpadIntroDot,
+                  ),
                 ),
               if (onToggleFlag != null)
-                Semantics(
-                  button: true,
-                  toggled: isFlagged,
-                  label: isFlagged
-                      ? 'Sorunun işaretini kaldırın'
-                      : 'Soruyu tekrar için işaretleyin',
-                  child: Tooltip(
-                    message: isFlagged
-                        ? 'İşareti Kaldır'
-                        : 'Tekrar İçin İşaretle',
-                    child: InkWell(
-                      onTap: onToggleFlag,
-                      borderRadius: BorderRadius.circular(8),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: isFlagged
-                              ? colorScheme.tertiaryContainer
-                              : colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: isFlagged
-                                ? colorScheme.tertiary
-                                : colorScheme.outlineVariant,
+                TourAnchor(
+                  id: TourAnchorIds.quizBookmark,
+                  child: Semantics(
+                    button: true,
+                    toggled: isFlagged,
+                    label: isFlagged
+                        ? 'Sorunun işaretini kaldırın'
+                        : 'Soruyu tekrar için işaretleyin',
+                    child: Tooltip(
+                      message: isFlagged
+                          ? 'İşareti Kaldır'
+                          : 'Tekrar İçin İşaretle',
+                      child: InkWell(
+                        onTap: onToggleFlag,
+                        borderRadius: BorderRadius.circular(8),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
                           ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            PhosphorIcon(
-                              isFlagged
-                                  ? PhosphorIconsFill.bookmarkSimple
-                                  : PhosphorIconsRegular.bookmarkSimple,
-                              size: 14,
+                          decoration: BoxDecoration(
+                            color: isFlagged
+                                ? colorScheme.tertiaryContainer
+                                : colorScheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
                               color: isFlagged
-                                  ? colorScheme.onTertiaryContainer
-                                  : colorScheme.onSurfaceVariant,
+                                  ? colorScheme.tertiary
+                                  : colorScheme.outlineVariant,
                             ),
-                            const SizedBox(width: 4),
-                            Text(
-                              isFlagged ? 'İşaretli' : 'İşaretle',
-                              style: theme.textTheme.labelSmall?.copyWith(
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              PhosphorIcon(
+                                isFlagged
+                                    ? PhosphorIconsFill.bookmarkSimple
+                                    : PhosphorIconsRegular.bookmarkSimple,
+                                size: 14,
                                 color: isFlagged
                                     ? colorScheme.onTertiaryContainer
                                     : colorScheme.onSurfaceVariant,
-                                fontWeight: FontWeight.w600,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 4),
+                              Text(
+                                isFlagged ? 'İşaretli' : 'İşaretle',
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: isFlagged
+                                      ? colorScheme.onTertiaryContainer
+                                      : colorScheme.onSurfaceVariant,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
