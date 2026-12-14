@@ -68,16 +68,34 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   Future<void> _handleGoogleSignIn() async {
     final success = await ref.read(authProvider.notifier).signInWithGoogle();
     if (!mounted) return;
-    if (success && !widget.isInitialGate && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (success) {
+      if (!widget.isInitialGate && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
+      return;
+    }
+    final err = ref.read(authProvider).errorMessage;
+    if (err != null && err.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(err)),
+      );
     }
   }
 
   Future<void> _handleAppleSignIn() async {
     final success = await ref.read(authProvider.notifier).signInWithApple();
     if (!mounted) return;
-    if (success && !widget.isInitialGate && Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
+    if (success) {
+      if (!widget.isInitialGate && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
+      return;
+    }
+    final err = ref.read(authProvider).errorMessage;
+    if (err != null && err.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(err)),
+      );
     }
   }
 

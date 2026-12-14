@@ -72,13 +72,18 @@
 -keep class androidx.work.impl.WorkDatabase_Impl { *; }
 
 # ------------------------------------------------------------------------------
-# 7. Bildirimler, RevenueCat, Billing & AdMob
+# 7. Bildirimler, RevenueCat, Billing, AdMob & Google Sign-In (Credential Manager)
 # ------------------------------------------------------------------------------
 -keep class com.dexterous.flutterlocalnotifications.** { *; }
 -keep class com.revenuecat.** { *; }
 -keep class com.android.billingclient.** { *; }
 -keep class com.google.android.gms.ads.** { *; }
 -keep class com.google.android.ump.** { *; }
+-keep class androidx.credentials.** { *; }
+-keep class * implements androidx.credentials.CredentialProvider { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-keep class com.google.android.gms.auth.** { *; }
+-keep class io.flutter.plugins.google_sign_in.** { *; }
 
 # ------------------------------------------------------------------------------
 # 8. Gson (flutter_local_notifications zamanlanmış bildirimleri Gson + TypeToken
