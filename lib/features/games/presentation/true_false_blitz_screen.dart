@@ -159,6 +159,7 @@ class _TrueFalseBlitzScreenState extends ConsumerState<TrueFalseBlitzScreen> {
         .recordAnswer(
           lesson: currentItem.lesson,
           isCorrect: isCorrect,
+          countsTowardDailyQuota: false,
           examScope: scopeKey,
         );
 

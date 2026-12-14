@@ -113,6 +113,7 @@ class _ConceptMatchScreenState extends ConsumerState<ConceptMatchScreen> {
               lesson: _currentSet.lesson,
               isCorrect: true,
               excludeFromLessonMastery: true,
+              countsTowardDailyQuota: false,
               examScope: scopeKey,
             );
 

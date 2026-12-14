@@ -85,6 +85,32 @@ void main() {
     });
 
     test(
+      'AppRemoteConfig.fromMap ad_policy JSON nesnesini ve stringini güvenle parse etmeli',
+      () {
+        final mapConfig = AppRemoteConfig.fromMap({
+          'ad_policy': {
+            'enabled': true,
+            'base_daily_free_limit': 500,
+            'interstitials_enabled': false,
+          },
+        });
+        expect(mapConfig.adPolicy?['base_daily_free_limit'], equals(500));
+        expect(mapConfig.adPolicy?['interstitials_enabled'], isFalse);
+
+        final stringConfig = AppRemoteConfig.fromMap({
+          'ad_policy': '{"base_daily_free_limit":30,"interstitials_enabled":true}',
+        });
+        expect(stringConfig.adPolicy?['base_daily_free_limit'], equals(30));
+        expect(stringConfig.adPolicy?['interstitials_enabled'], isTrue);
+
+        final invalidConfig = AppRemoteConfig.fromMap({
+          'ad_policy': '{bozuk',
+        });
+        expect(invalidConfig.adPolicy, isNull);
+      },
+    );
+
+    test(
       'AppConfigService çevrimdışı modda güvenli fallback değerini dönmeli',
       () async {
         AppConfigService.clearCacheForTest();

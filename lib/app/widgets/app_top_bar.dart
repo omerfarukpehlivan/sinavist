@@ -26,7 +26,10 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
 
     final stats = ref.watch(studyStatsProvider);
     final prefs = ref.watch(userPreferencesProvider);
-    final goal = stats.dailyGoal > 0 ? stats.dailyGoal : 30;
+    final dailyLimit = prefs.effectiveDailyFreeLimit();
+    final dailySolved = stats.effectiveDailySolvedCount();
+    final remainingQuota = (dailyLimit - dailySolved).clamp(0, dailyLimit);
+    final isQuotaEmpty = !prefs.isPro && remainingQuota == 0;
 
     return AppBar(
       centerTitle: false,
@@ -68,49 +71,104 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        // Günlük hedef sayacı (günlük çözülen soru / hedef, tabular rakamlar)
+        // Kalan soru çözme hakkı sayacı (PRO: ∞, Ücretsiz: kalan soru adedi)
         Tooltip(
-          message: 'Bugünkü soru hedefiniz (${stats.dailySolvedCount}/$goal)',
+          message: prefs.isPro
+              ? 'Sınırsız soru çözme hakkı (PRO)'
+              : 'Kalan soru çözme hakkınız: $remainingQuota / $dailyLimit',
           child: Semantics(
-            label: 'Bugünkü soru hedefi ${stats.dailySolvedCount} bölü $goal',
-            child: Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: isCompact ? 8 : 10,
-                vertical: 5,
-              ),
-              decoration: BoxDecoration(
-                color: colorScheme.secondaryContainer,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: colorScheme.secondary.withAlpha(110),
-                  width: 1.2,
+            button: !prefs.isPro,
+            label: prefs.isPro
+                ? 'Sınırsız soru çözme hakkı'
+                : 'Kalan soru çözme hakkı $remainingQuota soru',
+            child: InkWell(
+              key: const ValueKey('top_bar_quota_badge'),
+              onTap: prefs.isPro
+                  ? null
+                  : () {
+                      Navigator.of(context, rootNavigator: true).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              PaywallScreen(isQuotaGate: isQuotaEmpty),
+                        ),
+                      );
+                    },
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: isCompact ? 8 : 10,
+                  vertical: 5,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: colorScheme.secondary.withAlpha(55),
-                    offset: const Offset(0, 2),
-                    blurRadius: 0,
+                decoration: BoxDecoration(
+                  color: isQuotaEmpty
+                      ? colorScheme.errorContainer
+                      : colorScheme.secondaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: isQuotaEmpty
+                        ? colorScheme.error.withAlpha(130)
+                        : colorScheme.secondary.withAlpha(110),
+                    width: 1.2,
                   ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  PhosphorIcon(
-                    PhosphorIconsFill.checkCircle,
-                    size: 14,
-                    color: colorScheme.secondary,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    '${stats.dailySolvedCount}/$goal',
-                    style: textTheme.labelMedium?.copyWith(
-                      color: colorScheme.onSecondaryContainer,
-                      fontWeight: FontWeight.w700,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  boxShadow: [
+                    BoxShadow(
+                      color: isQuotaEmpty
+                          ? colorScheme.error.withAlpha(55)
+                          : colorScheme.secondary.withAlpha(55),
+                      offset: const Offset(0, 2),
+                      blurRadius: 0,
                     ),
-                  ),
-                ],
+                  ],
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    PhosphorIcon(
+                      PhosphorIconsFill.lightning,
+                      size: 14,
+                      color: isQuotaEmpty
+                          ? colorScheme.error
+                          : colorScheme.secondary,
+                    ),
+                    if (!prefs.isPro) ...[
+                      const SizedBox(width: 4),
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 350),
+                        transitionBuilder: (child, animation) =>
+                            ScaleTransition(
+                              scale: CurvedAnimation(
+                                parent: animation,
+                                curve: Curves.easeOutBack,
+                              ),
+                              child: FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              ),
+                            ),
+                        child: Text(
+                          '$remainingQuota',
+                          key: ValueKey<int>(remainingQuota),
+                          style: textTheme.labelMedium?.copyWith(
+                            color: isQuotaEmpty
+                                ? colorScheme.onErrorContainer
+                                : colorScheme.onSecondaryContainer,
+                            fontWeight: FontWeight.w700,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ),
+                    ] else ...[
+                      const SizedBox(width: 4),
+                      Text(
+                        '∞',
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colorScheme.onSecondaryContainer,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
           ),

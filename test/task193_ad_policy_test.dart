@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sinavist/app/widgets/app_top_bar.dart';
 import 'package:sinavist/core/services/ad_policy.dart';
 import 'package:sinavist/core/services/ad_policy_notifier.dart';
 import 'package:sinavist/core/services/ad_service.dart';
@@ -66,9 +67,40 @@ void main() {
           equals(50),
         );
         expect(
+          container.read(adPolicyProvider).adState.welcomeGiftCount,
+          equals(1),
+        );
+        expect(
+          container.read(adPolicyProvider).adState.welcomeGiftClaimed,
+          isFalse,
+        );
+
+        // 2. ve 3. reklamsız hediyeler de alınabilir (toplam 90 soru);
+        // 90 soru sonrası ödüllü reklam (Seçenek A) devreye girer.
+        await container.read(adPolicyProvider.notifier).claimWelcomeGift();
+        expect(
+          container.read(userPreferencesProvider).effectiveDailyFreeLimit(),
+          equals(70),
+        );
+        await container.read(adPolicyProvider.notifier).claimWelcomeGift();
+        expect(
+          container.read(userPreferencesProvider).effectiveDailyFreeLimit(),
+          equals(90),
+        );
+        expect(
+          container.read(adPolicyProvider).adState.welcomeGiftCount,
+          equals(3),
+        );
+        expect(
           container.read(adPolicyProvider).adState.welcomeGiftClaimed,
           isTrue,
         );
+        final decisionAt90 = container
+            .read(adPolicyProvider.notifier)
+            .evaluate(isPro: false, dailySolved: 90, dailyFreeLimit: 90);
+        expect(decisionAt90.quotaOffer, equals(QuotaOffer.rewarded));
+        expect(decisionAt90.welcomeGiftRemaining, equals(0));
+        expect(decisionAt90.rewardedRemaining, equals(5));
       },
     );
 
@@ -243,6 +275,159 @@ void main() {
         expect(tile, findsOneWidget);
         expect(find.text('Uygunsuz bir reklam bildir'), findsOneWidget);
         expect(find.text('destek@sinavist.com.tr'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'AppTopBar ücretsiz kullanıcıda kalan soru hakkını, PRO kullanıcıda ∞ gösterir',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        final statsNotifier = container.read(studyStatsProvider.notifier);
+        for (var i = 0; i < 8; i++) {
+          statsNotifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const MaterialApp(
+              home: Scaffold(appBar: AppTopBar()),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const ValueKey('top_bar_quota_badge')), findsOneWidget);
+        expect(find.text('22'), findsOneWidget);
+        expect(find.text('∞'), findsNothing);
+
+        // PRO olunca sonsuz işareti görünür
+        container.read(userPreferencesProvider.notifier).upgradeToPro();
+        await tester.pumpAndSettle();
+
+        expect(find.text('∞'), findsOneWidget);
+        expect(find.text('22'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'Ödüllü reklam izlenince +20 soru hakkı tanımlanır ve kutlama animasyonu görünür',
+      (tester) async {
+        tester.view.physicalSize = const Size(412, 915);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        final today = AdPolicyNotifier.turkeyTodayYmd();
+        container
+            .read(adPolicyProvider.notifier)
+            .applyServerResponse(
+              adStateJson: {
+                'first_active_date': '2026-11-01',
+                'active_days': 4,
+                'last_active_date': today,
+                'ad_day': today,
+                'rewarded_today': 0,
+              },
+            );
+
+        final statsNotifier = container.read(studyStatsProvider.notifier);
+        for (var i = 0; i < 30; i++) {
+          statsNotifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const MaterialApp(home: PaywallScreen(isQuotaGate: true)),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(
+          find.byKey(const ValueKey('paywall_rewarded_ad_button')),
+        );
+        // Mock reklam 100ms + kutlama animasyonu ortası
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.pump(const Duration(milliseconds: 250));
+
+        expect(
+          find.byKey(const ValueKey('quota_reward_celebration_dialog')),
+          findsOneWidget,
+        );
+        expect(find.text('Soru Hakkı Kazandın!'), findsOneWidget);
+
+        // Animasyon tamamlanıp kapanır ve +20 hak tanımlanmış olur
+        await tester.pumpAndSettle();
+        expect(
+          container.read(userPreferencesProvider).effectiveDailyFreeLimit(),
+          equals(50),
+        );
+        expect(
+          container.read(adPolicyProvider).adState.rewardedToday,
+          equals(1),
+        );
+      },
+    );
+
+    test(
+      'Bilgi kartı/oyunlar günlük soru kotasını tüketmez ve kota aşımı sonrası +20 ödül tam 20 hak verir',
+      () async {
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        final statsNotifier = container.read(studyStatsProvider.notifier);
+        // 27 gerçek soru çözülsün (3 hak kaldı)
+        for (var i = 0; i < 27; i++) {
+          statsNotifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
+        expect(
+          container.read(studyStatsProvider).effectiveDailySolvedCount(),
+          equals(27),
+        );
+
+        // 10 bilgi kartı / oyun cevabı kotayı düşürmemeli
+        for (var i = 0; i < 10; i++) {
+          statsNotifier.recordAnswer(
+            lesson: 'Tarih',
+            isCorrect: true,
+            excludeFromLessonMastery: true,
+            countsTowardDailyQuota: false,
+          );
+        }
+        expect(
+          container.read(studyStatsProvider).effectiveDailySolvedCount(),
+          equals(27),
+        );
+
+        // Varsayalım eski bir oturumdan kota aşımı oluştu (dailySolved = 45, limit = 30)
+        for (var i = 0; i < 18; i++) {
+          statsNotifier.recordAnswer(lesson: 'Tarih', isCorrect: true);
+        }
+        expect(
+          container.read(studyStatsProvider).effectiveDailySolvedCount(),
+          equals(45),
+        );
+
+        // +20 ödüllü reklam alınınca kalan hak eksilmeden tam 20 olmalı (50 - 30 = 20)
+        await container.read(adPolicyProvider.notifier).claimAdReward();
+        final newLimit = container
+            .read(userPreferencesProvider)
+            .effectiveDailyFreeLimit();
+        final newSolved = container
+            .read(studyStatsProvider)
+            .effectiveDailySolvedCount();
+        expect(newLimit, equals(50));
+        expect(newSolved, equals(30));
+        expect(newLimit - newSolved, equals(20));
       },
     );
   });

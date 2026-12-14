@@ -12,7 +12,7 @@ class AppConfigService {
   @visibleForTesting
   static const String selectColumns =
       'min_supported_version, latest_version, is_maintenance_mode, '
-      'maintenance_message, store_url, exam_date_overrides';
+      'maintenance_message, store_url, exam_date_overrides, ad_policy';
 
   static AppRemoteConfig? _cachedConfig;
   static DateTime? _lastFetchTime;

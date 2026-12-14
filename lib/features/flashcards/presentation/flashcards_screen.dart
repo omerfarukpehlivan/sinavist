@@ -285,6 +285,7 @@ class _FlashcardsScreenState extends ConsumerState<FlashcardsScreen> {
             lesson: card.lesson,
             isCorrect: true,
             excludeFromLessonMastery: true,
+            countsTowardDailyQuota: false,
             topic: card.topic,
             questionText: card.frontText,
             examScope: scopeKey,

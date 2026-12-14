@@ -81,6 +81,7 @@ class AdPolicyConfig {
   final int rewardedMinIntervalSeconds;
   final int honeymoonActiveDays;
   final int welcomeGiftAmount;
+  final int welcomeGiftDailyCap;
   final bool interstitialsEnabled;
   final int interstitialRolloutPercent;
   final AdPhaseInterstitialConfig regular;
@@ -102,6 +103,7 @@ class AdPolicyConfig {
     required this.rewardedMinIntervalSeconds,
     required this.honeymoonActiveDays,
     required this.welcomeGiftAmount,
+    this.welcomeGiftDailyCap = 3,
     required this.interstitialsEnabled,
     required this.interstitialRolloutPercent,
     required this.regular,
@@ -125,6 +127,7 @@ class AdPolicyConfig {
     rewardedMinIntervalSeconds: 60,
     honeymoonActiveDays: 3,
     welcomeGiftAmount: 20,
+    welcomeGiftDailyCap: 3,
     interstitialsEnabled: false,
     interstitialRolloutPercent: 0,
     regular: AdPhaseInterstitialConfig(
@@ -185,6 +188,10 @@ class AdPolicyConfig {
         json['welcome_gift_amount'],
         base.welcomeGiftAmount,
       ),
+      welcomeGiftDailyCap: math.max(
+        1,
+        _readInt(json['welcome_gift_daily_cap'], base.welcomeGiftDailyCap),
+      ),
       interstitialsEnabled: _readBool(
         json['interstitials_enabled'],
         base.interstitialsEnabled,
@@ -232,6 +239,7 @@ class AdPolicyConfig {
     'rewarded_min_interval_seconds': rewardedMinIntervalSeconds,
     'honeymoon_active_days': honeymoonActiveDays,
     'welcome_gift_amount': welcomeGiftAmount,
+    'welcome_gift_daily_cap': welcomeGiftDailyCap,
     'interstitials_enabled': interstitialsEnabled,
     'interstitial_rollout_percent': interstitialRolloutPercent,
     'regular': regular.toJson(),
@@ -282,6 +290,7 @@ class AdPolicyInput {
   final int dailySolved;
   final int dailyFreeLimit;
   final bool welcomeGiftClaimedToday;
+  final int? welcomeGiftCountToday;
   final int rewardedToday;
   final int interstitialsToday;
   final double? minutesSinceLastInterstitial;
@@ -301,6 +310,7 @@ class AdPolicyInput {
     required this.dailySolved,
     required this.dailyFreeLimit,
     required this.welcomeGiftClaimedToday,
+    this.welcomeGiftCountToday,
     required this.rewardedToday,
     required this.interstitialsToday,
     this.minutesSinceLastInterstitial,
@@ -326,6 +336,9 @@ class AdPolicyInput {
         json['welcomeGiftClaimedToday'],
         false,
       ),
+      welcomeGiftCountToday: json.containsKey('welcomeGiftCountToday')
+          ? _readInt(json['welcomeGiftCountToday'], 0)
+          : null,
       rewardedToday: _readInt(json['rewardedToday'], 0),
       interstitialsToday: _readInt(json['interstitialsToday'], 0),
       minutesSinceLastInterstitial: _readNullableDouble(
@@ -351,6 +364,7 @@ class AdPolicyDecision {
   final AdPhase phase;
   final bool quotaExhausted;
   final QuotaOffer quotaOffer;
+  final int welcomeGiftRemaining;
   final int rewardedRemaining;
   final bool interstitialShow;
   final String interstitialReason;
@@ -359,6 +373,7 @@ class AdPolicyDecision {
     required this.phase,
     required this.quotaExhausted,
     required this.quotaOffer,
+    this.welcomeGiftRemaining = 0,
     required this.rewardedRemaining,
     required this.interstitialShow,
     required this.interstitialReason,
@@ -404,18 +419,26 @@ AdPolicyDecision resolveAdPolicy(
   // Kota kararı
   late final bool quotaExhausted;
   late final QuotaOffer quotaOffer;
+  late final int welcomeGiftRemaining;
   late final int rewardedRemaining;
   if (phase == AdPhase.pro) {
     quotaExhausted = false;
     quotaOffer = QuotaOffer.none;
+    welcomeGiftRemaining = 0;
     rewardedRemaining = 0;
   } else {
     quotaExhausted = s.dailySolved >= s.dailyFreeLimit;
+    final giftCap = math.max(1, c.welcomeGiftDailyCap);
+    final giftUsed = s.welcomeGiftCountToday ??
+        (s.welcomeGiftClaimedToday ? giftCap : 0);
+    welcomeGiftRemaining = phase == AdPhase.honeymoon
+        ? math.max(0, giftCap - giftUsed)
+        : 0;
     rewardedRemaining = c.enabled
         ? math.max(0, c.rewardedDailyCap - s.rewardedToday)
         : 0;
     if (quotaExhausted) {
-      if (phase == AdPhase.honeymoon && !s.welcomeGiftClaimedToday) {
+      if (phase == AdPhase.honeymoon && welcomeGiftRemaining > 0) {
         quotaOffer = QuotaOffer.welcomeGift;
       } else if (rewardedRemaining > 0) {
         quotaOffer = QuotaOffer.rewarded;
@@ -434,6 +457,7 @@ AdPolicyDecision resolveAdPolicy(
     phase: phase,
     quotaExhausted: quotaExhausted,
     quotaOffer: quotaOffer,
+    welcomeGiftRemaining: welcomeGiftRemaining,
     rewardedRemaining: rewardedRemaining,
     interstitialShow: interstitial.$1,
     interstitialReason: interstitial.$2,
@@ -501,6 +525,7 @@ class UserAdState {
   final int bucket;
   final String? adDay;
   final bool welcomeGiftClaimed;
+  final int welcomeGiftCount;
   final int rewardedToday;
   final DateTime? lastRewardedAt;
   final int interstitialsToday;
@@ -517,6 +542,7 @@ class UserAdState {
     this.bucket = 0,
     this.adDay,
     this.welcomeGiftClaimed = false,
+    this.welcomeGiftCount = 0,
     this.rewardedToday = 0,
     this.lastRewardedAt,
     this.interstitialsToday = 0,
@@ -538,6 +564,12 @@ class UserAdState {
       bucket: _readInt(json['bucket'], 0).clamp(0, 99),
       adDay: _readDateString(json['ad_day']),
       welcomeGiftClaimed: _readBool(json['welcome_gift_claimed'], false),
+      welcomeGiftCount: math.max(
+        0,
+        json.containsKey('welcome_gift_count')
+            ? _readInt(json['welcome_gift_count'], 0)
+            : (_readBool(json['welcome_gift_claimed'], false) ? 1 : 0),
+      ),
       rewardedToday: math.max(0, _readInt(json['rewarded_today'], 0)),
       lastRewardedAt: _readDateTime(json['last_rewarded_at']),
       interstitialsToday: math.max(0, _readInt(json['interstitials_today'], 0)),
@@ -559,6 +591,7 @@ class UserAdState {
     'bucket': bucket,
     'ad_day': adDay,
     'welcome_gift_claimed': welcomeGiftClaimed,
+    'welcome_gift_count': welcomeGiftCount,
     'rewarded_today': rewardedToday,
     'last_rewarded_at': lastRewardedAt?.toUtc().toIso8601String(),
     'interstitials_today': interstitialsToday,
@@ -574,6 +607,7 @@ class UserAdState {
     return copyWith(
       adDay: todayYmd,
       welcomeGiftClaimed: false,
+      welcomeGiftCount: 0,
       rewardedToday: 0,
       interstitialsToday: 0,
       quizzesToday: 0,
@@ -583,8 +617,12 @@ class UserAdState {
   /// Sunucudaki `ad_today_free_limit` ile aynı tek günlük ücretsiz soru limiti formülü.
   int computeTodayFreeLimit(String todayYmd, AdPolicyConfig config) {
     if (adDay != todayYmd) return config.baseDailyFreeLimit;
+    final giftCount = math.max(
+      math.max(0, welcomeGiftCount),
+      welcomeGiftClaimed ? 1 : 0,
+    );
     return config.baseDailyFreeLimit +
-        (welcomeGiftClaimed ? config.welcomeGiftAmount : 0) +
+        (giftCount * config.welcomeGiftAmount) +
         (math.max(0, rewardedToday) * config.rewardAmount);
   }
 
@@ -673,6 +711,7 @@ class UserAdState {
       dailySolved: dailySolved,
       dailyFreeLimit: dailyFreeLimit,
       welcomeGiftClaimedToday: normalized.welcomeGiftClaimed,
+      welcomeGiftCountToday: normalized.welcomeGiftCount,
       rewardedToday: normalized.rewardedToday,
       interstitialsToday: normalized.interstitialsToday,
       minutesSinceLastInterstitial: minutesSince(normalized.lastInterstitialAt),
@@ -692,6 +731,7 @@ class UserAdState {
     int? bucket,
     String? adDay,
     bool? welcomeGiftClaimed,
+    int? welcomeGiftCount,
     int? rewardedToday,
     DateTime? lastRewardedAt,
     int? interstitialsToday,
@@ -707,6 +747,7 @@ class UserAdState {
     bucket: bucket ?? this.bucket,
     adDay: adDay ?? this.adDay,
     welcomeGiftClaimed: welcomeGiftClaimed ?? this.welcomeGiftClaimed,
+    welcomeGiftCount: welcomeGiftCount ?? this.welcomeGiftCount,
     rewardedToday: rewardedToday ?? this.rewardedToday,
     lastRewardedAt: lastRewardedAt ?? this.lastRewardedAt,
     interstitialsToday: interstitialsToday ?? this.interstitialsToday,

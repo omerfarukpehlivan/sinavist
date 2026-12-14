@@ -9,6 +9,7 @@
     "rewarded_min_interval_seconds": 60,
     "honeymoon_active_days": 3,
     "welcome_gift_amount": 20,
+    "welcome_gift_daily_cap": 3,
     "interstitials_enabled": false,
     "interstitial_rollout_percent": 0,
     "regular": {

@@ -627,6 +627,7 @@ class LocalStorageService {
     required String dateKey,
     required int solvedCount,
     required int freeLimit,
+    bool allowSolvedDecrease = false,
   }) async {
     try {
       final prefs = await _getPrefs();
@@ -640,7 +641,9 @@ class LocalStorageService {
         if (existing['date'] == dateKey) {
           final existingSolved = (existing['solved'] as num?)?.toInt() ?? 0;
           final existingLimit = (existing['limit'] as num?)?.toInt() ?? 30;
-          if (existingSolved > mergedSolved) mergedSolved = existingSolved;
+          if (!allowSolvedDecrease && existingSolved > mergedSolved) {
+            mergedSolved = existingSolved;
+          }
           if (existingLimit > mergedLimit) mergedLimit = existingLimit;
         }
       }

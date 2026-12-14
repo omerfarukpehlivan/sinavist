@@ -592,6 +592,7 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
     String examScope = 'lisans_gk',
     bool deferCloudSync = false,
     bool excludeFromLessonMastery = false,
+    bool countsTowardDailyQuota = true,
   }) {
     // Bilgi kartı "öğrendim" ve eşleştirme çifti gerçek soru değildir; ders
     // başarısına/ustalık ısı haritasına (yerel + bulut) yalnızca testler girer.
@@ -643,11 +644,12 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
 
     // Gün dönümü & seri (streak) hesaplaması
     final now = DateTime.now();
+    final quotaIncrement = countsTowardDailyQuota ? 1 : 0;
     int newDailySolved;
     int newStreak = state.streakDays;
 
     if (state.lastStudyDate == null) {
-      newDailySolved = 1;
+      newDailySolved = quotaIncrement;
       newStreak = state.streakDays <= 0 ? 1 : state.streakDays;
     } else {
       final last = state.lastStudyDate!;
@@ -656,9 +658,9 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
           last.month == now.month &&
           last.day == now.day;
       if (isSameDay) {
-        newDailySolved = state.dailySolvedCount + 1;
+        newDailySolved = state.dailySolvedCount + quotaIncrement;
       } else {
-        newDailySolved = 1;
+        newDailySolved = quotaIncrement;
         final todayMidnight = DateTime(now.year, now.month, now.day);
         final lastMidnight = DateTime(last.year, last.month, last.day);
         final diffDays = todayMidnight.difference(lastMidnight).inDays;
@@ -748,6 +750,40 @@ class StudyStatsNotifier extends Notifier<StudyStatsState> {
       totalTimeSeconds: state.totalTimeSeconds,
       examScope: examScope,
     );
+  }
+
+  /// Ödüllü reklam veya hoş geldin hediyesi (+20) alındığında, önceki bir
+  /// kota aşımı (`dailySolvedCount > prevLimit`) varsa yeni verilen hakkın
+  /// eksilmemesi için bugünkü çözülen sayacını önceki limite sabitler.
+  void clampDailySolvedForQuotaGrant({
+    required int newDailyFreeLimit,
+    required int grantedAmount,
+  }) {
+    final now = DateTime.now();
+    final currentSolved = state.effectiveDailySolvedCount(now);
+    final maxSolvedBeforeGrant = (newDailyFreeLimit - grantedAmount).clamp(
+      0,
+      newDailyFreeLimit,
+    );
+    if (currentSolved <= maxSolvedBeforeGrant) return;
+
+    state = state.copyWith(
+      dailySolvedCount: maxSolvedBeforeGrant,
+      lastStudyDate: now,
+    );
+    final todayKey = StudyStatsState.dateKey(now);
+    unawaited(_storage.saveStudyStats(state));
+    unawaited(
+      _storage.saveDeviceDailyQuota(
+        dateKey: todayKey,
+        solvedCount: maxSolvedBeforeGrant,
+        freeLimit: newDailyFreeLimit,
+        allowSolvedDecrease: true,
+      ),
+    );
+    if (_accountKey != null) {
+      unawaited(_storage.saveAccountStudyStats(_accountKey!, state));
+    }
   }
 
   /// Tamamlanan bir test oturumunu arşive kaydeder ve buluta gönderir.

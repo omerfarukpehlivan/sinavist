@@ -69,19 +69,40 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     }
   }
 
+  Future<void> _showQuotaRewardCelebration({
+    required int amount,
+    required bool isWelcomeGift,
+  }) async {
+    final prefs = ref.read(userPreferencesProvider);
+    final stats = ref.read(studyStatsProvider);
+    final remaining = (prefs.effectiveDailyFreeLimit() -
+            stats.effectiveDailySolvedCount())
+        .clamp(0, prefs.effectiveDailyFreeLimit());
+
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: '+$amount soru hakkı',
+      barrierColor: Colors.black.withAlpha(140),
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (dialogContext, _, _) => _QuotaRewardCelebrationDialog(
+        amount: amount,
+        remainingQuota: remaining,
+        isWelcomeGift: isWelcomeGift,
+      ),
+    );
+  }
+
   Future<void> _handleClaimWelcomeGift() async {
     if (_isClaimingQuota) return;
     setState(() => _isClaimingQuota = true);
+    final amount = ref.read(adPolicyProvider).config.welcomeGiftAmount;
     final ok = await ref.read(adPolicyProvider.notifier).claimWelcomeGift();
     if (!mounted) return;
     setState(() => _isClaimingQuota = false);
     if (ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('+20 soru hakkı tanımlandı.'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      await _showQuotaRewardCelebration(amount: amount, isWelcomeGift: true);
+      if (!mounted) return;
       Navigator.of(context).pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -96,11 +117,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Future<void> _handleWatchRewardedAd() async {
     if (_isClaimingQuota) return;
     setState(() => _isClaimingQuota = true);
-    var earned = false;
-    await AdService.showRewardedAd(
-      onUserEarnedReward: () {
-        earned = true;
-      },
+    final amount = ref.read(adPolicyProvider).config.rewardAmount;
+    final earned = await AdService.showRewardedAd(
+      onUserEarnedReward: () {},
     );
     if (!mounted) return;
     if (!earned) {
@@ -111,12 +130,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     if (!mounted) return;
     setState(() => _isClaimingQuota = false);
     if (ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('+20 soru hakkı tanımlandı.'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      await _showQuotaRewardCelebration(amount: amount, isWelcomeGift: false);
+      if (!mounted) return;
       Navigator.of(context).pop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -231,6 +246,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         ? null
         : _QuotaOfferCard(
             offer: effectiveOffer,
+            welcomeGiftRemaining: decision.welcomeGiftRemaining,
             rewardedRemaining: decision.rewardedRemaining,
             isRewardedReady: AdService.isRewardedAdReady,
             isBusy: _isClaimingQuota || _isLoading,
@@ -501,6 +517,7 @@ class _ProFeatureRow extends StatelessWidget {
 /// teklif kartı (`TASK-193`, `docs/ad_policy.md` §6.2–§6.4).
 class _QuotaOfferCard extends StatelessWidget {
   final QuotaOffer offer;
+  final int welcomeGiftRemaining;
   final int rewardedRemaining;
   final bool isRewardedReady;
   final bool isBusy;
@@ -511,6 +528,7 @@ class _QuotaOfferCard extends StatelessWidget {
 
   const _QuotaOfferCard({
     required this.offer,
+    this.welcomeGiftRemaining = 0,
     required this.rewardedRemaining,
     required this.isRewardedReady,
     required this.isBusy,
@@ -579,6 +597,16 @@ class _QuotaOfferCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
+                if (welcomeGiftRemaining > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Bugün $welcomeGiftRemaining reklamsız hediyeniz kaldı',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: cs.onSecondaryContainer,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   key: const ValueKey('paywall_welcome_gift_button'),
@@ -653,6 +681,242 @@ class _QuotaOfferCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Ödüllü reklam veya hoş geldin hediyesi sonrası `+20 soru hakkı` kutlama animasyonu.
+class _QuotaRewardCelebrationDialog extends StatefulWidget {
+  final int amount;
+  final int remainingQuota;
+  final bool isWelcomeGift;
+
+  const _QuotaRewardCelebrationDialog({
+    required this.amount,
+    required this.remainingQuota,
+    required this.isWelcomeGift,
+  });
+
+  @override
+  State<_QuotaRewardCelebrationDialog> createState() =>
+      _QuotaRewardCelebrationDialogState();
+}
+
+class _QuotaRewardCelebrationDialogState
+    extends State<_QuotaRewardCelebrationDialog>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _cardScale;
+  late final Animation<double> _cardOpacity;
+  late final Animation<double> _ringScale;
+  late final Animation<double> _ringOpacity;
+  late final Animation<int> _countAnim;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1650),
+    );
+
+    _cardScale = TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween<double>(
+          begin: 0.55,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.elasticOut)),
+        weight: 38,
+      ),
+      TweenSequenceItem(tween: ConstantTween<double>(1.0), weight: 47),
+      TweenSequenceItem(
+        tween: Tween<double>(
+          begin: 1.0,
+          end: 0.92,
+        ).chain(CurveTween(curve: Curves.easeIn)),
+        weight: 15,
+      ),
+    ]).animate(_controller);
+
+    _cardOpacity = TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween<double>(
+          begin: 0.0,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.easeOut)),
+        weight: 14,
+      ),
+      TweenSequenceItem(tween: ConstantTween<double>(1.0), weight: 71),
+      TweenSequenceItem(
+        tween: Tween<double>(
+          begin: 1.0,
+          end: 0.0,
+        ).chain(CurveTween(curve: Curves.easeIn)),
+        weight: 15,
+      ),
+    ]).animate(_controller);
+
+    _ringScale = Tween<double>(begin: 0.65, end: 1.55).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.05, 0.55, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _ringOpacity = Tween<double>(begin: 0.75, end: 0.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.05, 0.55, curve: Curves.easeOut),
+      ),
+    );
+
+    _countAnim = IntTween(begin: 0, end: widget.amount).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.08, 0.42, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed && mounted) {
+        Navigator.of(context).maybePop();
+      }
+    });
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => Navigator.of(context).maybePop(),
+      child: Center(
+        child: Material(
+          color: Colors.transparent,
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              return Opacity(
+                opacity: _cardOpacity.value,
+                child: Transform.scale(
+                  scale: _cardScale.value,
+                  child: Container(
+                    key: const ValueKey('quota_reward_celebration_dialog'),
+                    width: 276,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 26,
+                    ),
+                    decoration: BoxDecoration(
+                      color: cs.surface,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: cs.secondary, width: 2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: cs.secondary.withAlpha(75),
+                          blurRadius: 28,
+                          spreadRadius: 2,
+                          offset: const Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: 84,
+                          height: 84,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Transform.scale(
+                                scale: _ringScale.value,
+                                child: Opacity(
+                                  opacity: _ringOpacity.value,
+                                  child: Container(
+                                    width: 68,
+                                    height: 68,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: cs.secondary,
+                                        width: 3,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                width: 68,
+                                height: 68,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: cs.secondaryContainer,
+                                  border: Border.all(
+                                    color: cs.secondary,
+                                    width: 2,
+                                  ),
+                                ),
+                                child: Center(
+                                  child: PhosphorIcon(
+                                    widget.isWelcomeGift
+                                        ? PhosphorIconsFill.gift
+                                        : PhosphorIconsFill.lightning,
+                                    size: 34,
+                                    color: cs.secondary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Text(
+                          '+${_countAnim.value}',
+                          style: theme.textTheme.displaySmall?.copyWith(
+                            color: cs.secondary,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          widget.isWelcomeGift
+                              ? 'Soru Hediyesi Eklendi!'
+                              : 'Soru Hakkı Kazandın!',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: cs.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          'Kalan soru hakkın: ${widget.remainingQuota}',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: cs.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
     );
   }
 }

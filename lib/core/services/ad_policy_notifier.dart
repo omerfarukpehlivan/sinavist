@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sinavist/core/config/app_config_service.dart';
+import 'package:sinavist/core/config/app_remote_config.dart';
 import 'package:sinavist/core/services/ad_policy.dart';
 import 'package:sinavist/core/services/ad_service.dart';
 import 'package:sinavist/core/services/local_storage_service.dart';
@@ -10,6 +12,7 @@ import 'package:sinavist/core/utils/uuid_v4.dart';
 import 'package:sinavist/features/profile/data/user_preferences_notifier.dart';
 import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 import 'package:sinavist/features/stats/data/models/sync_bundle.dart';
+import 'package:sinavist/features/stats/data/study_stats_notifier.dart';
 
 /// Kademeli reklam politikası (`TASK-193`) istemci durumu.
 ///
@@ -69,6 +72,12 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
   @override
   AdPolicyState build() {
     _hasExternalStateUpdate = false;
+    ref.listen<AsyncValue<AppRemoteConfig>>(appRemoteConfigProvider, (_, next) {
+      final remotePolicy = next.asData?.value.adPolicy;
+      if (remotePolicy != null) {
+        applyRemoteAdPolicy(remotePolicy);
+      }
+    });
     unawaited(_loadFromStorage());
     return const AdPolicyState();
   }
@@ -110,14 +119,50 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
         warmupNoticeSeen: state.warmupNoticeSeen || noticeSeen,
       );
     } else {
+      final remotePolicy = ref
+          .read(appRemoteConfigProvider)
+          .asData
+          ?.value
+          .adPolicy;
+      final effectiveConfig = remotePolicy != null
+          ? AdPolicyConfig.fromJson(remotePolicy)
+          : config;
+      if (remotePolicy != null) {
+        unawaited(_storage.saveAdPolicyConfig(effectiveConfig));
+      }
       final watermark = storedWatermark.absorb(userAd);
       state = state.copyWith(
-        config: config,
+        config: effectiveConfig,
         adState: userAd,
         deviceWatermark: watermark,
         warmupNoticeSeen: state.warmupNoticeSeen || noticeSeen,
       );
+      if (remotePolicy != null) {
+        final today = turkeyTodayYmd();
+        final serverLimit = userAd.computeTodayFreeLimit(
+          today,
+          effectiveConfig,
+        );
+        ref
+            .read(userPreferencesProvider.notifier)
+            .applyServerDailyFreeLimit(serverLimit, todayYmd: today);
+      }
     }
+    _maybePreloadInterstitial();
+  }
+
+  /// `app_config.ad_policy` uzaktan yapılandırmasını (misafir kullanıcılar dahil) uygular.
+  void applyRemoteAdPolicy(Map<String, dynamic> adPolicyJson) {
+    _hasExternalStateUpdate = true;
+    final nextConfig = AdPolicyConfig.fromJson(adPolicyJson);
+    unawaited(_storage.saveAdPolicyConfig(nextConfig));
+    state = state.copyWith(config: nextConfig);
+
+    final today = turkeyTodayYmd();
+    final updatedLimit = state.adState.computeTodayFreeLimit(today, nextConfig);
+    ref
+        .read(userPreferencesProvider.notifier)
+        .applyServerDailyFreeLimit(updatedLimit, todayYmd: today);
     _maybePreloadInterstitial();
   }
 
@@ -252,7 +297,11 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
   Future<bool> claimWelcomeGift() async {
     final today = turkeyTodayYmd();
     final current = state.adState.normalizedForDay(today);
-    final optimistic = current.copyWith(welcomeGiftClaimed: true);
+    final nextCount = current.welcomeGiftCount + 1;
+    final optimistic = current.copyWith(
+      welcomeGiftCount: nextCount,
+      welcomeGiftClaimed: nextCount >= state.config.welcomeGiftDailyCap,
+    );
     final optimisticLimit = optimistic.computeTodayFreeLimit(
       today,
       state.config,
@@ -263,6 +312,12 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
     ref
         .read(userPreferencesProvider.notifier)
         .applyServerDailyFreeLimit(optimisticLimit, todayYmd: today);
+    ref
+        .read(studyStatsProvider.notifier)
+        .clampDailySolvedForQuotaGrant(
+          newDailyFreeLimit: optimisticLimit,
+          grantedAmount: state.config.welcomeGiftAmount,
+        );
 
     final response = await _cloudSync.claimWelcomeGift(
       eventId: generateUuidV4(),
@@ -279,6 +334,14 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
       dailyFreeLimit: serverLimit,
       adStateJson: serverAdState,
     );
+    if (response['ok'] == true && serverLimit != null) {
+      ref
+          .read(studyStatsProvider.notifier)
+          .clampDailySolvedForQuotaGrant(
+            newDailyFreeLimit: serverLimit,
+            grantedAmount: state.config.welcomeGiftAmount,
+          );
+    }
     return response['ok'] == true;
   }
 
@@ -305,6 +368,12 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
     ref
         .read(userPreferencesProvider.notifier)
         .applyServerDailyFreeLimit(optimisticLimit, todayYmd: today);
+    ref
+        .read(studyStatsProvider.notifier)
+        .clampDailySolvedForQuotaGrant(
+          newDailyFreeLimit: optimisticLimit,
+          grantedAmount: state.config.rewardAmount,
+        );
 
     final response = await _cloudSync.claimAdReward(
       eventId: generateUuidV4(),
@@ -321,6 +390,14 @@ class AdPolicyNotifier extends Notifier<AdPolicyState> {
       dailyFreeLimit: serverLimit,
       adStateJson: serverAdState,
     );
+    if (response['ok'] == true && serverLimit != null) {
+      ref
+          .read(studyStatsProvider.notifier)
+          .clampDailySolvedForQuotaGrant(
+            newDailyFreeLimit: serverLimit,
+            grantedAmount: state.config.rewardAmount,
+          );
+    }
     return response['ok'] == true;
   }
 

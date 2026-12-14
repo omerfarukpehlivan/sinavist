@@ -14,6 +14,10 @@ class AppRemoteConfig {
   /// için kullanılan anahtar -> tarih haritası (`lisans_gk`, `dhbt_2028`, vb.).
   final Map<String, DateTime> examDateOverrides;
 
+  /// `public.app_config.ad_policy` uzaktan reklam politikası JSON nesnesi.
+  /// Misafir kullanıcıların da sunucudaki reklam ayarlarını almasını sağlar.
+  final Map<String, dynamic>? adPolicy;
+
   const AppRemoteConfig({
     this.minSupportedVersion = '1.0.0',
     this.latestVersion = '1.0.0',
@@ -22,6 +26,7 @@ class AppRemoteConfig {
     this.storeUrl =
         'https://play.google.com/store/apps/details?id=com.sinavist.app',
     this.examDateOverrides = const {},
+    this.adPolicy,
   });
 
   /// Çevrimdışı ve hata durumlarında güvenli varsayılan değer.
@@ -41,7 +46,28 @@ class AppRemoteConfig {
                   'https://play.google.com/store/apps/details?id=com.sinavist.app')
               .toString(),
       examDateOverrides: _parseExamDateOverrides(map['exam_date_overrides']),
+      adPolicy: _parseAdPolicy(map['ad_policy']),
     );
+  }
+
+  static Map<String, dynamic>? _parseAdPolicy(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is Map) {
+      return Map<String, dynamic>.unmodifiable(Map<String, dynamic>.from(raw));
+    }
+    if (raw is String && raw.trim().isNotEmpty) {
+      try {
+        final parsed = jsonDecode(raw);
+        if (parsed is Map) {
+          return Map<String, dynamic>.unmodifiable(
+            Map<String, dynamic>.from(parsed),
+          );
+        }
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
   }
 
   /// Supabase `jsonb` veya ham JSON string içindeki sınav tarihi geçersiz kılmalarını

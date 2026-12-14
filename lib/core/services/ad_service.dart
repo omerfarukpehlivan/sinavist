@@ -22,6 +22,7 @@ class AdService {
   static InterstitialAd? _interstitialAd;
   static bool _isLoading = false;
   static bool _isLoadingInterstitial = false;
+  static bool _pendingInterstitialPreload = false;
   static bool _canRequestAds = false;
   static bool? _testCanRequestAdsOverride;
   static bool _forceRewardedUnavailableForTest = false;
@@ -96,6 +97,7 @@ class AdService {
     _interstitialAd = null;
     _isLoading = false;
     _isLoadingInterstitial = false;
+    _pendingInterstitialPreload = false;
     _canRequestAds = false;
     _testCanRequestAdsOverride = null;
     _forceRewardedUnavailableForTest = false;
@@ -232,6 +234,10 @@ class AdService {
     }
     if (_isInitialized) {
       loadRewardedAd();
+      if (_pendingInterstitialPreload) {
+        _pendingInterstitialPreload = false;
+        loadInterstitialAd();
+      }
       return;
     }
     try {
@@ -244,6 +250,10 @@ class AdService {
     }
     _isInitialized = true;
     loadRewardedAd();
+    if (_pendingInterstitialPreload) {
+      _pendingInterstitialPreload = false;
+      loadInterstitialAd();
+    }
   }
 
   /// Profil > Hukuki & Gizlilik altındaki "Reklam tercihlerini değiştir"
@@ -265,6 +275,7 @@ class AdService {
         _rewardedAd = null;
         _interstitialAd?.dispose();
         _interstitialAd = null;
+        _pendingInterstitialPreload = false;
         return;
       }
       await _initializeSdkIfAllowed();
@@ -327,9 +338,12 @@ class AdService {
     );
   }
 
-  /// Ödüllü reklamı gösterir.
-  /// Reklam izlendiğinde [onUserEarnedReward] geri çağrılır.
-  static Future<void> showRewardedAd({
+  /// Ödüllü reklamı gösterir ve reklam kapatılana kadar bekler.
+  ///
+  /// Reklam izlenip ödül kazanıldığında [onUserEarnedReward] geri çağrılır ve
+  /// `true` döner; kullanıcı reklamı bitirmeden kapatırsa veya reklam yüklü
+  /// değilse `false` döner.
+  static Future<bool> showRewardedAd({
     required VoidCallback onUserEarnedReward,
     VoidCallback? onAdDismissed,
   }) async {
@@ -340,37 +354,59 @@ class AdService {
       await Future<void>.delayed(const Duration(milliseconds: 100));
       onUserEarnedReward();
       onAdDismissed?.call();
-      return;
+      return true;
     }
 
     if (!_isInitialized || _rewardedAd == null) {
       onAdDismissed?.call();
-      return;
+      return false;
     }
 
-    _rewardedAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) {
-        ad.dispose();
-        _rewardedAd = null;
+    final ad = _rewardedAd!;
+    _rewardedAd = null;
+    final completer = Completer<bool>();
+    var earned = false;
+
+    void grantOnce() {
+      if (earned) return;
+      earned = true;
+      onUserEarnedReward();
+    }
+
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (dismissedAd) {
+        dismissedAd.dispose();
         loadRewardedAd();
         onAdDismissed?.call();
+        if (!completer.isCompleted) completer.complete(earned);
       },
-      onAdFailedToShowFullScreenContent: (ad, error) {
+      onAdFailedToShowFullScreenContent: (failedAd, error) {
         debugPrint('Reklam gösterilemedi: $error');
-        ad.dispose();
-        _rewardedAd = null;
+        failedAd.dispose();
         loadRewardedAd();
         // Hata durumunda kullanıcıyı mağdur etmemek için ödülü ver
-        onUserEarnedReward();
+        grantOnce();
         onAdDismissed?.call();
+        if (!completer.isCompleted) completer.complete(true);
       },
     );
 
-    await _rewardedAd!.show(
-      onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
-        onUserEarnedReward();
-      },
-    );
+    try {
+      await ad.show(
+        onUserEarnedReward: (AdWithoutView ad, RewardItem reward) {
+          grantOnce();
+        },
+      );
+    } catch (e) {
+      debugPrint('Ödüllü reklam show hatası: $e');
+      ad.dispose();
+      loadRewardedAd();
+      grantOnce();
+      onAdDismissed?.call();
+      if (!completer.isCompleted) completer.complete(true);
+    }
+
+    return completer.future;
   }
 
   /// Geçiş reklamını (interstitial) önceden belleğe yükler (`TASK-193`, §7.4).
@@ -378,15 +414,21 @@ class AdService {
   /// Yalnızca `regular`/`mature` fazında ve `interstitials_enabled` açıkken
   /// çağrılır; UMP rızası ve iOS kişiselleştirilmemiş reklam kuralı aynen geçerlidir.
   static void loadInterstitialAd() {
-    if (_mockMode ||
-        !_isInitialized ||
-        !_canRequestAds ||
-        _isLoadingInterstitial ||
-        _interstitialAd != null ||
-        !_isMobilePlatform ||
-        interstitialAdUnitId.isEmpty) {
+    if (_mockMode || !_isMobilePlatform || interstitialAdUnitId.isEmpty) {
       return;
     }
+    if (!_isInitialized) {
+      // SDK açılışta henüz hazır değilse isteği kuyruğa al; _initializeSdkIfAllowed
+      // tamamlandığında otomatik olarak ön yükleme başlatılır.
+      _pendingInterstitialPreload = true;
+      return;
+    }
+    if (!_canRequestAds ||
+        _isLoadingInterstitial ||
+        _interstitialAd != null) {
+      return;
+    }
+    _pendingInterstitialPreload = false;
     _isLoadingInterstitial = true;
 
     InterstitialAd.load(
