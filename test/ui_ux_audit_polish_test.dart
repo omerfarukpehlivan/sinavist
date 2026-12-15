@@ -35,12 +35,13 @@ void main() {
 
   group('UI/UX Pro Max Denetim & İyileştirme Testleri', () {
     testWidgets(
-      'AppTopBar toplam çözülen yerine günlük soru hedefi sayacını gösterir ve TugrulAvatar yardım çekmecesini açar',
+      'AppTopBar toplam çözülen yerine kalan günlük soru hakkını gösterir ve TugrulAvatar yardım çekmecesini açar',
       (WidgetTester tester) async {
-        const presetStats = StudyStatsState(
+        final presetStats = StudyStatsState(
           totalSolved: 150,
           dailySolvedCount: 7,
           dailyGoal: 30,
+          lastStudyDate: DateTime.now(),
         );
 
         await tester.pumpWidget(
@@ -58,8 +59,13 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.text('7/30'), findsOneWidget);
-        expect(find.text('150/30'), findsNothing);
+        final quotaBadge = find.byKey(const ValueKey('top_bar_quota_badge'));
+        expect(quotaBadge, findsOneWidget);
+        expect(
+          find.descendant(of: quotaBadge, matching: find.text('23')),
+          findsOneWidget,
+        );
+        expect(find.text('150'), findsNothing);
 
         final avatar = find.descendant(
           of: find.byType(AppTopBar),

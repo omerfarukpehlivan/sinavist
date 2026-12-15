@@ -450,10 +450,15 @@ class AuthNotifier extends Notifier<AuthUserState> {
     String? emailOrUsername,
     String? email,
     required String password,
-    required String displayName,
+    String displayName = '',
   }) async {
-    final rawIdentifier = emailOrUsername ?? email ?? '';
+    final rawIdentifier = (emailOrUsername ?? email ?? '').trim();
     final effectiveEmail = _normalizeIdentifier(rawIdentifier);
+    final effectiveDisplayName = displayName.trim().isNotEmpty
+        ? displayName.trim()
+        : (rawIdentifier.contains('@')
+              ? rawIdentifier.split('@').first
+              : rawIdentifier);
 
     state = state.copyWith(isLoading: true, errorMessage: null);
 
@@ -464,11 +469,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
         isHydrating: true,
         userId: 'demo_user',
         email: effectiveEmail,
-        displayName: displayName.trim().isNotEmpty
-            ? displayName.trim()
-            : (rawIdentifier.contains('@')
-                  ? rawIdentifier.split('@').first
-                  : rawIdentifier),
+        displayName: effectiveDisplayName,
       );
       await _hydrateAllFromCloud(freshSignIn: true);
       if (ref.mounted) {
@@ -481,7 +482,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
       final response = await client.auth.signUp(
         email: effectiveEmail,
         password: password,
-        data: {'display_name': displayName.trim()},
+        data: {'display_name': effectiveDisplayName},
       );
       if (!ref.mounted) return false;
       final user = response.user;
@@ -491,7 +492,7 @@ class AuthNotifier extends Notifier<AuthUserState> {
           isHydrating: true,
           userId: user.id,
           email: user.email,
-          displayName: displayName.trim(),
+          displayName: effectiveDisplayName,
         );
         await _hydrateAllFromCloud(freshSignIn: true);
         if (ref.mounted) {

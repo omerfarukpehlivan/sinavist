@@ -29,14 +29,12 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   bool _obscurePassword = true;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _nameController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
-    _nameController.dispose();
     super.dispose();
   }
 
@@ -55,7 +53,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
       success = await authNotifier.signUp(
         emailOrUsername: _emailController.text.trim(),
         password: _passwordController.text,
-        displayName: _nameController.text.trim(),
       );
     }
 
@@ -195,24 +192,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
               style: textTheme.titleMedium,
             ),
             const SizedBox(height: 16),
-            if (!_isLogin) ...[
-              TextFormField(
-                controller: _nameController,
-                textInputAction: TextInputAction.next,
-                autofillHints: const [AutofillHints.name],
-                decoration: const InputDecoration(
-                  labelText: 'Ad Soyad / Rumuz',
-                  prefixIcon: PhosphorIcon(PhosphorIconsRegular.user, size: 18),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Lütfen bir ad veya rumuz girin.';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 14),
-            ],
             TextFormField(
               controller: _emailController,
               keyboardType: _isLogin

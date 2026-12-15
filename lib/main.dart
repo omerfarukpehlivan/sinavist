@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sinavist/app/router.dart';
@@ -8,18 +9,6 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  // Görünmez/sessiz çökme yerine hatayı logla ve izolatın kilitlenmesini önle
-  // (örn. çevrimdışı GoogleFonts font indirme hataları).
-  final defaultFlutterErrorHandler = FlutterError.onError;
-  FlutterError.onError = (details) {
-    debugPrint('FlutterError: ${details.exceptionAsString()}');
-    defaultFlutterErrorHandler?.call(details);
-  };
-  WidgetsBinding.instance.platformDispatcher.onError = (error, stack) {
-    debugPrint('PlatformDispatcherError: $error\n$stack');
-    return true;
-  };
 
   const sentryDsn = String.fromEnvironment('SENTRY_DSN', defaultValue: '');
 
@@ -33,9 +22,22 @@ Future<void> main() async {
   if (sentryDsn.isNotEmpty) {
     await SentryFlutter.init((options) {
       options.dsn = sentryDsn;
-      options.tracesSampleRate = 1.0;
+      options.environment = kReleaseMode ? 'production' : 'debug';
+      options.tracesSampleRate = 0.2;
+      options.sendDefaultPii = false;
     }, appRunner: () => runApp(buildRootApp()));
   } else {
+    // Görünmez/sessiz çökme yerine hatayı logla ve izolatın kilitlenmesini önle
+    // (örn. çevrimdışı GoogleFonts font indirme hataları).
+    final defaultFlutterErrorHandler = FlutterError.onError;
+    FlutterError.onError = (details) {
+      debugPrint('FlutterError: ${details.exceptionAsString()}');
+      defaultFlutterErrorHandler?.call(details);
+    };
+    WidgetsBinding.instance.platformDispatcher.onError = (error, stack) {
+      debugPrint('PlatformDispatcherError: $error\n$stack');
+      return true;
+    };
     runApp(buildRootApp());
   }
 }

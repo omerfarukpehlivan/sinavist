@@ -238,6 +238,79 @@ void main() {
       expect(painter.hole, isNotNull);
       expect(painter.hole!.contains(target.center), isTrue);
     });
+
+    testWidgets(
+      'çok uzun hedef kartta (örn. günlük görevler) tur balonu ekrandan taşmaz ve düğmeler tıklanabilir kalır',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 700);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        const tallDef = TourDefinition(
+          id: 'test.tall',
+          steps: [
+            TourStep(
+              anchorId: 'test.tall_card',
+              title: 'Bugünün planı hazır',
+              body:
+                  'Sınavınıza ve seçtiğiniz tempoya göre her gün yeni görevler '
+                  'hazırlanır. Bir göreve dokunduğunuzda doğrudan başlarsınız.',
+            ),
+          ],
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Padding(
+                  padding: const EdgeInsets.only(top: 70),
+                  child: Column(
+                    children: [
+                      const TourAnchor(
+                        id: 'test.tall_card',
+                        child: SizedBox(
+                          width: 340,
+                          height: 540,
+                          child: Text('Uzun Günlük Görevler Kartı'),
+                        ),
+                      ),
+                      ElevatedButton(
+                        onPressed: () => SpotlightTour.show(context, tallDef),
+                        child: const Text('Turu Aç'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+
+        await tester.tap(find.text('Turu Aç'));
+        await tester.pumpAndSettle();
+
+        final bubbleRect = tester.getRect(
+          find.byKey(const ValueKey('tour_bubble_0')),
+        );
+        final nextRect = tester.getRect(
+          find.byKey(const ValueKey('tour_next_button')),
+        );
+        expect(bubbleRect.top, greaterThanOrEqualTo(0));
+        expect(bubbleRect.bottom, lessThanOrEqualTo(700));
+        expect(bubbleRect.left, greaterThanOrEqualTo(0));
+        expect(bubbleRect.right, lessThanOrEqualTo(390));
+        expect(nextRect.bottom, lessThanOrEqualTo(700));
+
+        await tester.tap(find.byKey(const ValueKey('tour_next_button')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('tour_bubble_0')), findsNothing);
+      },
+    );
   });
 
   group('TourLauncher', () {

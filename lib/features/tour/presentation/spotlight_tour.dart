@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:sinavist/features/tour/presentation/tour_anchor.dart';
@@ -233,11 +234,9 @@ class _SpotlightTourViewState extends State<SpotlightTourView> {
     required Rect? hole,
     required EdgeInsets safe,
   }) {
-    const gap = 14.0;
-    const side = 16.0;
-    final bubble = Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
+    return Positioned.fill(
+      child: CustomSingleChildLayout(
+        delegate: _TourBubbleLayoutDelegate(hole: hole, safe: safe),
         child: _TourBubble(
           key: ValueKey('tour_bubble_$_index'),
           step: _step,
@@ -252,34 +251,83 @@ class _SpotlightTourViewState extends State<SpotlightTourView> {
         ),
       ),
     );
-
-    if (hole == null) {
-      return Positioned(
-        left: side,
-        right: side,
-        top: safe.top + side,
-        bottom: safe.bottom + side,
-        child: bubble,
-      );
-    }
-
-    final spaceBelow = size.height - hole.bottom - safe.bottom;
-    final spaceAbove = hole.top - safe.top;
-    if (spaceBelow >= spaceAbove) {
-      return Positioned(
-        left: side,
-        right: side,
-        top: hole.bottom + gap,
-        child: Align(alignment: Alignment.topCenter, child: bubble),
-      );
-    }
-    return Positioned(
-      left: side,
-      right: side,
-      bottom: size.height - hole.top + gap,
-      child: Align(alignment: Alignment.bottomCenter, child: bubble),
-    );
   }
+}
+
+/// Konuşma balonunu güvenli ekran sınırları içinde tutar.
+///
+/// Önce vurgulanan öğenin altına veya üstüne tam sığıp sığmadığını kontrol
+/// eder; öğe çok yüksekse (örn. Ana Sayfa günlük görev kartı) balonun ekran
+/// dışına taşmasını engelleyip güvenli kenara hizalar.
+class _TourBubbleLayoutDelegate extends SingleChildLayoutDelegate {
+  static const double _gap = 14.0;
+  static const double _side = 16.0;
+  static const double _edgeMargin = 12.0;
+  static const double _maxWidth = 420.0;
+
+  final Rect? hole;
+  final EdgeInsets safe;
+
+  const _TourBubbleLayoutDelegate({required this.hole, required this.safe});
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
+    final maxWidth = math.min(
+      _maxWidth,
+      math.max(0.0, constraints.maxWidth - _side * 2),
+    );
+    final maxHeight = math.max(
+      0.0,
+      constraints.maxHeight - safe.top - safe.bottom - _edgeMargin * 2,
+    );
+    return BoxConstraints(maxWidth: maxWidth, maxHeight: maxHeight);
+  }
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    const minX = _side;
+    final maxX = math.max(minX, size.width - _side - childSize.width);
+    final dx = ((size.width - childSize.width) / 2).clamp(minX, maxX);
+
+    final minY = safe.top + _edgeMargin;
+    final maxY = math.max(
+      minY,
+      size.height - safe.bottom - _edgeMargin - childSize.height,
+    );
+
+    final rect = hole;
+    if (rect == null) {
+      final centeredY =
+          safe.top + (size.height - safe.top - safe.bottom - childSize.height) / 2;
+      return Offset(dx, centeredY.clamp(minY, maxY));
+    }
+
+    final belowY = rect.bottom + _gap;
+    final aboveY = rect.top - _gap - childSize.height;
+    final fitsBelow = belowY <= maxY;
+    final fitsAbove = aboveY >= minY;
+    final spaceBelow = size.height - rect.bottom - safe.bottom;
+    final spaceAbove = rect.top - safe.top;
+
+    final double dy;
+    if (fitsBelow && fitsAbove) {
+      dy = spaceBelow >= spaceAbove ? belowY : aboveY;
+    } else if (fitsBelow) {
+      dy = belowY;
+    } else if (fitsAbove) {
+      dy = aboveY;
+    } else {
+      // Her iki taraf da balonu tamamen sığdıramıyorsa (ör. çok uzun kart),
+      // daha geniş tarafa yaslanarak ekran içinde kal.
+      dy = spaceBelow >= spaceAbove ? maxY : minY;
+    }
+
+    return Offset(dx, dy.clamp(minY, maxY));
+  }
+
+  @override
+  bool shouldRelayout(covariant _TourBubbleLayoutDelegate oldDelegate) =>
+      oldDelegate.hole != hole || oldDelegate.safe != safe;
 }
 
 /// Tuğrul'un konuşma balonu: başlık, açıklama, adım sayacı ve düğmeler.
@@ -325,39 +373,43 @@ class _TourBubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TugrulAvatar(
-                  mood: step.mood,
-                  size: 48,
-                  ringWidth: 2,
-                  hasShadow: false,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        step.title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
+            Flexible(
+              child: SingleChildScrollView(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TugrulAvatar(
+                      mood: step.mood,
+                      size: 48,
+                      ringWidth: 2,
+                      hasShadow: false,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            step.title,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: colorScheme.onSurface,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            step.body,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        step.body,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
             const SizedBox(height: 10),
             Row(

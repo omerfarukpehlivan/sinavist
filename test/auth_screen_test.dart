@@ -254,5 +254,53 @@ void main() {
         expect(state.displayName, 'Apple ile Giriş Yapan Aday');
       },
     );
+
+    testWidgets(
+      'Kayıt Ol modunda yalnızca e-posta/kullanıcı adı ve şifre (2 input) görünür ve kayıt tamamlanır',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1080, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: const MaterialApp(home: AuthScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // Kayıt Ol moduna geç
+        await tester.tap(find.text('Hesabınız yok mu? Kayıt Olun'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(TextFormField), findsNWidgets(2));
+        expect(find.text('Ad Soyad / Rumuz'), findsNothing);
+        expect(find.text('E-posta veya Kullanıcı Adı'), findsOneWidget);
+        expect(find.text('Şifre (En az 6 karakter)'), findsOneWidget);
+
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'E-posta veya Kullanıcı Adı'),
+          'yeniaday@sinavist.com',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Şifre (En az 6 karakter)'),
+          'kpss2026',
+        );
+
+        await tester.tap(find.widgetWithText(FilledButton, 'Kayıt Ol'));
+        await tester.pumpAndSettle();
+
+        final state = container.read(authProvider);
+        expect(state.isAuthenticated, isTrue);
+        expect(state.displayName, 'yeniaday');
+      },
+    );
   });
 }

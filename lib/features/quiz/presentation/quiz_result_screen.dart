@@ -8,6 +8,7 @@ import 'package:sinavist/app/router.dart';
 import 'package:sinavist/core/services/ad_policy.dart';
 import 'package:sinavist/core/services/ad_policy_notifier.dart';
 import 'package:sinavist/core/services/ad_service.dart';
+import 'package:sinavist/core/services/notification_service.dart';
 import 'package:sinavist/core/theme/app_spacing.dart';
 import 'package:sinavist/core/utils/responsive_layout.dart';
 import 'package:sinavist/core/widgets/test_pdf_export_sheet.dart';
@@ -16,6 +17,7 @@ import 'package:sinavist/features/auth/presentation/auth_screen.dart';
 import 'package:sinavist/features/exams/data/models/exam_selection.dart';
 import 'package:sinavist/features/flashcards/presentation/flashcards_screen.dart';
 import 'package:sinavist/features/lessons/presentation/topic_tests_screen.dart';
+import 'package:sinavist/features/mistakes/data/mistake_repository.dart';
 import 'package:sinavist/features/mistakes/presentation/mistakes_screen.dart';
 import 'package:sinavist/features/planner/data/models/study_task.dart';
 import 'package:sinavist/features/planner/data/study_planner_notifier.dart';
@@ -58,6 +60,7 @@ class QuizResultScreen extends StatefulWidget {
 
 class _QuizResultScreenState extends State<QuizResultScreen> {
   bool _guestPromptShown = false;
+  bool _showReminderPrompt = false;
 
   QuizResult get result => widget.result;
   String? get testTitle => widget.testTitle;
@@ -69,7 +72,61 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
       _maybeShowGuestSaveWarning();
       _maybeMarkDailyTaskCompleted();
       _maybeCelebrateAchievements();
+      unawaited(_syncSmartRemindersAfterQuiz());
+      unawaited(_checkReminderPrompt());
     });
+  }
+
+  SmartReminderContext _buildReminderContext() {
+    try {
+      final container = ProviderScope.containerOf(context, listen: false);
+      final stats = container.read(studyStatsProvider);
+      final dueMistakes = const MistakeRepository().getDueEntries().length;
+      final solvedToday = stats.effectiveDailySolvedCount();
+      return SmartReminderContext(
+        dailySolvedToday: solvedToday > 0 ? solvedToday : result.totalQuestions,
+        streakDays: stats.streakDays,
+        dueMistakesCount: dueMistakes,
+      );
+    } catch (_) {
+      return SmartReminderContext(dailySolvedToday: result.totalQuestions);
+    }
+  }
+
+  Future<void> _syncSmartRemindersAfterQuiz() async {
+    if (!mounted) return;
+    await NotificationService.syncSmartReminders(_buildReminderContext());
+  }
+
+  Future<void> _checkReminderPrompt() async {
+    final shouldShow =
+        await NotificationService.shouldShowPostQuizReminderPrompt();
+    if (!mounted || !shouldShow) return;
+    setState(() => _showReminderPrompt = true);
+  }
+
+  Future<void> _enableRemindersFromPrompt() async {
+    final enabled = await NotificationService.enableDailyReminders(
+      context: _buildReminderContext(),
+    );
+    await NotificationService.markPostQuizReminderPromptShown();
+    if (!mounted) return;
+    setState(() => _showReminderPrompt = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          enabled
+              ? 'Akıllı hatırlatıcılar açıldı (her gün 20:00). Profil\'den değiştirebilirsin.'
+              : 'Bildirim izni verilmedi. Dilersen daha sonra Profil\'den açabilirsin.',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _dismissReminderPrompt() async {
+    await NotificationService.markPostQuizReminderPromptShown();
+    if (!mounted) return;
+    setState(() => _showReminderPrompt = false);
   }
 
   /// Bu testle yeni açılan rozetler varsa "Tebrikler" penceresini sırayla gösterir.
@@ -814,6 +871,13 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                       const SizedBox(height: 10),
                     ],
                     ...actionButtons,
+                    if (_showReminderPrompt) ...[
+                      const SizedBox(height: 10),
+                      _PostQuizReminderCard(
+                        onEnable: _enableRemindersFromPrompt,
+                        onDismiss: _dismissReminderPrompt,
+                      ),
+                    ],
                     if (result.hasTopicBreakdown) ...[
                       const SizedBox(height: 12),
                       _TopicBreakdownReportCard(
@@ -826,6 +890,90 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
                   ],
                 ),
               ),
+      ),
+    );
+  }
+}
+
+class _PostQuizReminderCard extends StatelessWidget {
+  final VoidCallback onEnable;
+  final VoidCallback onDismiss;
+
+  const _PostQuizReminderCard({
+    required this.onEnable,
+    required this.onDismiss,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return TactileCard(
+      key: const ValueKey('post_quiz_reminder_prompt'),
+      padding: const EdgeInsets.all(14),
+      borderColor: colorScheme.primary.withAlpha(90),
+      lipColor: colorScheme.primary.withAlpha(55),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colorScheme.primaryContainer,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: PhosphorIcon(
+                  PhosphorIconsRegular.bellRinging,
+                  size: 20,
+                  color: colorScheme.onPrimaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Çalışma ritmini koruyalım mı?',
+                      style: textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Her gün 20:00\'de kısa hatırlatma ve Pazar deneme '
+                      'bildirimi al. Bugün çalıştıysan rahatsız etmez.',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              TextButton(
+                key: const ValueKey('post_quiz_reminder_dismiss'),
+                onPressed: onDismiss,
+                child: const Text('Şimdi Değil'),
+              ),
+              const SizedBox(width: 8),
+              FilledButton.tonal(
+                key: const ValueKey('post_quiz_reminder_enable'),
+                onPressed: onEnable,
+                child: const Text('Hatırlatıcıları Aç'),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

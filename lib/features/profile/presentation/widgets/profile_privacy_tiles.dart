@@ -18,6 +18,10 @@ class DailyReminderTile extends StatefulWidget {
 class _DailyReminderTileState extends State<DailyReminderTile> {
   bool _enabled = false;
   bool _busy = true;
+  TimeOfDay _reminderTime = const TimeOfDay(
+    hour: NotificationService.defaultReminderHour,
+    minute: NotificationService.defaultReminderMinute,
+  );
 
   @override
   void initState() {
@@ -25,11 +29,16 @@ class _DailyReminderTileState extends State<DailyReminderTile> {
     _load();
   }
 
+  String _formatTime(TimeOfDay time) =>
+      '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+
   Future<void> _load() async {
     final enabled = await NotificationService.isDailyReminderEnabled();
+    final time = await NotificationService.getReminderTime();
     if (!mounted) return;
     setState(() {
       _enabled = enabled;
+      _reminderTime = time;
       _busy = false;
     });
   }
@@ -59,19 +68,70 @@ class _DailyReminderTileState extends State<DailyReminderTile> {
     }
   }
 
+  Future<void> _pickReminderTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+      helpText: 'Günlük hatırlatma saati',
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _busy = true);
+    await NotificationService.setReminderTime(picked);
+    if (!mounted) return;
+    setState(() {
+      _reminderTime = picked;
+      _busy = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Günlük hatırlatma saati ${_formatTime(picked)} olarak güncellendi.',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SwitchListTile(
-      key: const ValueKey('profile_daily_reminder_switch'),
-      secondary: const PhosphorIcon(PhosphorIconsRegular.bell, size: 20),
-      title: const Text('Günlük hatırlatma'),
-      subtitle: Text(
-        _enabled
-            ? 'Açık · Günlük çalışma ve haftalık deneme hatırlatmaları'
-            : 'Kapalı',
-      ),
-      value: _enabled,
-      onChanged: _busy ? null : _toggle,
+    final timeLabel = _formatTime(_reminderTime);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SwitchListTile(
+          key: const ValueKey('profile_daily_reminder_switch'),
+          secondary: const PhosphorIcon(PhosphorIconsRegular.bell, size: 20),
+          title: const Text('Günlük hatırlatma'),
+          subtitle: Text(
+            _enabled
+                ? 'Açık · Her gün $timeLabel, Pazar 11:00 deneme ve akıllı tekrarlar'
+                : 'Kapalı',
+          ),
+          value: _enabled,
+          onChanged: _busy ? null : _toggle,
+        ),
+        if (_enabled)
+          ListTile(
+            key: const ValueKey('profile_reminder_time_tile'),
+            leading: const PhosphorIcon(PhosphorIconsRegular.clock, size: 20),
+            title: const Text('Hatırlatma saati'),
+            subtitle: const Text('Bugün çalıştıysan o gün rahatsız etmez'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  timeLabel,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const PhosphorIcon(PhosphorIconsRegular.caretRight, size: 16),
+              ],
+            ),
+            onTap: _busy ? null : _pickReminderTime,
+          ),
+      ],
     );
   }
 }
