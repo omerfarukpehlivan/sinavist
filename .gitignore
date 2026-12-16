@@ -56,3 +56,9 @@ _onizleme.html
 # Mağaza derleme kimlikleri (gerçek değerler depoya girmez; şablon: config/release.example.json)
 config/release.json
 ios/Flutter/Secrets.xcconfig
+
+# Mağaza vitrin taslakları (yerel çalışma, depoya girmez)
+docs/store/ankara-panorama/
+docs/store/sablon_taslaklari_*/
+docs/store/sinavist-yesil/
+docs/store/vitrin-*/
