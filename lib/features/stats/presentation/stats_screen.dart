@@ -573,8 +573,15 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
                     _LeaderboardRow(
                       rank: i + 1,
                       item: visibleEntries[i],
-                      isCurrentUser: visibleEntries[i].displayName.startsWith(
-                        'Sen',
+                      isCurrentUser: identical(visibleEntries[i], userEntry),
+                    ),
+                  ],
+                  if (entries.isEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      'Bu hafta sıralamada henüz başka aday yok. Soru çözdükçe XP kazanır, ligde yerinizi alırsınız.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

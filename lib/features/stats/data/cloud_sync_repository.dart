@@ -1450,7 +1450,7 @@ class CloudSyncRepository {
 
   /// Haftalık liderlik tablosunu Supabase `get_weekly_leaderboard` RPC fonksiyonu üzerinden çeker.
   ///
-  /// Offline veya hata durumunda yüksek motivasyonlu varsayılan aday listesi döner.
+  /// Offline, hata veya boş lig durumunda boş liste döner.
   Future<List<LeaderboardEntry>> fetchLeaderboard({String? examFamily}) async {
     final client = SupabaseConfig.clientOrNull;
     if (client != null) {
@@ -1488,29 +1488,8 @@ class CloudSyncRepository {
       }
     }
 
-    // Offline / Demo yedek adaylar
-    return const [
-      LeaderboardEntry(
-        displayName: 'Zeynep K. (90+ Hedef)',
-        totalXp: 640,
-        leagueTier: 'Altın Lig',
-      ),
-      LeaderboardEntry(
-        displayName: 'Burak T. (Merkez Kadro)',
-        totalXp: 420,
-        leagueTier: 'Gümüş Lig',
-      ),
-      LeaderboardEntry(
-        displayName: 'Elif A. (A Grubu)',
-        totalXp: 285,
-        leagueTier: 'Gümüş Lig',
-      ),
-      LeaderboardEntry(
-        displayName: 'Mert D. (Memur Adayı)',
-        totalXp: 140,
-        leagueTier: 'Bronz Lig',
-      ),
-    ];
+    // Offline veya boş lig: sahte aday gösterilmez, ekran boş durumu çizer.
+    return const [];
   }
 }
 

@@ -226,13 +226,9 @@ void main() {
           completes,
         );
 
-        // fetchLeaderboard offline modda varsayılan aday listesini döndürmeli
+        // fetchLeaderboard offline modda sahte aday değil boş liste döndürmeli
         final leaderboard = await repository.fetchLeaderboard();
-        expect(leaderboard, isNotEmpty);
-        expect(leaderboard.length, greaterThanOrEqualTo(4));
-        expect(leaderboard.first.displayName, contains('Zeynep K.'));
-        expect(leaderboard.first.totalXp, 640);
-        expect(leaderboard.first.leagueTier, 'Altın Lig');
+        expect(leaderboard, isEmpty);
       },
     );
 
