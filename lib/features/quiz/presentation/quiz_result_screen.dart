@@ -938,15 +938,15 @@ class _PostQuizReminderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Çalışma ritmini koruyalım mı?',
+                      'Çalışma ritminizi koruyalım mı?',
                       style: textTheme.titleSmall?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Her gün 20:00\'de kısa hatırlatma ve Pazar deneme '
-                      'bildirimi al. Bugün çalıştıysan rahatsız etmez.',
+                      'Her gün 20:00\'de kısa bir hatırlatma ve Pazar günü deneme '
+                      'bildirimi alın. Bugün çalıştıysanız rahatsız etmez.',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
@@ -957,15 +957,17 @@ class _PostQuizReminderCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
+          OverflowBar(
+            alignment: MainAxisAlignment.end,
+            overflowAlignment: OverflowBarAlignment.end,
+            spacing: 8,
+            overflowSpacing: 8,
             children: [
               TextButton(
                 key: const ValueKey('post_quiz_reminder_dismiss'),
                 onPressed: onDismiss,
                 child: const Text('Şimdi Değil'),
               ),
-              const SizedBox(width: 8),
               FilledButton.tonal(
                 key: const ValueKey('post_quiz_reminder_enable'),
                 onPressed: onEnable,

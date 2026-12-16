@@ -114,7 +114,7 @@ class _DailyReminderTileState extends State<DailyReminderTile> {
             key: const ValueKey('profile_reminder_time_tile'),
             leading: const PhosphorIcon(PhosphorIconsRegular.clock, size: 20),
             title: const Text('Hatırlatma saati'),
-            subtitle: const Text('Bugün çalıştıysan o gün rahatsız etmez'),
+            subtitle: const Text('Bugün çalıştıysanız o gün rahatsız etmez'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

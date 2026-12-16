@@ -201,7 +201,10 @@ void main() {
         expect(find.text('Coğrafya yanlış sorusu'), findsOneWidget);
         expect(find.text('Tarih yanlış sorusu'), findsNothing);
 
-        // 'Vatandaşlık (0)' çipine dokun -> Boş durum mesajı çıkmalı
+        // 'Vatandaşlık (0)' çipine dokun -> Boş durum mesajı çıkmalı.
+        // Çip yatay şeridin kenarında kalabildiği için önce görünür alana kaydırılır.
+        await tester.ensureVisible(find.text('Vatandaşlık (0)'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Vatandaşlık (0)'));
         await tester.pumpAndSettle();
 

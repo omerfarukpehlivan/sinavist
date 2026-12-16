@@ -201,6 +201,17 @@ void main() {
         expect(find.text('Ders Bazlı Başarı Oranı (%)'), findsOneWidget);
         expect(find.text('Ders Ustalık Isı Haritası'), findsOneWidget);
         expect(find.text('TAR · Tarih'), findsOneWidget);
+        // Arşiv kartı sayfanın en altında; tembel liste onu ancak kaydırınca çizer.
+        await tester.scrollUntilVisible(
+          find.text('Çözülen Testler Arşivi (0)'),
+          400,
+          scrollable: find
+              .ancestor(
+                of: find.text('Ders Ustalık Isı Haritası'),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
         expect(find.text('Çözülen Testler Arşivi (0)'), findsOneWidget);
 
         // TASK-38: KPSS Başarım Rozetleri ve Haftalık Lig
