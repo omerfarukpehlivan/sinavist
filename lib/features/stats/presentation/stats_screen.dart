@@ -11,6 +11,7 @@ import 'package:sinavist/features/exams/data/models/exam_selection.dart';
 import 'package:sinavist/features/lessons/data/curriculum_registry.dart';
 import 'package:sinavist/features/lessons/data/models/exam_curriculum.dart';
 import 'package:sinavist/features/quiz/presentation/quiz_screen.dart';
+import 'package:sinavist/features/auth/data/auth_notifier.dart';
 import 'package:sinavist/features/stats/data/cloud_sync_repository.dart';
 import 'package:sinavist/features/stats/data/stats_analytics_calculator.dart';
 import 'package:sinavist/features/profile/data/achievement_extras.dart';
@@ -554,10 +555,43 @@ class _LeaderboardCardState extends State<_LeaderboardCard> {
                 );
               }
 
-              final entries = List<LeaderboardEntry>.from(snapshot.data ?? []);
+              final rawEntries = List<LeaderboardEntry>.from(
+                snapshot.data ?? [],
+              );
+              String? currentDisplayName;
+              try {
+                final auth = ProviderScope.containerOf(
+                  context,
+                  listen: false,
+                ).read(authProvider);
+                if (auth.isAuthenticated &&
+                    auth.displayName.trim().isNotEmpty) {
+                  currentDisplayName = auth.displayName.trim();
+                }
+              } catch (_) {}
+
+              // Sunucudan gelen listede kullanıcının kendi satırı zaten varsa
+              // çift görünmesini önle (kendi satırı aşağıda vurgulu eklenir).
+              var removedSelf = false;
+              final entries = <LeaderboardEntry>[];
+              for (final entry in rawEntries) {
+                final isSelfDuplicate =
+                    !removedSelf &&
+                    currentDisplayName != null &&
+                    entry.displayName.trim().toLowerCase() ==
+                        currentDisplayName.toLowerCase() &&
+                    entry.totalXp == widget.stats.totalXp;
+                if (isSelfDuplicate) {
+                  removedSelf = true;
+                  continue;
+                }
+                entries.add(entry);
+              }
 
               final userEntry = LeaderboardEntry(
-                displayName: 'Siz (Sınavist Adayı)',
+                displayName: currentDisplayName != null
+                    ? 'Siz ($currentDisplayName)'
+                    : 'Siz',
                 totalXp: widget.stats.totalXp,
                 leagueTier: widget.stats.leagueTier,
               );

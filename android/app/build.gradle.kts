@@ -47,6 +47,7 @@ if (isStoreBundleBuild) {
         "ADMOB_ANDROID_APP_ID",
         "ADMOB_ANDROID_REWARDED_ID",
         "REVENUECAT_ANDROID_KEY",
+        "GOOGLE_WEB_CLIENT_ID",
     ).forEach { key -> if (dartDefines[key].isNullOrBlank()) missing += "--dart-define $key" }
     if (missing.isNotEmpty()) {
         throw GradleException(

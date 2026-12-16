@@ -67,6 +67,45 @@ class PlannerSyncSnapshot {
       tasksByDay.isEmpty &&
       !isSprintModeActive;
 
+  /// Kullanıcının en az 1 görev tamamladığını, 1. günden ileriye geçtiğini,
+  /// özel görev eklediğini veya Sprint modunu açtığını gösterir.
+  ///
+  /// Yeni bir cihazda yalnızca başlangıç 1. günü üretilmiş ama hiç ilerleme
+  /// kaydedilmemişse `false` döner; böylece boş cihaz buluttaki hesabın
+  /// 1. gününe fazladan görev yığmaz.
+  bool get hasMeaningfulProgress =>
+      cycleDay > 1 ||
+      maxUnlockedDay > 1 ||
+      completedTaskIds.isNotEmpty ||
+      customTasksByDay.isNotEmpty ||
+      isSprintModeActive ||
+      tasksByDay.values.any((list) => list.any((t) => t.isCompleted));
+
+  /// Bir günün görev listesini `id` ve `contentIdentity` bazında tekilleştirir.
+  ///
+  /// Aynı görev birden fazla kez birikmişse sırasını koruyarak tek kayda indirir;
+  /// kopyalardan biri bile tamamlanmışsa tamamlanma durumunu korur.
+  static List<StudyTask> dedupeDayTasks(List<StudyTask> tasks) {
+    if (tasks.length <= 1) return List<StudyTask>.from(tasks);
+    final result = <StudyTask>[];
+    final indexById = <String, int>{};
+    final indexByIdentity = <String, int>{};
+
+    for (final task in tasks) {
+      final identity = task.contentIdentity;
+      final existingIdx = indexById[task.id] ?? indexByIdentity[identity];
+      if (existingIdx == null) {
+        final nextIdx = result.length;
+        result.add(task);
+        indexById[task.id] = nextIdx;
+        indexByIdentity[identity] = nextIdx;
+      } else if (!result[existingIdx].isCompleted && task.isCompleted) {
+        result[existingIdx] = result[existingIdx].copyWith(isCompleted: true);
+      }
+    }
+    return result;
+  }
+
   /// JSON çıktısı üretir (Yerel SharedPreferences ve Supabase JSONB için).
   Map<String, dynamic> toJson() {
     return {
@@ -142,8 +181,9 @@ class PlannerSyncSnapshot {
               )
               .toList();
           if (list.isNotEmpty) {
-            tasksByDayMap[day] = list;
-            for (final t in list) {
+            final deduped = dedupeDayTasks(list);
+            tasksByDayMap[day] = deduped;
+            for (final t in deduped) {
               if (t.isCompleted) {
                 completedSet.add(t.id);
               }
@@ -210,6 +250,15 @@ class PlannerSyncSnapshot {
   /// 6. `tasksByDay`: Her iki taraftaki tüm günlerin görev listeleri korunur ve tamamlanma durumları birleştirilir.
   /// 7. `updatedAt`: Daha yeni olan zaman damgası atanır.
   PlannerSyncSnapshot mergeWith(PlannerSyncSnapshot other) {
+    // Tek tarafta hiç anlamlı ilerleme yoksa (örn. yeni cihazda taze 1. gün)
+    // ilerlemiş tarafı doğrudan koru; boş cihaz buluttaki günlere görev yığmasın.
+    if (!hasMeaningfulProgress && other.hasMeaningfulProgress) {
+      return other;
+    }
+    if (hasMeaningfulProgress && !other.hasMeaningfulProgress) {
+      return this;
+    }
+
     final mergedCompletedTaskIds = {
       ...completedTaskIds,
       ...other.completedTaskIds,
@@ -300,16 +349,17 @@ class PlannerSyncSnapshot {
           mergedTasksByDay[day] = updatedList;
         }
       } else if (thisList != null && otherList != null) {
-        // İki tarafta da var: daha fazla göreve sahip olanı (veya eşitse thisIsNewer) baz al
+        // İki tarafta da var: sırf "daha uzun" diye şişmiş listeyi seçme!
+        // Daha ileri güne ulaşmış olanı, eşitse daha güncel olanı baz al.
         final bool pickThisAsBase;
-        if (thisList.length != otherList.length) {
-          pickThisAsBase = thisList.length > otherList.length;
+        if (maxUnlockedDay != other.maxUnlockedDay) {
+          pickThisAsBase = maxUnlockedDay > other.maxUnlockedDay;
         } else {
           pickThisAsBase = thisIsNewer;
         }
 
-        final baseList = pickThisAsBase ? thisList : otherList;
-        final altList = pickThisAsBase ? otherList : thisList;
+        final baseList = dedupeDayTasks(pickThisAsBase ? thisList : otherList);
+        final altList = dedupeDayTasks(pickThisAsBase ? otherList : thisList);
 
         final altCompleted = altList
             .where(
@@ -337,8 +387,10 @@ class PlannerSyncSnapshot {
           }
         }
 
-        // Diğer listede tamamlanmış olup baz listede hiç eşleşmesi bulunmayan görevleri de koru
+        // Yalnızca kullanıcının elle eklediği özel (custom) tamamlanmış görevleri
+        // koru; farklı tempo/şablondan gelen otomatik testleri geçmiş günlere yığma.
         for (final altTask in altCompleted) {
+          if (altTask.actionType != StudyTaskActionType.custom) continue;
           final hasMatchInBase = baseList.any((b) => b.isSameTaskItem(altTask));
           if (!hasMatchInBase) {
             mergedCompletedTaskIds.add(altTask.id);
@@ -346,8 +398,9 @@ class PlannerSyncSnapshot {
           }
         }
 
-        if (mergedList.isNotEmpty) {
-          mergedTasksByDay[day] = mergedList;
+        final cleaned = dedupeDayTasks(mergedList);
+        if (cleaned.isNotEmpty) {
+          mergedTasksByDay[day] = cleaned;
         }
       }
     }

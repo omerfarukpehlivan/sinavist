@@ -236,6 +236,7 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
     // 1. main.dart üzerinden önceden yüklenmiş tam durum varsa anında ilk karede göster
     final preloadedState = ref.watch(initialPlannerStateProvider);
     if (preloadedState != null) {
+      _activeExamScope = preloadedState.examScope;
       _dayTasksCache[preloadedState.cycleDay] = preloadedState.tasks;
       for (final t in preloadedState.tasks) {
         if (t.isCompleted) _completedTaskIds.add(t.id);
@@ -263,35 +264,45 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
     if (_isDisposed) return;
 
     if (savedSnapshot != null && !savedSnapshot.isEmptyProgress) {
+      _activeExamScope = savedSnapshot.examScope;
       _completedTaskIds.addAll(savedSnapshot.completedTaskIds);
       for (final entry in savedSnapshot.customTasksByDay.entries) {
         _customTasksByDay[entry.key] = List<StudyTask>.from(entry.value);
       }
       for (final entry in savedSnapshot.tasksByDay.entries) {
-        _dayTasksCache[entry.key] = List<StudyTask>.from(entry.value);
+        _dayTasksCache[entry.key] = PlannerSyncSnapshot.dedupeDayTasks(
+          entry.value,
+        );
       }
 
-      final targetDay = savedDay ?? savedSnapshot.cycleDay;
-      final maxDay = math.max<int>(
-        savedMaxDay ?? 1,
-        savedSnapshot.maxUnlockedDay,
-      );
-
-      final dayTasks = await _storage.loadPlannerDayTasks(targetDay);
+      // Snapshot tek doğruluk kaynağıdır: gün/kilit/kapsam/sprint/haftalık günler
+      // eksiksiz olarak snapshot'tan geri yüklenir.
+      final targetDay = savedSnapshot.cycleDay;
+      final maxDay = math.max<int>(targetDay, savedSnapshot.maxUnlockedDay);
+      final snapDayTasks = _dayTasksCache[targetDay];
+      final fallbackDayTasks = (snapDayTasks != null && snapDayTasks.isNotEmpty)
+          ? snapDayTasks
+          : await _storage.loadPlannerDayTasks(targetDay);
       if (_isDisposed) return;
 
-      if (dayTasks != null && dayTasks.isNotEmpty) {
-        final syncedTasks = dayTasks.map((t) {
-          final isDone = t.isCompleted || _completedTaskIds.contains(t.id);
-          if (isDone) _completedTaskIds.add(t.id);
-          return isDone ? t.copyWith(isCompleted: true) : t;
-        }).toList();
+      if (fallbackDayTasks != null && fallbackDayTasks.isNotEmpty) {
+        final syncedTasks = PlannerSyncSnapshot.dedupeDayTasks(
+          fallbackDayTasks.map((t) {
+            final isDone = t.isCompleted || _completedTaskIds.contains(t.id);
+            if (isDone) _completedTaskIds.add(t.id);
+            return isDone ? t.copyWith(isCompleted: true) : t;
+          }).toList(),
+        );
 
         _dayTasksCache[targetDay] = syncedTasks;
         state = state.copyWith(
           tasks: syncedTasks,
           cycleDay: targetDay,
           maxUnlockedDay: maxDay,
+          examScope: savedSnapshot.examScope,
+          lastPlannedDate: _parseDateKey(savedSnapshot.lastPlannedDate),
+          isSprintModeActive: savedSnapshot.isSprintModeActive,
+          weeklyStudyDays: savedSnapshot.weeklyStudyDays,
         );
         syncCompletedFromStats(ref.read(studyStatsProvider));
         return;
@@ -1391,9 +1402,13 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
         cycleDay: safeTarget,
         curriculum: effectiveCurriculum,
         examScope: effectiveScope,
+        isSprintMode: state.isSprintModeActive,
       );
       final custom = _customTasksByDay[safeTarget] ?? const [];
-      final allTasks = [...generated, ...custom];
+      final allTasks = PlannerSyncSnapshot.dedupeDayTasks([
+        ...generated,
+        ...custom,
+      ]);
       final hasAnyIdForDay = _completedTaskIds.any(
         (id) => id.contains('_d${safeTarget}_'),
       );
@@ -1524,17 +1539,19 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
           }
         }
 
-        restoredDayTasks = dayTasks.map((t) {
-          final isDone =
-              t.isCompleted ||
-              snapshot.completedTaskIds.contains(t.id) ||
-              (d < safeMax && !hasAnyCompletedInSavedOrIds);
-          if (isDone) {
-            _completedTaskIds.add(t.id);
-            return t.copyWith(isCompleted: true);
-          }
-          return t;
-        }).toList();
+        restoredDayTasks = PlannerSyncSnapshot.dedupeDayTasks(
+          dayTasks.map((t) {
+            final isDone =
+                t.isCompleted ||
+                snapshot.completedTaskIds.contains(t.id) ||
+                (d < safeMax && !hasAnyCompletedInSavedOrIds);
+            if (isDone) {
+              _completedTaskIds.add(t.id);
+              return t.copyWith(isCompleted: true);
+            }
+            return t;
+          }).toList(),
+        );
       } else {
         final baseTasks = AutoStudyProgramGenerator.generateDailyTasks(
           examTarget: examTarget,
@@ -1543,9 +1560,13 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
           cycleDay: d,
           curriculum: effectiveCurriculum,
           examScope: effectiveScope,
+          isSprintMode: snapshot.isSprintModeActive,
         );
 
-        final allDayTasks = [...baseTasks, ...customForDay];
+        final allDayTasks = PlannerSyncSnapshot.dedupeDayTasks([
+          ...baseTasks,
+          ...customForDay,
+        ]);
         final hasAnyIdForDay = snapshot.completedTaskIds.any(
           (id) => id.contains('_d${d}_'),
         );
@@ -1608,7 +1629,8 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
     if (_isDisposed) return;
 
     final currentLocal = exportSnapshot();
-    final hasLocalProgress = !currentLocal.isEmptyProgress;
+    final hasMeaningfulLocal = currentLocal.hasMeaningfulProgress;
+    final hasAnyLocal = !currentLocal.isEmptyProgress;
 
     PlannerSyncSnapshot? merged =
         (cloudSnapshot != null && !cloudSnapshot.isEmptyProgress)
@@ -1619,7 +1641,9 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
           ? accountSnapshot
           : merged.mergeWith(accountSnapshot);
     }
-    if (hasLocalProgress) {
+    // Bulut veya hesap kaydı zaten varsa yalnızca gerçek ilerleme içeren yerel
+    // durumu birleştir; yeni cihazdaki başlangıç/boş 1. gün bulutun üstüne binmesin.
+    if (merged == null ? hasAnyLocal : hasMeaningfulLocal) {
       merged = merged == null ? currentLocal : merged.mergeWith(currentLocal);
     }
 
@@ -1627,7 +1651,7 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
     if (merged != null && !merged.isEmptyProgress) {
       final shouldSyncBack =
           (cloudSnapshot == null || cloudSnapshot.isEmptyProgress) ||
-          hasLocalProgress ||
+          hasMeaningfulLocal ||
           (accountSnapshot != null && !accountSnapshot.isEmptyProgress);
       applySnapshot(
         merged,
@@ -1666,6 +1690,33 @@ class StudyPlannerNotifier extends Notifier<StudyPlannerState> {
         examScope: prefs.examSelection.scopeKey,
       );
     }
+  }
+
+  /// Oturum açıkken sunucuda yeni plan değişikliği olmasa bile hesap anahtarını
+  /// bağlar ve hesaba ait yerel snapshot'ı bellek durumuyla eşitler.
+  Future<void> syncAccountKeyAndReloadLocal(String? accountKey) async {
+    setAccountKey(accountKey);
+    if (_accountKey == null || _accountKey!.isEmpty) return;
+
+    final accountSnapshot = await _storage.loadPlannerSnapshot(
+      accountKey: _accountKey,
+    );
+    if (_isDisposed || accountSnapshot == null || accountSnapshot.isEmptyProgress) {
+      return;
+    }
+
+    final currentLocal = exportSnapshot();
+    final effective = currentLocal.hasMeaningfulProgress
+        ? accountSnapshot.mergeWith(currentLocal)
+        : accountSnapshot;
+    final prefs = ref.read(userPreferencesProvider);
+    applySnapshot(
+      effective,
+      examTarget: prefs.targetExam,
+      pace: prefs.studyProgramPace,
+      focusLesson: prefs.focusLesson,
+      syncToCloud: false,
+    );
   }
 
   /// Oturum kapatıldığında veya kullanıcı değiştiğinde varsayılan görevlere sıfırlar.

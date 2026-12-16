@@ -268,16 +268,6 @@ class ProfileScreen extends ConsumerWidget {
     );
 
     final overviewBlocks = <Widget>[
-      CandidateHeroCard(auth: auth, prefs: prefs),
-      AppSpacing.gapMd,
-      ProfileMetricsCard(stats: stats),
-      AppSpacing.gapMd,
-      AchievementShowcase(stats: stats),
-    ];
-
-    final settingsBlocks = <Widget>[
-      _AccountCard(auth: auth),
-      AppSpacing.gapMd,
       if (!prefs.isPro)
         _ProBannerCard(
           onTap: () {
@@ -289,6 +279,16 @@ class ProfileScreen extends ConsumerWidget {
         )
       else
         const _ProBadgeCard(),
+      AppSpacing.gapMd,
+      CandidateHeroCard(auth: auth, prefs: prefs),
+      AppSpacing.gapMd,
+      ProfileMetricsCard(stats: stats),
+      AppSpacing.gapMd,
+      AchievementShowcase(stats: stats),
+    ];
+
+    final settingsBlocks = <Widget>[
+      _AccountCard(auth: auth),
       AppSpacing.gapMd,
       const SectionTitle('Hedef'),
       KadroSettingsCard(

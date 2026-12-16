@@ -205,11 +205,17 @@ void main() {
         expect(
           find.descendant(
             of: find.byType(AppTopBar),
-            matching: find.byIcon(PhosphorIconsFill.crown),
+            matching: find.byIcon(PhosphorIconsFill.lightning),
           ),
           findsOneWidget,
         );
-        expect(find.text('PRO'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(AppTopBar),
+            matching: find.text('PRO'),
+          ),
+          findsNothing,
+        );
       },
     );
   });

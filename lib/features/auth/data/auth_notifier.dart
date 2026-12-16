@@ -20,6 +20,7 @@ import 'package:sinavist/features/stats/data/sync_bundle_store.dart';
 import 'package:sinavist/features/topic_lessons/data/topic_lesson_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Girilen e-posta veya kullanıcı adını Supabase auth ile uyumlu e-posta formatına dönüştürür.
@@ -164,11 +165,19 @@ class AuthNotifier extends Notifier<AuthUserState> {
       }
 
       // 3. Planlayıcı görevleri tercihlerle sıralı ve tutarlı biçimde yüklenir.
+      ref.read(studyPlannerProvider.notifier).setAccountKey(accountKey);
       if (changed(const ['planner'])) {
         try {
           await ref
               .read(studyPlannerProvider.notifier)
               .loadTasksFromCloud(accountKey: accountKey);
+        } catch (_) {}
+        if (!ref.mounted) return;
+      } else {
+        try {
+          await ref
+              .read(studyPlannerProvider.notifier)
+              .syncAccountKeyAndReloadLocal(accountKey);
         } catch (_) {}
         if (!ref.mounted) return;
       }
@@ -376,7 +385,15 @@ class AuthNotifier extends Notifier<AuthUserState> {
 
     final client = SupabaseConfig.clientOrNull;
     if (client == null) {
-      // Yerel / Demo veya Test modu fallback
+      if (!SupabaseConfig.isFlutterTest) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage:
+              'Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
+        );
+        return false;
+      }
+      // Yalnızca otomatik test ortamı (FLUTTER_TEST) için yerel oturum stub'ı
       if (rawIdentifier.trim().isNotEmpty && password.length >= 6) {
         final displayName = rawIdentifier.contains('@')
             ? rawIdentifier.trim().split('@').first
@@ -464,6 +481,14 @@ class AuthNotifier extends Notifier<AuthUserState> {
 
     final client = SupabaseConfig.clientOrNull;
     if (client == null) {
+      if (!SupabaseConfig.isFlutterTest) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage:
+              'Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
+        );
+        return false;
+      }
       state = state.copyWith(
         isAuthenticated: true,
         isHydrating: true,
@@ -535,9 +560,12 @@ class AuthNotifier extends Notifier<AuthUserState> {
 
   /// Google Cloud "Web application" istemci kimliği (`serverClientId`). Google'ın
   /// verdiği kimlik jetonunun hedef kitlesi budur; Supabase aynı kimliği Google
-  /// sağlayıcı ayarında "Client ID" olarak tanır.
+  /// sağlayıcı ayarında "Client ID" olarak tanır. Herkese açık istemci kimliği
+  /// olduğu için varsayılan değerle yerel derlemelerde de native seçici açılır.
   static const String _googleWebClientId = String.fromEnvironment(
     'GOOGLE_WEB_CLIENT_ID',
+    defaultValue:
+        '1070960873154-1hkvvhe9i7r5c58ol522jnafrdc3qhsh.apps.googleusercontent.com',
   );
 
   /// iOS OAuth istemci kimliği (Android'de gerekmez).
@@ -565,7 +593,13 @@ class AuthNotifier extends Notifier<AuthUserState> {
         serverClientId: _googleWebClientId,
         clientId: _googleIosClientId.isEmpty ? null : _googleIosClientId,
       );
-      await _googleInit;
+      try {
+        await _googleInit;
+      } catch (_) {
+        // Başarısız başlatma önbellekte kilitli kalmasın; sonraki denemede tekrar denensin.
+        _googleInit = null;
+        rethrow;
+      }
       final account = await signIn.authenticate();
       final idToken = account.authentication.idToken;
       if (idToken == null) {
@@ -578,20 +612,24 @@ class AuthNotifier extends Notifier<AuthUserState> {
       if (!ref.mounted) return true;
       state = state.copyWith(isLoading: false);
       return true;
-    } on GoogleSignInException catch (e) {
+    } on GoogleSignInException catch (e, st) {
       if (!ref.mounted) return false;
       // Kullanıcı pencereyi kapattıysa hata göstermeyiz.
       final cancelled =
           e.code == GoogleSignInExceptionCode.canceled ||
           e.code == GoogleSignInExceptionCode.interrupted;
+      if (!cancelled) {
+        unawaited(Sentry.captureException(e, stackTrace: st));
+      }
       state = state.copyWith(
         isLoading: false,
         errorMessage: cancelled
             ? null
-            : 'Google ile giriş hatası: ${e.description ?? e.code.name}',
+            : 'Google ile giriş hatası (${e.code.name}): ${e.description ?? e.code.name}',
       );
       return false;
-    } catch (e) {
+    } catch (e, st) {
+      unawaited(Sentry.captureException(e, stackTrace: st));
       if (!ref.mounted) return false;
       state = state.copyWith(
         isLoading: false,
@@ -627,7 +665,15 @@ class AuthNotifier extends Notifier<AuthUserState> {
     state = state.copyWith(isLoading: true, errorMessage: null);
     final client = SupabaseConfig.clientOrNull;
     if (client == null) {
-      // Demo / Test ortamı fallback
+      if (!SupabaseConfig.isFlutterTest) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage:
+              'Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
+        );
+        return false;
+      }
+      // Yalnızca otomatik test ortamı (FLUTTER_TEST) için yerel oturum stub'ı
       state = state.copyWith(
         isAuthenticated: true,
         isHydrating: true,

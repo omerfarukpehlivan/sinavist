@@ -117,28 +117,45 @@ class _KadroAppBootstrapState extends State<KadroAppBootstrap> {
 
     if (hasSupabaseSession) {
       onProgress(0.55, 'Çalışma profiliniz ve planınız yükleniyor...');
+      final currentUser = SupabaseConfig.clientOrNull?.auth.currentUser;
+      final accountKey = (currentUser?.email ?? currentUser?.id)
+          ?.trim()
+          .toLowerCase();
       final prefsFuture = storage.loadUserPreferences();
       final cycleDayFuture = storage.loadPlannerCycleDay();
       final maxDayFuture = storage.loadPlannerMaxUnlockedDay();
-      final snapshotFuture = storage.loadPlannerSnapshot();
+      final accountSnapshotFuture = accountKey != null
+          ? storage.loadPlannerSnapshot(accountKey: accountKey)
+          : Future<PlannerSyncSnapshot?>.value(null);
+      final globalSnapshotFuture = storage.loadPlannerSnapshot();
 
       await Future.wait([
         prefsFuture,
         cycleDayFuture,
         maxDayFuture,
-        snapshotFuture,
+        accountSnapshotFuture,
+        globalSnapshotFuture,
       ]);
 
       savedPrefs = await prefsFuture;
       savedCycleDay = await cycleDayFuture;
       savedMaxDay = await maxDayFuture;
-      savedSnapshot = await snapshotFuture;
+      final accountSnap = await accountSnapshotFuture;
+      final globalSnap = await globalSnapshotFuture;
+      savedSnapshot = (accountSnap != null && !accountSnap.isEmptyProgress)
+          ? accountSnap
+          : globalSnap;
 
       onProgress(0.85, 'Soru ve tekrar havuzu hazırlanıyor...');
-      final dayTasksFuture = savedCycleDay != null
-          ? storage.loadPlannerDayTasks(savedCycleDay)
+      final targetDayForTasks =
+          savedSnapshot?.cycleDay ?? savedCycleDay;
+      final dayTasksFuture = targetDayForTasks != null
+          ? storage.loadPlannerDayTasks(targetDayForTasks)
           : storage.loadStudyTasks();
-      final activeScope = savedPrefs?.examSelection.scopeKey ?? 'lisans_gk';
+      final activeScope =
+          savedSnapshot?.examScope ??
+          savedPrefs?.examSelection.scopeKey ??
+          'lisans_gk';
       try {
         await Future.wait([
           const MistakeRepository().loadFromStorage(),
@@ -153,14 +170,30 @@ class _KadroAppBootstrapState extends State<KadroAppBootstrap> {
     StudyPlannerState? initialPlannerState;
     if ((savedDayTasks != null && savedDayTasks.isNotEmpty) ||
         (savedSnapshot != null && !savedSnapshot.isEmptyProgress)) {
-      final effectiveDay = savedCycleDay ?? savedSnapshot?.cycleDay ?? 1;
-      final effectiveMax =
-          savedMaxDay ?? savedSnapshot?.maxUnlockedDay ?? effectiveDay;
-      final tasks = savedDayTasks ?? const [];
+      final hasSnap = savedSnapshot != null && !savedSnapshot.isEmptyProgress;
+      final effectiveDay = hasSnap
+          ? savedSnapshot.cycleDay
+          : (savedCycleDay ?? 1);
+      final effectiveMax = hasSnap
+          ? savedSnapshot.maxUnlockedDay
+          : (savedMaxDay ?? effectiveDay);
+      final snapTasks = hasSnap ? savedSnapshot.tasksByDay[effectiveDay] : null;
+      final rawTasks = (snapTasks != null && snapTasks.isNotEmpty)
+          ? snapTasks
+          : (savedDayTasks ?? const <StudyTask>[]);
+      final tasks = PlannerSyncSnapshot.dedupeDayTasks(rawTasks);
+      final parsedLastDate = savedSnapshot?.lastPlannedDate != null
+          ? DateTime.tryParse(savedSnapshot!.lastPlannedDate!)
+          : null;
       initialPlannerState = StudyPlannerState(
         tasks: tasks,
         cycleDay: effectiveDay,
         maxUnlockedDay: effectiveMax,
+        examScope: savedSnapshot?.examScope ?? 'lisans_gk',
+        lastPlannedDate: parsedLastDate,
+        isSprintModeActive: savedSnapshot?.isSprintModeActive ?? false,
+        weeklyStudyDays:
+            savedSnapshot?.weeklyStudyDays ?? const [1, 2, 3, 4, 5, 6, 7],
       );
     }
 

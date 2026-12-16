@@ -72,126 +72,29 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
       ),
       actions: [
         // Kalan soru çözme hakkı sayacı (PRO: ∞, Ücretsiz: kalan soru adedi)
-        Tooltip(
-          message: prefs.isPro
-              ? 'Sınırsız soru çözme hakkı (PRO)'
-              : 'Kalan soru çözme hakkınız: $remainingQuota / $dailyLimit',
-          child: Semantics(
-            button: !prefs.isPro,
-            label: prefs.isPro
-                ? 'Sınırsız soru çözme hakkı'
-                : 'Kalan soru çözme hakkı $remainingQuota soru',
-            child: InkWell(
-              key: const ValueKey('top_bar_quota_badge'),
-              onTap: prefs.isPro
-                  ? null
-                  : () {
-                      Navigator.of(context, rootNavigator: true).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              PaywallScreen(isQuotaGate: isQuotaEmpty),
-                        ),
-                      );
-                    },
-              borderRadius: BorderRadius.circular(10),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: isCompact ? 8 : 10,
-                  vertical: 5,
-                ),
-                decoration: BoxDecoration(
-                  color: isQuotaEmpty
-                      ? colorScheme.errorContainer
-                      : colorScheme.secondaryContainer,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: isQuotaEmpty
-                        ? colorScheme.error.withAlpha(130)
-                        : colorScheme.secondary.withAlpha(110),
-                    width: 1.2,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isQuotaEmpty
-                          ? colorScheme.error.withAlpha(55)
-                          : colorScheme.secondary.withAlpha(55),
-                      offset: const Offset(0, 2),
-                      blurRadius: 0,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    PhosphorIcon(
-                      PhosphorIconsFill.lightning,
-                      size: 14,
-                      color: isQuotaEmpty
-                          ? colorScheme.error
-                          : colorScheme.secondary,
-                    ),
-                    if (!prefs.isPro) ...[
-                      const SizedBox(width: 4),
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 350),
-                        transitionBuilder: (child, animation) =>
-                            ScaleTransition(
-                              scale: CurvedAnimation(
-                                parent: animation,
-                                curve: Curves.easeOutBack,
-                              ),
-                              child: FadeTransition(
-                                opacity: animation,
-                                child: child,
-                              ),
-                            ),
-                        child: Text(
-                          '$remainingQuota',
-                          key: ValueKey<int>(remainingQuota),
-                          style: textTheme.labelMedium?.copyWith(
-                            color: isQuotaEmpty
-                                ? colorScheme.onErrorContainer
-                                : colorScheme.onSecondaryContainer,
-                            fontWeight: FontWeight.w700,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    ] else ...[
-                      const SizedBox(width: 4),
-                      Text(
-                        '∞',
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colorScheme.onSecondaryContainer,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-        SizedBox(width: isCompact ? 6 : 8),
-        // PRO butonu (PaywallScreen açar)
         Padding(
           padding: EdgeInsets.only(right: hPadding),
-          child: Semantics(
-            button: true,
-            label: prefs.isPro
-                ? 'Sınavist PRO Üyeliği Aktif'
-                : "Sınavist PRO'ya Geç",
-            child: Tooltip(
-              message: prefs.isPro
-                  ? 'Sınavist PRO Aktif'
-                  : "Sınavist PRO'ya Geç",
+          child: Tooltip(
+            message: prefs.isPro
+                ? 'Sınırsız soru çözme hakkı (PRO)'
+                : 'Kalan soru çözme hakkınız: $remainingQuota / $dailyLimit',
+            child: Semantics(
+              button: !prefs.isPro,
+              label: prefs.isPro
+                  ? 'Sınırsız soru çözme hakkı'
+                  : 'Kalan soru çözme hakkı $remainingQuota soru',
               child: InkWell(
-                onTap: () {
-                  Navigator.of(context, rootNavigator: true).push(
-                    MaterialPageRoute(builder: (_) => const PaywallScreen()),
-                  );
-                },
+                key: const ValueKey('top_bar_quota_badge'),
+                onTap: prefs.isPro
+                    ? null
+                    : () {
+                        Navigator.of(context, rootNavigator: true).push(
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                PaywallScreen(isQuotaGate: isQuotaEmpty),
+                          ),
+                        );
+                      },
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
                   padding: EdgeInsets.symmetric(
@@ -199,19 +102,21 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
                     vertical: 5,
                   ),
                   decoration: BoxDecoration(
-                    color: prefs.isPro
-                        ? colorScheme.tertiaryContainer
-                        : colorScheme.surfaceContainerLow,
+                    color: isQuotaEmpty
+                        ? colorScheme.errorContainer
+                        : colorScheme.secondaryContainer,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: prefs.isPro
-                          ? colorScheme.tertiary
-                          : colorScheme.tertiary.withAlpha(140),
+                      color: isQuotaEmpty
+                          ? colorScheme.error.withAlpha(130)
+                          : colorScheme.secondary.withAlpha(110),
                       width: 1.2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: colorScheme.tertiary.withAlpha(65),
+                        color: isQuotaEmpty
+                            ? colorScheme.error.withAlpha(55)
+                            : colorScheme.secondary.withAlpha(55),
                         offset: const Offset(0, 2),
                         blurRadius: 0,
                       ),
@@ -221,20 +126,51 @@ class AppTopBar extends ConsumerWidget implements PreferredSizeWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       PhosphorIcon(
-                        PhosphorIconsFill.crown,
-                        size: 13,
-                        color: colorScheme.tertiary,
+                        PhosphorIconsFill.lightning,
+                        size: 14,
+                        color: isQuotaEmpty
+                            ? colorScheme.error
+                            : colorScheme.secondary,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        'PRO',
-                        style: textTheme.labelSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: prefs.isPro
-                              ? colorScheme.onTertiaryContainer
-                              : colorScheme.onSurface,
+                      if (!prefs.isPro) ...[
+                        const SizedBox(width: 4),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 350),
+                          transitionBuilder: (child, animation) =>
+                              ScaleTransition(
+                                scale: CurvedAnimation(
+                                  parent: animation,
+                                  curve: Curves.easeOutBack,
+                                ),
+                                child: FadeTransition(
+                                  opacity: animation,
+                                  child: child,
+                                ),
+                              ),
+                          child: Text(
+                            '$remainingQuota',
+                            key: ValueKey<int>(remainingQuota),
+                            style: textTheme.labelMedium?.copyWith(
+                              color: isQuotaEmpty
+                                  ? colorScheme.onErrorContainer
+                                  : colorScheme.onSecondaryContainer,
+                              fontWeight: FontWeight.w700,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
+                      ] else ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          '∞',
+                          style: textTheme.labelMedium?.copyWith(
+                            color: colorScheme.onSecondaryContainer,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),

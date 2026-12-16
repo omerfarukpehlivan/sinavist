@@ -358,6 +358,148 @@ void main() {
         );
         expect(container.read(studyPlannerProvider).cycleDay, 1);
       });
+
+      test(
+        'Yeni cihazdaki boş 1. gün bulutla birleşirken önceki güne test yığmaz ve fromJson kopyaları temizler',
+        () async {
+          final deviceACloud = PlannerSyncSnapshot(
+            cycleDay: 2,
+            maxUnlockedDay: 2,
+            examScope: 'lisans_gygk',
+            completedTaskIds: {'auto_dk30_d1_q1', 'auto_dk30_d1_f1'},
+            tasksByDay: {
+              1: const [
+                StudyTask(
+                  id: 'auto_dk30_d1_q1',
+                  title: 'Tarih Test 1',
+                  lessonTag: 'Tarih',
+                  actionType: StudyTaskActionType.quiz,
+                  targetTopic: 'İslamiyet Öncesi Türk Tarihi',
+                  targetTestNumber: 1,
+                  isCompleted: true,
+                  examScope: 'lisans_gygk',
+                ),
+                StudyTask(
+                  id: 'auto_dk30_d1_f1',
+                  title: 'Coğrafya Bilgi Kartı',
+                  lessonTag: 'Coğrafya',
+                  actionType: StudyTaskActionType.flashcards,
+                  isCompleted: true,
+                  examScope: 'lisans_gygk',
+                ),
+              ],
+              2: const [
+                StudyTask(
+                  id: 'auto_dk30_d2_q1',
+                  title: 'Coğrafya Test 1',
+                  lessonTag: 'Coğrafya',
+                  actionType: StudyTaskActionType.quiz,
+                  targetTopic: 'Türkiye Coğrafi Konumu',
+                  targetTestNumber: 1,
+                  isCompleted: false,
+                  examScope: 'lisans_gygk',
+                ),
+              ],
+            },
+            updatedAt: DateTime.utc(2026, 12, 16, 12, 0),
+          );
+
+          // Yeni cihazda 90 dk tempoda hiç ilerleme olmadan kurulmuş taze Gün 1
+          final deviceB = ProviderContainer();
+          addTearDown(deviceB.dispose);
+          final plannerB = deviceB.read(studyPlannerProvider.notifier);
+          plannerB.setupAutoProgram(
+            examTarget: KpssExamTarget.lisans,
+            pace: StudyProgramPace.dk90,
+            examScope: 'lisans_gygk',
+          );
+          expect(deviceB.read(studyPlannerProvider).tasks.length, greaterThan(2));
+
+          await plannerB.loadTasksFromCloud(
+            accountKey: 'aday@sinavist.com',
+            cloudSnapshotOverride: deviceACloud,
+          );
+
+          final stateB = deviceB.read(studyPlannerProvider);
+          expect(stateB.cycleDay, 2);
+          expect(stateB.maxUnlockedDay, 2);
+          expect(stateB.examScope, 'lisans_gygk');
+          expect(stateB.tasks, hasLength(1));
+
+          // Önceki güne dönünce yalnızca Cihaz A'nın 2 görevi olmalı (yığılma yok!)
+          plannerB.goToPreviousDay(
+            examTarget: KpssExamTarget.lisans,
+            pace: StudyProgramPace.dk30,
+          );
+          final day1State = deviceB.read(studyPlannerProvider);
+          expect(day1State.cycleDay, 1);
+          expect(day1State.tasks, hasLength(2));
+          expect(day1State.completedCount, 2);
+
+          // Daha önce bozulup kopya birikmiş JSON'dan okunurken otomatik tekilleştirilmeli
+          final corruptedJson = deviceACloud.toJson();
+          final d1List = List<Map<String, dynamic>>.from(
+            corruptedJson['tasks_by_day']['1'] as List,
+          );
+          d1List.add(Map<String, dynamic>.from(d1List.first));
+          corruptedJson['tasks_by_day']['1'] = d1List;
+          final cleaned = PlannerSyncSnapshot.fromJson(corruptedJson);
+          expect(cleaned.tasksByDay[1], hasLength(2));
+        },
+      );
+
+      test(
+        'Uygulama kapatılıp açıldığında examScope, weeklyStudyDays, cycleDay ve görev ilerlemesi birebir korunur',
+        () async {
+          final container1 = ProviderContainer();
+          final notifier1 = container1.read(studyPlannerProvider.notifier);
+          notifier1.setupAutoProgram(
+            examTarget: KpssExamTarget.lisans,
+            pace: StudyProgramPace.dk30,
+            examScope: 'lisans_gygk',
+            weeklyStudyDays: const [1, 3, 5],
+          );
+          final day1Count = container1.read(studyPlannerProvider).tasks.length;
+          for (final t in container1.read(studyPlannerProvider).tasks) {
+            notifier1.markTaskCompleted(t.id);
+          }
+          expect(
+            notifier1.advanceToNextDay(
+              examTarget: KpssExamTarget.lisans,
+              pace: StudyProgramPace.dk30,
+              examScope: 'lisans_gygk',
+            ),
+            isTrue,
+          );
+          final firstDay2Task = container1.read(studyPlannerProvider).tasks.first;
+          notifier1.markTaskCompleted(firstDay2Task.id);
+          await Future<void>.delayed(const Duration(milliseconds: 50));
+          container1.dispose();
+
+          // Cold restart: yeni ProviderContainer
+          final container2 = ProviderContainer();
+          addTearDown(container2.dispose);
+          container2.read(studyPlannerProvider);
+          await Future<void>.delayed(const Duration(milliseconds: 80));
+
+          final restored = container2.read(studyPlannerProvider);
+          expect(restored.cycleDay, 2);
+          expect(restored.maxUnlockedDay, 2);
+          expect(restored.examScope, 'lisans_gygk');
+          expect(restored.weeklyStudyDays, const [1, 3, 5]);
+          expect(restored.completedCount, 1);
+
+          // Önceki güne dönünce Gün 1'in görev sayısı şişmemiş olmalı
+          container2.read(studyPlannerProvider.notifier).goToPreviousDay(
+            examTarget: KpssExamTarget.lisans,
+            pace: StudyProgramPace.dk30,
+          );
+          final day1Restored = container2.read(studyPlannerProvider);
+          expect(day1Restored.cycleDay, 1);
+          expect(day1Restored.tasks, hasLength(day1Count));
+          expect(day1Restored.completedCount, day1Count);
+        },
+      );
     },
   );
 }

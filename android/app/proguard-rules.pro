@@ -80,10 +80,11 @@
 -keep class com.google.android.gms.ads.** { *; }
 -keep class com.google.android.ump.** { *; }
 -keep class androidx.credentials.** { *; }
+-keep class androidx.credentials.playservices.** { *; }
 -keep class * implements androidx.credentials.CredentialProvider { *; }
 -keep class com.google.android.libraries.identity.googleid.** { *; }
 -keep class com.google.android.gms.auth.** { *; }
--keep class io.flutter.plugins.google_sign_in.** { *; }
+-keep class io.flutter.plugins.googlesignin.** { *; }
 
 # ------------------------------------------------------------------------------
 # 8. Gson (flutter_local_notifications zamanlanmış bildirimleri Gson + TypeToken

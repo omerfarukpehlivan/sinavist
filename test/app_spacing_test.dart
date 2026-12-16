@@ -208,7 +208,7 @@ void main() {
 
   group('TASK-74 Dikey Hizalama & Kenar Kılavuz Çizgisi Testleri', () {
     testWidgets(
-      'Standart telefonda (390x844) AppTopBar sol TugrulAvatar amblemi ve sağ PRO rozeti, gövdedeki ilk TactileCard ile milimetrik hizada (16px) olmalı',
+      'Standart telefonda (390x844) AppTopBar sol TugrulAvatar amblemi ve sağ kota rozeti, gövdedeki ilk TactileCard ile milimetrik hizada (16px) olmalı',
       (tester) async {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1.0;
@@ -236,14 +236,20 @@ void main() {
         final emblemTopLeft = tester.getTopLeft(emblemFinder);
         expect(emblemTopLeft.dx, equals(16.0));
 
-        // 2. AppTopBar sağ PRO rozetinin sağ bitiş X koordinatı 390.0 - 16.0 = 374.0 olmalı
-        final proFinder = find.text('PRO');
-        expect(proFinder, findsOneWidget);
-        final proContainerFinder = find
-            .ancestor(of: proFinder, matching: find.byType(Container))
-            .first;
-        final proTopRight = tester.getTopRight(proContainerFinder);
-        expect(proTopRight.dx, equals(374.0));
+        // 2. AppTopBar'da PRO rozeti bulunmamalı, sağ kota rozetinin sağ bitişi 390.0 - 16.0 = 374.0 olmalı
+        expect(
+          find.descendant(
+            of: find.byType(AppTopBar),
+            matching: find.text('PRO'),
+          ),
+          findsNothing,
+        );
+        final quotaBadgeFinder = find.byKey(
+          const ValueKey('top_bar_quota_badge'),
+        );
+        expect(quotaBadgeFinder, findsOneWidget);
+        final quotaTopRight = tester.getTopRight(quotaBadgeFinder);
+        expect(quotaTopRight.dx, equals(374.0));
 
         // 3. Gövdedeki ilk ana bloğun sol başlangıç X koordinatı 16.0 ve sağ bitişi 374.0 olmalı
         final heroFinder = find
