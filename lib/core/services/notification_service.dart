@@ -181,17 +181,17 @@ class NotificationService {
     final String dailyTitle;
     final String dailyBody;
     if (!scheduleForTomorrow && context.dueMistakesCount > 0) {
-      dailyTitle = 'Yanlış Defteri Seni Bekliyor';
+      dailyTitle = 'Yanlış Defteriniz Sizi Bekliyor';
       dailyBody =
-          'Bugün tekrar etmen gereken ${context.dueMistakesCount} soru birikti. 5 dakikada tazeleyelim mi?';
+          'Bugün tekrar etmeniz gereken ${context.dueMistakesCount} soru birikti. 5 dakikada tazeleyelim mi?';
     } else if (!scheduleForTomorrow && context.streakDays >= 2) {
-      dailyTitle = '${context.streakDays} Günlük Serin Kırılmak Üzere';
+      dailyTitle = '${context.streakDays} Günlük Seriniz Kırılmak Üzere';
       dailyBody =
-          'Günü kapatmadan birkaç soru çözerek ${context.streakDays} günlük çalışma serini koru.';
+          'Günü kapatmadan birkaç soru çözerek ${context.streakDays} günlük çalışma serinizi koruyun.';
     } else {
-      dailyTitle = 'Sınavist · Günlük Planın Hazır';
+      dailyTitle = 'Sınavist · Günlük Planınız Hazır';
       dailyBody =
-          '10 dakikalık kısa bir testle KPSS çalışma ritmini koruyabilirsin.';
+          '10 dakikalık kısa bir testle KPSS çalışma ritminizi koruyabilirsiniz.';
     }
 
     // 2. Haftalık Pazar 11:00 deneme hatırlatması
@@ -233,7 +233,7 @@ class NotificationService {
         channelName: 'Haftalık Deneme Hatırlatıcı',
         channelDescription: 'Pazar günü KPSS deneme sınavı hatırlatmaları',
         title: 'Pazar Deneme Vakti',
-        body: 'Bu haftaki netini görmek için bir KPSS denemesi çöz.',
+        body: 'Bu haftaki netinizi görmek için bir KPSS denemesi çözün.',
         scheduledAt: nextSunday,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
       ),
@@ -245,7 +245,7 @@ class NotificationService {
             'Birkaç gün ara verildiğinde nazik geri dönüş hatırlatmaları',
         title: 'Ritmi Yeniden Yakalayalım',
         body:
-            '2 gündür ara verdin. 5 soruluk hızlı bir tekrar ile kaldığın yerden devam et.',
+            '2 gündür ara verdiniz. 5 soruluk hızlı bir tekrarla kaldığınız yerden devam edin.',
         scheduledAt: winBackAt(2),
       ),
       ScheduledReminderItem(
@@ -256,7 +256,7 @@ class NotificationService {
             'Birkaç gün ara verildiğinde nazik geri dönüş hatırlatmaları',
         title: 'Kısa Bir Tekrar Çok Şey Değiştirir',
         body:
-            'KPSS\'de en çok neti düzenli tekrar kazandırır. 3 dakikalık bilgi kartlarıyla dönmeye ne dersin?',
+            'KPSS\'de en çok neti düzenli tekrar kazandırır. 3 dakikalık bilgi kartlarıyla dönmeye ne dersiniz?',
         scheduledAt: winBackAt(5),
       ),
       ScheduledReminderItem(
@@ -265,9 +265,9 @@ class NotificationService {
         channelName: 'Çalışma Ritmi Hatırlatmaları',
         channelDescription:
             'Birkaç gün ara verildiğinde nazik geri dönüş hatırlatmaları',
-        title: 'Sınavist Seni Bekliyor',
+        title: 'Sınavist Sizi Bekliyor',
         body:
-            'Yeni günlük planın hazır. Dilediğin zaman kaldığın yerden devam edebilirsin.',
+            'Yeni günlük planınız hazır. Dilediğiniz zaman kaldığınız yerden devam edebilirsiniz.',
         scheduledAt: winBackAt(10),
       ),
     ];

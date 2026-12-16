@@ -363,7 +363,7 @@ void main() {
           find.byKey(const ValueKey('quota_reward_celebration_dialog')),
           findsOneWidget,
         );
-        expect(find.text('Soru Hakkı Kazandın!'), findsOneWidget);
+        expect(find.text('Soru Hakkı Kazandınız!'), findsOneWidget);
 
         // Animasyon tamamlanıp kapanır ve +20 hak tanımlanmış olur
         await tester.pumpAndSettle();

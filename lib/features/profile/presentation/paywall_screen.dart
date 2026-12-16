@@ -892,7 +892,7 @@ class _QuotaRewardCelebrationDialogState
                         Text(
                           widget.isWelcomeGift
                               ? 'Soru Hediyesi Eklendi!'
-                              : 'Soru Hakkı Kazandın!',
+                              : 'Soru Hakkı Kazandınız!',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.titleMedium?.copyWith(
                             color: cs.onSurface,
@@ -901,7 +901,7 @@ class _QuotaRewardCelebrationDialogState
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Kalan soru hakkın: ${widget.remainingQuota}',
+                          'Kalan soru hakkınız: ${widget.remainingQuota}',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: cs.onSurfaceVariant,

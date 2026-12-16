@@ -116,8 +116,8 @@ class _QuizResultScreenState extends State<QuizResultScreen> {
       SnackBar(
         content: Text(
           enabled
-              ? 'Akıllı hatırlatıcılar açıldı (her gün 20:00). Profil\'den değiştirebilirsin.'
-              : 'Bildirim izni verilmedi. Dilersen daha sonra Profil\'den açabilirsin.',
+              ? 'Akıllı hatırlatıcılar açıldı (her gün 20:00). Profil\'den değiştirebilirsiniz.'
+              : 'Bildirim izni verilmedi. Dilerseniz daha sonra Profil\'den açabilirsiniz.',
         ),
       ),
     );
